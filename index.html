@@ -32,28 +32,65 @@
       max-width: 100%;
     }
 
-    /* Retro Stopwatch */
+    /* Retro Split-Flap Stopwatch */
     .retro-panel {
-      background: linear-gradient(180deg, #1c2421 0%, #111614 100%);
-      border: 1px solid #33413b;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 12px rgba(15,23,42,0.14);
+      background: linear-gradient(180deg, #1b2220 0%, #0e1312 100%);
+      border-bottom: 1px solid #33413b;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
     }
-    .retro-lcd {
+    .flap-unit {
+      position: relative;
       font-family: 'Courier New', Courier, monospace;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(163, 230, 53, 0.04) 0px,
-        rgba(163, 230, 53, 0.04) 1px,
-        transparent 1px,
-        transparent 3px
-      ), #0b120d;
-      color: #bef264;
-      text-shadow: 0 0 10px rgba(163, 230, 53, 0.45);
-      border: 1px solid #2d3f28;
+      background: linear-gradient(180deg, #252c2a 0%, #171c1b 49.5%, #0e1211 50.5%, #1c2220 100%);
+      color: #ecfccb;
+      border: 1px solid #3f4f48;
+      border-radius: 12px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 4px 10px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      user-select: none;
     }
-    .retro-lcd-amber {
-      color: #fbbf24;
-      text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+    .flap-unit::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(0, 0, 0, 0.78);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    .flap-hinge-l,
+    .flap-hinge-r {
+      position: absolute;
+      top: 50%;
+      width: 6px;
+      height: 10px;
+      background: #090c0b;
+      border: 1px solid #475569;
+      border-radius: 2px;
+      transform: translateY(-50%);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .flap-hinge-l { left: -1px; }
+    .flap-hinge-r { right: -1px; }
+
+    @keyframes flapTick {
+      0% { transform: rotateX(0deg); }
+      45% { transform: rotateX(-72deg); filter: brightness(1.25); }
+      55% { transform: rotateX(65deg); filter: brightness(0.85); }
+      100% { transform: rotateX(0deg); filter: brightness(1); }
+    }
+    .flap-tick {
+      animation: flapTick 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+    }
+    .flap-paused {
+      color: #fde68a;
     }
   </style>
 </head>
@@ -89,6 +126,9 @@
     </nav>
 
     <div class="p-3 border-t border-slate-100 space-y-1.5">
+      <button onclick="forceRefreshApp()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold transition">
+        <span>Odśwież aplikację</span>
+      </button>
       <button onclick="openInstallModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold transition">
         <span>Ekran główny / Udostępnij</span>
       </button>
@@ -114,29 +154,50 @@
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
+        <button onclick="forceRefreshApp()" title="Odśwież aplikację" class="px-2 h-7 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold">↻</button>
         <button onclick="openInstallModal()" title="Ekran główny" class="px-2 h-7 rounded-lg bg-slate-900 text-white text-[11px] font-semibold">Apka</button>
         <button onclick="openTutorialModal()" title="Samouczek" class="px-2 h-7 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-semibold">Pomoc</button>
-        <select id="profileSelectMobile" onchange="switchProfile(this.value)" class="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-[11px] font-medium text-slate-800 max-w-[88px]"></select>
+        <select id="profileSelectMobile" onchange="switchProfile(this.value)" class="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-[11px] font-medium text-slate-800 max-w-[82px]"></select>
         <button onclick="openProfileModal()" title="Profile" class="w-7 h-7 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-bold">+</button>
       </div>
     </header>
 
-    <!-- Retro Stopwatch Bar -->
-    <section class="sticky top-[45px] lg:top-0 z-20 retro-panel border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-2.5 sm:px-5 lg:px-6 py-2 flex flex-wrap items-center justify-center lg:justify-between gap-2">
-        <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-w-0">
-          <div class="retro-lcd flex items-center gap-2 rounded-xl px-3 py-1.5">
-            <span id="miniTimerDot" class="w-2.5 h-2.5 rounded-full bg-lime-400 shrink-0"></span>
-            <span id="miniTimerDisplay" class="font-bold text-lg sm:text-2xl leading-none tabular-nums tracking-widest">00:00:00</span>
-            <span id="miniTimerStateLabel" class="text-[10px] uppercase tracking-widest font-bold opacity-80 hidden sm:inline">READY</span>
+    <!-- Large Retro Split-Flap Stopwatch Bar -->
+    <section class="sticky top-[45px] lg:top-0 z-20 retro-panel">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 lg:px-6 py-3.5 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3.5">
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 sm:gap-2" aria-live="off">
+            <div id="flapHours" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
+              <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
+              <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
+              <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">GODZ</span>
+            </div>
+            <span class="text-lime-400 font-black text-2xl sm:text-3xl select-none">:</span>
+            <div id="flapMinutes" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
+              <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
+              <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
+              <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">MIN</span>
+            </div>
+            <span class="text-lime-400 font-black text-2xl sm:text-3xl select-none">:</span>
+            <div id="flapSeconds" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
+              <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
+              <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
+              <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">SEK</span>
+            </div>
           </div>
 
-          <select id="miniTimerType" onchange="updateTimerType(this.value)" class="rounded-xl border border-slate-600 bg-slate-800 px-2.5 py-2 text-xs font-semibold text-lime-200">
-            <option value="service">Służba</option>
-            <option value="ldpb">LDPB</option>
-          </select>
+          <div class="hidden sm:flex flex-col items-start gap-1 pl-1">
+            <div class="flex items-center gap-1.5">
+              <span id="miniTimerDot" class="w-2.5 h-2.5 rounded-full bg-lime-400 shrink-0"></span>
+              <span id="miniTimerStateLabel" class="text-[11px] uppercase tracking-widest font-bold text-lime-200">READY</span>
+            </div>
+            <span class="text-[10px] text-slate-400">Split-Flap Retro</span>
+          </div>
+        </div>
 
-          <div id="miniTimerActions" class="inline-flex items-center gap-1.5 flex-wrap"></div>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <select id="miniTimerType" onchange="updateTimerType(this.value)" class="rounded-xl border border-slate-600 bg-slate-800 px-3 py-2.5 text-sm font-semibold text-lime-200"></select>
+          <div id="miniTimerActions" class="inline-flex items-center gap-2 flex-wrap"></div>
         </div>
       </div>
     </section>
@@ -167,7 +228,7 @@
       </div>
       <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
         <p><strong class="text-slate-800">Android (Chrome):</strong> menu (⋮) → <em>Dodaj do ekranu głównego</em> lub <em>Zainstaluj aplikację</em>.</p>
-        <p><strong class="text-slate-800">iPhone / iPad (Safari):</strong> przycisk Udostępnij → <em>Do ekranu początkowego</em>.</p>
+        <p><strong class="text-slate-800">iPhone / iPad (Safari):</strong> zapisane dane w aplikacji nie znikną przy odświeżeniu, ale po większej zmianie pliku czasem trzeba usunąć stary skrót, wyczyścić dane witryny w Safari i dodać ponownie przez <em>Do ekranu początkowego</em>.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 pt-1">
         <button onclick="shareAppLink()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Udostępnij / Kopiuj link</button>
@@ -188,28 +249,20 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 leading-relaxed">
         <div class="rounded-xl border border-lime-300 bg-lime-50/40 p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Stoper w stylu retro</div>
-          <p>Górny licznik ma styl retro (<strong>READY</strong>, <strong>RUN</strong>, <strong>PAUSED</strong>) oraz przyciski <strong>Start/Pauza</strong>, <strong>Zapisz</strong> i <strong>Wyzeruj</strong>.</p>
+          <div class="font-semibold text-slate-900">Stoper retro z klapkami</div>
+          <p>Duży licznik w stylu split-flap zapisuje <strong>każdą minutę</strong> (np. 7 min) do służby lub — przy statusie Pioniera stałego — do LDPB.</p>
         </div>
         <div class="rounded-xl border border-teal-200 bg-teal-50/40 p-3.5 space-y-1">
-          <div class="font-semibold text-teal-900">Korekta ±15 min i Zatwierdź</div>
-          <p>Na kartach <strong>Służba</strong> i <strong>LDPB</strong> zielony <strong>+</strong> i czerwony <strong>-</strong> zmieniają czas o <strong>±15 min</strong>. Kliknij <strong>Zatwierdź</strong>, aby zapisać wpis.</p>
+          <div class="font-semibold text-teal-900">Duże + / - (±15 min) i Zatwierdź</div>
+          <p>Na kartach <strong>Służba</strong> (oraz <strong>LDPB</strong> dla Pioniera stałego) powiększone przyciski <strong>+</strong> i <strong>-</strong> zmieniają czas o <strong>±15 min</strong>.</p>
         </div>
         <div class="rounded-xl border border-rose-200 bg-rose-50/50 p-3.5 space-y-1">
           <div class="font-semibold text-rose-900">Kalendarz: święta i dzisiejszy dzień</div>
           <p>Dni świąteczne są zaznaczone <strong>bladym czerwonym kolorem</strong>, a aktualny dzień ma wyróżnioną ramkę i etykietę <strong>Dziś</strong>.</p>
         </div>
         <div class="rounded-xl border border-slate-200 p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Automatyczny zapis i responsywność</div>
-          <p>Zmiany zapisują się automatycznie i odświeżają po powrocie do aplikacji. Ustawienia i okienka skalują się do smartfona, tabletu i komputera.</p>
-        </div>
-        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5 space-y-1">
-          <div class="font-semibold text-amber-900">Powiększony pulpit i kursy</div>
-          <p>Status i zakres godzin są powiększone, a LDPB liczy się osobno. Zarządzaj kursami biblijnymi i historią co 1 minutę.</p>
-        </div>
-        <div class="rounded-xl border border-slate-200 p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Raport SMS i kopia JSON</div>
-          <p>W zakładce <strong>Raport</strong> potwierdzisz SMS przed wysyłką, a w <strong>Ustaw.</strong> wykonasz eksport i import kopii zapasowej.</p>
+          <div class="font-semibold text-slate-900">Przycisk odświeżania i dane</div>
+          <p>Przycisk <strong>↻ / Odśwież aplikację</strong> nie kasuje zapisanych wpisów ani kursów (są w pamięci urządzenia).</p>
         </div>
       </div>
 
@@ -235,11 +288,7 @@
           </div>
           <div class="min-w-0">
             <label class="block text-xs font-semibold text-slate-600 mb-1">Rodzaj wpisu</label>
-            <select id="logType" onchange="toggleLogTimeFields()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-              <option value="service">Służba (ogólna)</option>
-              <option value="ldpb">LDPB (oddzielnie)</option>
-              <option value="planned">Planowany dzień służby</option>
-            </select>
+            <select id="logType" onchange="toggleLogTimeFields()" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></select>
           </div>
         </div>
         <div id="logTimeFields" class="space-y-2">
@@ -356,18 +405,19 @@
   </div>
 
   <script>
+    const APP_BUILD_VERSION = '2026-12-26-flap-v2';
     const STORAGE_KEY = 'pioneer_assistant_v1';
     const DEFAULT_TEMPLATE =
 `Sprawozdanie za {monthName} {year}:
-Służba: {serviceHours} godz.
-LDPB: {ldpbHours} godz.
-Łącznie: {totalHours} godz.
+Służba: {serviceHours} godz. ({serviceExact})
+LDPB: {ldpbHours} godz. ({ldpbExact})
+Łącznie: {totalHours} godz. ({totalExact})
 Kursy biblijne: {studiesCount}`;
 
     const STATUS_CONFIG = {
-      regular: { label: 'Pionier stały', monthlyTarget: 50, yearlyTarget: 600 },
-      auxiliary_30: { label: 'Pionier pomocniczy (30 h)', monthlyTarget: 30, yearlyTarget: null },
-      auxiliary_15: { label: 'Pionier pomocniczy (15 h)', monthlyTarget: 15, yearlyTarget: null }
+      regular: { label: 'Pionier stały', monthlyTarget: 50, yearlyTarget: 600, hasLdpb: true },
+      auxiliary_30: { label: 'Pionier pomocniczy (30 h)', monthlyTarget: 30, yearlyTarget: null, hasLdpb: false },
+      auxiliary_15: { label: 'Pionier pomocniczy (15 h)', monthlyTarget: 15, yearlyTarget: null, hasLdpb: false }
     };
 
     const MONTHS_PL = [
@@ -380,6 +430,23 @@ Kursy biblijne: {studiesCount}`;
     let totalLogsCount = 0;
     let profileIndexCache = { profileId: null, logsRef: null, studiesRef: null, index: null };
     const holidayCache = new Map();
+    let lastFlapParts = { h: null, m: null, s: null };
+
+    function isRegularPioneer(profile) {
+      return (profile?.settings?.status || 'regular') === 'regular';
+    }
+
+    function forceRefreshApp() {
+      const p = getProfile();
+      if (p?.timer?.running) {
+        p.timer.accumulatedMs = getCurrentTimerMs(p);
+        p.timer.startedAt = Date.now();
+      }
+      saveState();
+      const url = new URL(window.location.href);
+      url.searchParams.set('_r', String(Date.now()));
+      window.location.replace(url.toString());
+    }
 
     function getEasterSunday(year) {
       const a = year % 19;
@@ -438,6 +505,7 @@ Kursy biblijne: {studiesCount}`;
       const manifest = {
         name: 'Asystent Pioniera',
         short_name: 'Pionier',
+        id: './?v=' + APP_BUILD_VERSION,
         start_url: '.',
         display: 'standalone',
         background_color: '#f8fafc',
@@ -493,26 +561,30 @@ Kursy biblijne: {studiesCount}`;
       if (!raw || !Array.isArray(raw.profiles) || raw.profiles.length === 0) {
         return { activeTab: 'dashboard', activeProfileId: first.id, selectedMonth: getCurrentYm(), profiles: [first] };
       }
-      raw.profiles = raw.profiles.map(p => ({
-        id: p.id || uid(),
-        name: p.name || 'Profil',
-        settings: {
-          status: STATUS_CONFIG[p.settings?.status] ? p.settings.status : 'regular',
-          supervisorPhone: p.settings?.supervisorPhone || '',
-          smsTemplate: p.settings?.smsTemplate || DEFAULT_TEMPLATE,
-          serviceYearStartMonth: p.settings?.serviceYearStartMonth || 9
-        },
-        timer: {
-          running: Boolean(p.timer?.running),
-          startedAt: p.timer?.startedAt || null,
-          accumulatedMs: Number(p.timer?.accumulatedMs || 0),
-          type: p.timer?.type === 'ldpb' ? 'ldpb' : 'service',
-          studyId: p.timer?.studyId || ''
-        },
-        pendingAdjustments: (p.pendingAdjustments && typeof p.pendingAdjustments === 'object') ? p.pendingAdjustments : {},
-        logs: Array.isArray(p.logs) ? p.logs : [],
-        studies: Array.isArray(p.studies) ? p.studies : []
-      }));
+      raw.profiles = raw.profiles.map(p => {
+        const status = STATUS_CONFIG[p.settings?.status] ? p.settings.status : 'regular';
+        const allowLdpb = STATUS_CONFIG[status].hasLdpb;
+        return {
+          id: p.id || uid(),
+          name: p.name || 'Profil',
+          settings: {
+            status,
+            supervisorPhone: p.settings?.supervisorPhone || '',
+            smsTemplate: p.settings?.smsTemplate || DEFAULT_TEMPLATE,
+            serviceYearStartMonth: p.settings?.serviceYearStartMonth || 9
+          },
+          timer: {
+            running: Boolean(p.timer?.running),
+            startedAt: p.timer?.startedAt || null,
+            accumulatedMs: Number(p.timer?.accumulatedMs || 0),
+            type: (allowLdpb && p.timer?.type === 'ldpb') ? 'ldpb' : 'service',
+            studyId: p.timer?.studyId || ''
+          },
+          pendingAdjustments: (p.pendingAdjustments && typeof p.pendingAdjustments === 'object') ? p.pendingAdjustments : {},
+          logs: Array.isArray(p.logs) ? p.logs : [],
+          studies: Array.isArray(p.studies) ? p.studies : []
+        };
+      });
       if (!raw.profiles.some(p => p.id === raw.activeProfileId)) {
         raw.activeProfileId = raw.profiles[0].id;
       }
@@ -544,12 +616,14 @@ Kursy biblijne: {studiesCount}`;
     }
 
     function getPendingDelta(profile, ym, type) {
+      if (type === 'ldpb' && !isRegularPioneer(profile)) return 0;
       const key = `${ym}_${type}`;
       return Number(profile.pendingAdjustments?.[key] || 0);
     }
 
     function adjustPendingCard(type, deltaMinutes) {
       const p = getProfile();
+      if (type === 'ldpb' && !isRegularPioneer(p)) return;
       const idx = getProfileIndex(p);
       const stats = idx.byMonth.get(state.selectedMonth) || { serviceMin: 0, ldpbMin: 0 };
       const currentCatMin = type === 'ldpb' ? stats.ldpbMin : stats.serviceMin;
@@ -574,6 +648,7 @@ Kursy biblijne: {studiesCount}`;
 
     function commitPendingCard(type) {
       const p = getProfile();
+      if (type === 'ldpb' && !isRegularPioneer(p)) return;
       const key = `${state.selectedMonth}_${type}`;
       const delta = Number(p.pendingAdjustments[key] || 0);
       if (delta === 0) return;
@@ -649,19 +724,20 @@ Kursy biblijne: {studiesCount}`;
       const mins = Math.max(0, Math.round(Math.abs(minutesTotal)));
       const h = Math.floor(mins / 60);
       const m = mins % 60;
-      return m === 0 ? `${sign}${h} h` : `${sign}${h} h ${m} min`;
+      return `${sign}${h} h ${m} min`;
     }
 
     function formatHoursDecimal(minutesTotal) {
-      return (Math.max(0, minutesTotal) / 60).toFixed(1).replace('.', ',');
+      return (Math.max(0, minutesTotal) / 60).toFixed(2).replace('.', ',');
     }
 
-    function formatTimerMs(ms) {
+    function getTimerParts(ms) {
       const totalSec = Math.max(0, Math.floor(ms / 1000));
-      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      return `${h}:${m}:${s}`;
+      return {
+        h: String(Math.floor(totalSec / 3600)).padStart(2, '0'),
+        m: String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0'),
+        s: String(totalSec % 60).padStart(2, '0')
+      };
     }
 
     function getCurrentTimerMs(profile) {
@@ -670,6 +746,21 @@ Kursy biblijne: {studiesCount}`;
       let ms = t.accumulatedMs || 0;
       if (t.running && t.startedAt) ms += Date.now() - t.startedAt;
       return ms;
+    }
+
+    function updateFlapUnit(elId, nextVal, prevVal, isPaused) {
+      const unit = document.getElementById(elId);
+      if (!unit) return;
+      const numEl = unit.querySelector('span.tabular-nums');
+      if (numEl) {
+        numEl.textContent = nextVal;
+        numEl.classList.toggle('flap-paused', isPaused);
+      }
+      if (prevVal !== null && prevVal !== nextVal) {
+        unit.classList.remove('flap-tick');
+        void unit.offsetWidth;
+        unit.classList.add('flap-tick');
+      }
     }
 
     function getServiceYearStats(profile, ym) {
@@ -726,19 +817,30 @@ Kursy biblijne: {studiesCount}`;
 
     function renderMiniTimer() {
       const p = getProfile();
+      const allowLdpb = isRegularPioneer(p);
+      if (!allowLdpb && p.timer.type === 'ldpb') p.timer.type = 'service';
+
       const ms = getCurrentTimerMs(p);
-      const disp = document.getElementById('miniTimerDisplay');
-      const dot = document.getElementById('miniTimerDot');
-      const stateLabel = document.getElementById('miniTimerStateLabel');
+      const parts = getTimerParts(ms);
+      const isPaused = !p.timer.running && ms > 0;
+
+      updateFlapUnit('flapHours', parts.h, lastFlapParts.h, isPaused);
+      updateFlapUnit('flapMinutes', parts.m, lastFlapParts.m, isPaused);
+      updateFlapUnit('flapSeconds', parts.s, lastFlapParts.s, isPaused);
+      lastFlapParts = parts;
+
       const sel = document.getElementById('miniTimerType');
       const actions = document.getElementById('miniTimerActions');
+      const dot = document.getElementById('miniTimerDot');
+      const stateLabel = document.getElementById('miniTimerStateLabel');
 
-      if (disp) {
-        disp.textContent = formatTimerMs(ms);
-        disp.classList.toggle('retro-lcd-amber', !p.timer.running && ms > 0);
+      if (sel) {
+        sel.inner = '';
+        sel.innerHTML = allowLdpb
+          ? `<option value="service">Służba</option><option value="ldpb">LDPB</option>`
+          : `<option value="service">Służba</option>`;
+        sel.value = p.timer.type || 'service';
       }
-      if (sel) sel.value = p.timer.type || 'service';
-
       if (dot) {
         dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${
           p.timer.running ? 'bg-lime-400 animate-pulse' : (ms > 0 ? 'bg-amber-400' : 'bg-slate-500')
@@ -751,11 +853,11 @@ Kursy biblijne: {studiesCount}`;
       if (actions) {
         actions.innerHTML = `
           ${!p.timer.running
-            ? `<button onclick="startTimer()" class="px-3 py-2 rounded-xl bg-lime-500 text-slate-950 text-xs font-bold hover:bg-lime-400 transition">Start</button>`
-            : `<button onclick="pauseTimer()" class="px-3 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold hover:bg-amber-300 transition">Pauza</button>`
+            ? `<button onclick="startTimer()" class="px-4 py-2.5 rounded-xl bg-lime-500 text-slate-950 text-sm font-extrabold hover:bg-lime-400 transition">Start</button>`
+            : `<button onclick="pauseTimer()" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold hover:bg-amber-300 transition">Pauza</button>`
           }
-          <button onclick="saveTimerToLog()" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold hover:bg-teal-500 transition">Zapisz</button>
-          <button onclick="resetTimer()" title="Wyzeruj stoper" class="px-2.5 py-2 rounded-xl border border-slate-600 bg-slate-800 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition">Wyzeruj</button>
+          <button onclick="saveTimerToLog()" class="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-500 transition">Zapisz</button>
+          <button onclick="resetTimer()" title="Wyzeruj stoper" class="px-3 py-2.5 rounded-xl border border-slate-600 bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition">Wyzeruj</button>
         `;
       }
     }
@@ -838,21 +940,21 @@ Kursy biblijne: {studiesCount}`;
       const previewMin = Math.max(0, baseMin + pendingMin);
       const pendingLabel = pendingMin > 0 ? `+${pendingMin} min` : `${pendingMin} min`;
       return `
-        <div class="rounded-2xl border ${cardClass} p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-2">
+        <div class="rounded-2xl border ${cardClass} p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between gap-2">
-            <div class="text-[11px] font-semibold uppercase tracking-wider ${labelClass}">${title}</div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="adjustPendingCard('${type}', 15)" title="Dodaj 15 min" class="w-7 h-7 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-extrabold text-base leading-none flex items-center justify-center transition">+</button>
-              <button type="button" onclick="adjustPendingCard('${type}', -15)" title="Odejmij 15 min" class="w-7 h-7 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-extrabold text-base leading-none flex items-center justify-center transition">&minus;</button>
+            <div class="text-xs font-bold uppercase tracking-wider ${labelClass}">${title}</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="adjustPendingCard('${type}', 15)" title="Dodaj 15 min" class="w-14 h-14 rounded-2xl bg-emerald-100 hover:bg-emerald-200 active:scale-95 text-emerald-700 font-black text-3xl leading-none flex items-center justify-center transition shadow-sm">+</button>
+              <button type="button" onclick="adjustPendingCard('${type}', -15)" title="Odejmij 15 min" class="w-14 h-14 rounded-2xl bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-700 font-black text-3xl leading-none flex items-center justify-center transition shadow-sm">&minus;</button>
             </div>
           </div>
           <div class="flex items-baseline justify-between gap-2 flex-wrap">
-            <div class="text-xl sm:text-2xl font-bold ${valueClass} tabular-nums">${formatDuration(previewMin)}</div>
+            <div class="text-2xl sm:text-3xl font-extrabold ${valueClass} tabular-nums">${formatDuration(previewMin)}</div>
             ${pendingMin !== 0 ? `
-              <div class="flex items-center gap-1 flex-wrap">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${pendingMin > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} tabular-nums">${pendingLabel}</span>
-                <button type="button" onclick="commitPendingCard('${type}')" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-semibold transition">Zatwierdź</button>
-                <button type="button" onclick="cancelPendingCard('${type}')" class="px-1.5 py-1 rounded-lg border border-slate-200 bg-white text-[11px] font-medium text-slate-600 hover:bg-slate-50">&times;</button>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${pendingMin > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} tabular-nums">${pendingLabel}</span>
+                <button type="button" onclick="commitPendingCard('${type}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Zatwierdź</button>
+                <button type="button" onclick="cancelPendingCard('${type}')" class="px-2 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 hover:bg-slate-50">&times;</button>
               </div>
             ` : ''}
           </div>
@@ -862,14 +964,17 @@ Kursy biblijne: {studiesCount}`;
 
     function renderDashboard() {
       const p = getProfile();
+      const allowLdpb = isRegularPioneer(p);
       const idx = getProfileIndex(p);
       const statusCfg = STATUS_CONFIG[p.settings.status] || STATUS_CONFIG.regular;
       const stats = idx.byMonth.get(state.selectedMonth) || { serviceMin: 0, ldpbMin: 0, totalMin: 0, logs: [] };
       const yearStats = getServiceYearStats(p, state.selectedMonth);
 
       const pendingService = getPendingDelta(p, state.selectedMonth, 'service');
-      const pendingLdpb = getPendingDelta(p, state.selectedMonth, 'ldpb');
-      const totalWithPendingMin = Math.max(0, stats.totalMin + pendingService + pendingLdpb);
+      const pendingLdpb = allowLdpb ? getPendingDelta(p, state.selectedMonth, 'ldpb') : 0;
+      const effectiveServiceMin = Math.max(0, stats.serviceMin + pendingService);
+      const effectiveLdpbMin = allowLdpb ? Math.max(0, stats.ldpbMin + pendingLdpb) : 0;
+      const totalWithPendingMin = effectiveServiceMin + effectiveLdpbMin;
       const yearWithPendingMin = Math.max(0, yearStats.totalMin + pendingService + pendingLdpb);
 
       const monthlyTargetMin = statusCfg.monthlyTarget * 60;
@@ -883,7 +988,7 @@ Kursy biblijne: {studiesCount}`;
               <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-2.5 min-w-0">
                 <div class="flex items-baseline justify-between gap-2 flex-wrap">
                   <span class="text-sm sm:text-base font-bold text-slate-800">Rok służbowy ${yearStats.label}</span>
-                  <span class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums">${formatHoursDecimal(yearWithPendingMin)} / ${statusCfg.yearlyTarget} h</span>
+                  <span class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums">${formatDuration(yearWithPendingMin)} / ${statusCfg.yearlyTarget} h</span>
                 </div>
                 <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                   <div class="h-full bg-teal-600 rounded-full" style="width:${pctYear}%"></div>
@@ -905,17 +1010,17 @@ Kursy biblijne: {studiesCount}`;
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 ${allowLdpb ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3">
           ${renderAdjustableCard({
             title: 'Służba',
             type: 'service',
             baseMin: stats.serviceMin,
             pendingMin: pendingService,
             cardClass: 'border-slate-200 bg-white',
-            labelClass: 'text-slate-400',
+            labelClass: 'text-slate-500',
             valueClass: 'text-slate-900'
           })}
-          ${renderAdjustableCard({
+          ${allowLdpb ? renderAdjustableCard({
             title: 'LDPB',
             type: 'ldpb',
             baseMin: stats.ldpbMin,
@@ -923,10 +1028,10 @@ Kursy biblijne: {studiesCount}`;
             cardClass: 'border-amber-200 bg-amber-50/40',
             labelClass: 'text-amber-700',
             valueClass: 'text-amber-900'
-          })}
-          <div class="rounded-2xl border border-teal-200 bg-teal-50/40 p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-2">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-teal-700">Łącznie</div>
-            <div class="text-xl sm:text-2xl font-bold text-teal-900 tabular-nums">${formatDuration(totalWithPendingMin)}</div>
+          }) : ''}
+          <div class="rounded-2xl border border-teal-200 bg-teal-50/40 p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-3">
+            <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Łącznie</div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-teal-900 tabular-nums">${formatDuration(totalWithPendingMin)}</div>
           </div>
         </div>
 
@@ -934,7 +1039,7 @@ Kursy biblijne: {studiesCount}`;
           <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-2.5 min-w-0">
             <div class="flex items-baseline justify-between gap-2 flex-wrap">
               <span class="text-sm sm:text-base font-bold text-slate-800">Zakres miesięczny</span>
-              <span class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums">${formatHoursDecimal(totalWithPendingMin)} / ${statusCfg.monthlyTarget} h</span>
+              <span class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums">${formatDuration(totalWithPendingMin)} / ${statusCfg.monthlyTarget} h</span>
             </div>
             <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
               <div class="h-full bg-teal-600 rounded-full" style="width:${pctMonth}%"></div>
@@ -958,6 +1063,7 @@ Kursy biblijne: {studiesCount}`;
 
     function renderCalendar() {
       const p = getProfile();
+      const allowLdpb = isRegularPioneer(p);
       const idx = getProfileIndex(p);
       const [year, month] = state.selectedMonth.split('-').map(Number);
       const startWeekday = (new Date(year, month - 1, 1).getDay() + 6) % 7;
@@ -986,12 +1092,12 @@ Kursy biblijne: {studiesCount}`;
           <button onclick="openLogModal(null, '${iso}')" title="${escapeHtml(holidayName ? `${iso} — ${holidayName}` : iso)}" class="h-16 sm:h-20 rounded-xl border ${cellStyle} p-1 sm:p-1.5 flex flex-col items-start justify-between text-left transition min-w-0">
             <div class="w-full flex items-center justify-between gap-0.5">
               <span class="text-[11px] font-bold tabular-nums ${holidayName ? 'text-rose-800' : 'text-slate-700'}">${d}</span>
-              ${isToday ? `<span class="px-1 py-0.2 rounded bg-teal-600 text-white text-[8px] font-bold uppercase leading-tight">Dziś</span>` : ''}
+              ${isToday ? `<span class="px-1 py-0.5 rounded bg-teal-600 text-white text-[8px] font-bold uppercase leading-none">Dziś</span>` : ''}
             </div>
             <div class="w-full space-y-0.5 overflow-hidden">
               ${holidayName ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-rose-100/90 text-rose-800 truncate">${escapeHtml(holidayName)}</div>` : ''}
               ${day?.serviceMin ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-teal-50 text-teal-800 truncate">${formatDuration(day.serviceMin)}</div>` : ''}
-              ${day?.ldpbMin ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-amber-50 text-amber-800 truncate">LDPB ${formatDuration(day.ldpbMin)}</div>` : ''}
+              ${(allowLdpb && day?.ldpbMin) ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-amber-50 text-amber-800 truncate">LDPB ${formatDuration(day.ldpbMin)}</div>` : ''}
               ${day?.hasPlanned ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-sky-50 text-sky-800 truncate">Plan</div>` : ''}
             </div>
           </button>
@@ -1083,16 +1189,29 @@ Kursy biblijne: {studiesCount}`;
 
     function buildSmsText(profile, ym, customTemplate) {
       const idx = getProfileIndex(profile);
+      const allowLdpb = isRegularPioneer(profile);
       const [y, m] = ym.split('-').map(Number);
       const stats = idx.byMonth.get(ym) || { serviceMin: 0, ldpbMin: 0, totalMin: 0 };
+      const serviceMin = stats.serviceMin;
+      const ldpbMin = allowLdpb ? stats.ldpbMin : 0;
+      const totalMin = serviceMin + ldpbMin;
+
       const tpl = customTemplate ?? profile.settings.smsTemplate ?? DEFAULT_TEMPLATE;
-      return tpl
+      let out = tpl
         .replaceAll('{monthName}', MONTHS_PL[m - 1] || '')
         .replaceAll('{year}', String(y))
-        .replaceAll('{serviceHours}', formatHoursDecimal(stats.serviceMin))
-        .replaceAll('{ldpbHours}', formatHoursDecimal(stats.ldpbMin))
-        .replaceAll('{totalHours}', formatHoursDecimal(stats.totalMin))
+        .replaceAll('{serviceHours}', formatHoursDecimal(serviceMin))
+        .replaceAll('{serviceExact}', formatDuration(serviceMin))
+        .replaceAll('{ldpbHours}', formatHoursDecimal(ldpbMin))
+        .replaceAll('{ldpbExact}', formatDuration(ldpbMin))
+        .replaceAll('{totalHours}', formatHoursDecimal(totalMin))
+        .replaceAll('{totalExact}', formatDuration(totalMin))
         .replaceAll('{studiesCount}', String(idx.activeStudies));
+
+      if (!allowLdpb) {
+        out = out.split('\n').filter(line => !/ldpb/i.test(line)).join('\n');
+      }
+      return out.trim();
     }
 
     function renderReport() {
@@ -1131,7 +1250,7 @@ Kursy biblijne: {studiesCount}`;
             <div class="min-w-0">
               <label class="block text-xs font-semibold text-slate-600 mb-1">Status służby</label>
               <select onchange="updateStatus(this.value)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
-                <option value="regular" ${p.settings.status === 'regular' ? 'selected' : ''}>Pionier stały (50 h / mies., 600 h / rok)</option>
+                <option value="regular" ${p.settings.status === 'regular' ? 'selected' : ''}>Pionier stały (50 h / mies., 600 h / rok, LDPB)</option>
                 <option value="auxiliary_30" ${p.settings.status === 'auxiliary_30' ? 'selected' : ''}>Pionier pomocniczy (30 h / mies.)</option>
                 <option value="auxiliary_15" ${p.settings.status === 'auxiliary_15' ? 'selected' : ''}>Pionier pomocniczy (15 h / mies.)</option>
               </select>
@@ -1236,23 +1355,30 @@ Kursy biblijne: {studiesCount}`;
     }
 
     function updateTimerType(type) {
-      getProfile().timer.type = type === 'ldpb' ? 'ldpb' : 'service';
+      const p = getProfile();
+      p.timer.type = (type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service';
       saveState();
     }
 
     function saveTimerToLog() {
       const p = getProfile();
-      const minutes = Math.round(getCurrentTimerMs(p) / 60000);
-      if (minutes < 1) { alert('Stoper ma mniej niż 1 minutę.'); return; }
+      const ms = getCurrentTimerMs(p);
+      const minutes = Math.max(0, Math.round(ms / 60000));
+      if (minutes < 1) {
+        if (ms < 1000) { alert('Stoper jest wyzerowany.'); return; }
+        // Pozwala zapisać nawet poniżej 1 pełnej minuty jako 1 min jeśli użytkownik kliknie Zapisz po krótkim teście? Lepiej sumować pełne minuty lub 1 min:
+      }
+      const minsToSave = minutes >= 1 ? minutes : 1;
+      const entryType = (p.timer.type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service';
       p.logs.push({
         id: uid(),
         date: getTodayIso(),
-        type: p.timer.type === 'ldpb' ? 'ldpb' : 'service',
-        minutes,
+        type: entryType,
+        minutes: minsToSave,
         studyId: p.timer.studyId || '',
-        notes: 'Zapisano ze stopera'
+        notes: `Zapisano ze stopera (${minsToSave} min)`
       });
-      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer.type || 'service', studyId: '' };
+      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: entryType, studyId: '' };
       saveState();
       renderAll();
     }
@@ -1299,6 +1425,15 @@ Kursy biblijne: {studiesCount}`;
 
     function openLogModal(logId = null, dateStr = null, defaultType = 'service', defaultStudyId = '') {
       const p = getProfile();
+      const allowLdpb = isRegularPioneer(p);
+
+      const typeSel = document.getElementById('logType');
+      typeSel.innerHTML = `
+        <option value="service">Służba (ogólna)</option>
+        ${allowLdpb ? `<option value="ldpb">LDPB (oddzielnie)</option>` : ''}
+        <option value="planned">Planowany dzień służby</option>
+      `;
+
       const sel = document.getElementById('logStudyId');
       sel.innerHTML = `<option value="">— brak —</option>` + p.studies.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
 
@@ -1308,7 +1443,8 @@ Kursy biblijne: {studiesCount}`;
         document.getElementById('logModalTitle').textContent = 'Edytuj wpis';
         document.getElementById('logId').value = log.id;
         document.getElementById('logDate').value = log.date;
-        document.getElementById('logType').value = log.type;
+        const safeType = (log.type === 'ldpb' && !allowLdpb) ? 'service' : log.type;
+        typeSel.value = safeType;
         document.getElementById('logHours').value = Math.floor((log.minutes || 0) / 60);
         document.getElementById('logMinutes').value = (log.minutes || 0) % 60;
         document.getElementById('logStudyId').value = log.studyId || '';
@@ -1317,9 +1453,10 @@ Kursy biblijne: {studiesCount}`;
         document.getElementById('logModalTitle').textContent = 'Dodaj wpis';
         document.getElementById('logId').value = '';
         document.getElementById('logDate').value = dateStr || getTodayIso();
-        document.getElementById('logType').value = defaultType;
-        document.getElementById('logHours').value = 1;
-        document.getElementById('logMinutes').value = 0;
+        const safeDefault = (defaultType === 'ldpb' && !allowLdpb) ? 'service' : defaultType;
+        typeSel.value = safeDefault;
+        document.getElementById('logHours').value = 0;
+        document.getElementById('logMinutes').value = 15;
         document.getElementById('logStudyId').value = defaultStudyId || '';
         document.getElementById('logNotes').value = '';
       }
@@ -1333,7 +1470,8 @@ Kursy biblijne: {studiesCount}`;
       e.preventDefault();
       const p = getProfile();
       const id = document.getElementById('logId').value;
-      const type = document.getElementById('logType').value;
+      let type = document.getElementById('logType').value;
+      if (type === 'ldpb' && !isRegularPioneer(p)) type = 'service';
       const mins = type === 'planned' ? 0 : (Number(document.getElementById('logHours').value || 0) * 60 + Number(document.getElementById('logMinutes').value || 0));
       const entry = {
         id: id || uid(),
@@ -1472,7 +1610,13 @@ Kursy biblijne: {studiesCount}`;
       closeSmsConfirm();
     }
 
-    function updateStatus(s) { getProfile().settings.status = s; saveState(); renderAll(); }
+    function updateStatus(s) {
+      const p = getProfile();
+      p.settings.status = STATUS_CONFIG[s] ? s : 'regular';
+      if (!isRegularPioneer(p) && p.timer.type === 'ldpb') p.timer.type = 'service';
+      saveState();
+      renderAll();
+    }
     function updateYearStart(m) { getProfile().settings.serviceYearStartMonth = m; saveState(); renderAll(); }
 
     function exportBackup() {
@@ -1509,8 +1653,11 @@ Kursy biblijne: {studiesCount}`;
     setInterval(() => {
       const p = getProfile();
       if (p?.timer?.running) {
-        const el = document.getElementById('miniTimerDisplay');
-        if (el) el.textContent = formatTimerMs(getCurrentTimerMs(p));
+        const parts = getTimerParts(getCurrentTimerMs(p));
+        updateFlapUnit('flapHours', parts.h, lastFlapParts.h, false);
+        updateFlapUnit('flapMinutes', parts.m, lastFlapParts.m, false);
+        updateFlapUnit('flapSeconds', parts.s, lastFlapParts.s, false);
+        lastFlapParts = parts;
       }
     }, 1000);
     renderAll();
