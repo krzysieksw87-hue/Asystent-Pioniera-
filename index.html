@@ -78,10 +78,32 @@
 </head>
 <body class="text-slate-900 antialiased">
 
+  <!-- GÓRNY PASEK APLIKACJI (przywrócony + avatar + profil + odświeżanie) -->
+  <div class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-40">
+    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="document.getElementById('avatarInput').click()" title="Zmień zdjęcie profilowe" class="btn-3d w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-400/70 bg-slate-800 flex items-center justify-center shrink-0">
+          <img id="topAvatarImg" src="" alt="Profil" class="w-full h-full object-cover hidden" />
+          <span id="topAvatarFallback" class="text-sm font-extrabold text-emerald-300">P</span>
+        </button>
+        <input id="avatarInput" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold tracking-tight leading-tight truncate">Asystent Pioniera</div>
+          <div id="topProfileSub" class="text-[11px] text-slate-400 truncate">Profil 1</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <select id="profileSelect" onchange="switchProfile(this.value)" class="rounded-xl border border-slate-700 bg-slate-900 text-white px-2.5 py-1.5 text-xs font-semibold"></select>
+        <button type="button" onclick="reloadApp()" title="Odśwież aplikację" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600">↻</button>
+      </div>
+    </div>
+  </div>
+
   <!-- STOPER -->
-  <header class="bg-black text-white px-4 pt-4 pb-5 sticky top-0 z-30 shadow-lg">
+  <header class="bg-black text-white px-4 pt-3.5 pb-4 sticky top-[61px] z-30 shadow-lg">
     <div class="max-w-xl mx-auto">
-      <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-4">
+      <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-3.5">
         <span id="timerDot" class="w-3.5 h-3.5 rounded-full bg-slate-500"></span>
         <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
           <div id="tHours" class="text-3xl font-extrabold tabular-nums">00</div>
@@ -126,7 +148,6 @@
     <section id="tab-dashboard" class="space-y-4">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <h1 id="roleHeading" class="text-2xl font-extrabold tracking-tight">Pionier pomocniczy (15 h)</h1>
-        <select id="profileSelect" onchange="switchProfile(this.value)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold shadow-sm"></select>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
@@ -281,6 +302,7 @@
             id: 'p1',
             name: 'Profil 1',
             role: 'aux15',
+            avatar: '',
             courses: 0,
             pendingServiceDeltaMs: 0,
             timer: { running: false, type: 'service', elapsedMs: 0, lastTick: null },
@@ -309,6 +331,54 @@
 
     function getProfile() {
       return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function reloadApp() {
+      saveState();
+      const url = new URL(window.location.href);
+      url.searchParams.set('reload', String(Date.now()));
+      window.location.replace(url.toString());
+    }
+
+    function handleAvatarUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 160;
+          canvas.height = 160;
+          const ctx = canvas.getContext('2d');
+          const size = Math.min(img.width, img.height);
+          const sx = (img.width - size) / 2;
+          const sy = (img.height - size) / 2;
+          ctx.drawImage(img, sx, sy, size, size, 0, 0, 160, 160);
+          const p = getProfile();
+          p.avatar = canvas.toDataURL('image/jpeg', 0.85);
+          saveState();
+          renderTopBar();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderTopBar() {
+      const p = getProfile();
+      document.getElementById('topProfileSub').textContent = `${p.name} · ${ROLE_NAMES[p.role] || ''}`;
+      const imgEl = document.getElementById('topAvatarImg');
+      const fbEl = document.getElementById('topAvatarFallback');
+      if (p.avatar) {
+        imgEl.src = p.avatar;
+        imgEl.classList.remove('hidden');
+        fbEl.classList.add('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+        fbEl.textContent = (p.name || 'P').slice(0, 1).toUpperCase();
+        fbEl.classList.remove('hidden');
+      }
     }
 
     function formatHm(ms) {
@@ -463,7 +533,6 @@
       const yearNum = Number(yearStr) || new Date().getFullYear();
       const monthNum = Number(monthStr) || 1;
 
-      // Minus w wybranym miesiącu
       const monthDeficitMs = Math.max(0, goalMs - monthTotalPreviewMs);
       const monthDeficitEl = document.getElementById('monthDeficitValue');
       const monthStatusEl = document.getElementById('monthDeficitStatus');
@@ -480,7 +549,6 @@
       }
       monthHintEl.textContent = `Cel miesięczny: ${goalHours} h`;
 
-      // Minus w całym roku (narastająco względem celu rocznego 12 * cel miesięczny)
       const yearSavedMs = getYearServiceMs(profile, String(yearNum));
       const pendingDeltaMs = profile.pendingServiceDeltaMs || 0;
       const yearTotalPreviewMs = Math.max(0, yearSavedMs + pendingDeltaMs);
@@ -559,7 +627,7 @@
       document.getElementById('tSeconds').textContent = String(totalSec % 60).padStart(2, '0');
       document.getElementById('startStopLabel').textContent = t.running ? 'Pauza' : 'Start';
       document.getElementById('timerDot').className =
-        `w-3.5 h-3.5 rounded-full ${t.running ? 'bg-lime-400 animate-pulse' : 'bg-slate-500'}`;
+        `w-3.5 h-3.5 rounded-full ${t.running ? 'bg-red-500 animate-pulse' : 'bg-slate-500'}`;
       document.getElementById('timerTypeBar').classList.toggle('hidden', p.role !== 'regular');
     }
 
@@ -591,6 +659,7 @@
         id,
         name,
         role: 'aux15',
+        avatar: '',
         courses: 0,
         pendingServiceDeltaMs: 0,
         timer: { running: false, type: 'service', elapsedMs: 0, lastTick: null },
@@ -638,6 +707,7 @@
 
     function renderDashboard() {
       const p = getProfile();
+      renderTopBar();
       document.getElementById('roleHeading').textContent = ROLE_NAMES[p.role] || ROLE_NAMES.aux15;
       document.getElementById('roleSelect').value = p.role;
 
@@ -684,7 +754,6 @@ Kursy: ${p.courses || 0}`;
       updateServiceAndTotalTiles();
     }
 
-    // Dodatkowy efekt wciskania dla klawiatury/dotyku
     document.addEventListener('pointerdown', (e) => {
       const btn = e.target.closest('.btn-3d');
       if (btn) btn.classList.add('is-pressed');
