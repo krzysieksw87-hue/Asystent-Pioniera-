@@ -1,1772 +1,706 @@
 <!DOCTYPE html>
-<html lang="pl" class="overflow-x-hidden">
+<html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Asystent Pioniera</title>
-  <meta name="theme-color" content="#0f766e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Asystent Pioniera" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aplikacja dla Pioniera</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --bg-app: #f1f5f9;
       --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --bg-page: #f4f7f6;
-      --tile-service: linear-gradient(180deg, #ffffff 0%, #eef7f5 100%);
-      --tile-ldpb: linear-gradient(180deg, #fffbeb 0%, #fef0c7 100%);
-      --tile-total: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
-      --tile-card: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    }
-    html[data-theme="sky"] {
-      --accent: #0369a1;
-      --accent-soft: #e0f2fe;
-      --bg-page: #f2f7fb;
-      --tile-service: linear-gradient(180deg, #f0f9ff 0%, #dbeafe 100%);
-      --tile-ldpb: linear-gradient(180deg, #fefce8 0%, #fef3c7 100%);
-      --tile-total: linear-gradient(180deg, #dcfce7 0%, #a7f3d0 100%);
-    }
-    html[data-theme="lavender"] {
-      --accent: #6d28d9;
-      --accent-soft: #ede9fe;
-      --bg-page: #f7f5fb;
-      --tile-service: linear-gradient(180deg, #faf5ff 0%, #ede9fe 100%);
-      --tile-ldpb: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
-      --tile-total: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
-    }
-    html[data-theme="sand"] {
-      --accent: #b45309;
-      --accent-soft: #fef3c7;
-      --bg-page: #faf7f2;
-      --tile-service: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
-      --tile-ldpb: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
-      --tile-total: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
-    }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
     }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-page);
-      color: #0f172a;
+      background: var(--bg-app);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
     }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-    input[type="month"],
-    input[type="date"],
-    input[type="datetime-local"] {
-      min-width: 0;
-      max-width: 100%;
+    .btn-3d {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
     }
-
-    /* Pastel 3D Tiles & Buttons */
+    .btn-3d:active, .btn-3d.is-pressed {
+      transform: translateY(4px) scale(0.985) !important;
+      filter: brightness(0.97);
+    }
+    .btn-3d-green {
+      box-shadow: 0 5px 0 #15803d, 0 8px 14px rgba(21, 128, 61, 0.22);
+    }
+    .btn-3d-green:active, .btn-3d-green.is-pressed {
+      box-shadow: 0 1px 0 #15803d, 0 2px 4px rgba(21, 128, 61, 0.18) !important;
+    }
+    .btn-3d-teal {
+      box-shadow: 0 5px 0 #0f766e, 0 8px 14px rgba(15, 118, 110, 0.22);
+    }
+    .btn-3d-teal:active, .btn-3d-teal.is-pressed {
+      box-shadow: 0 1px 0 #0f766e, 0 2px 4px rgba(15, 118, 110, 0.18) !important;
+    }
+    .btn-3d-slate {
+      box-shadow: 0 5px 0 #1e293b, 0 8px 14px rgba(30, 41, 59, 0.22);
+    }
+    .btn-3d-slate:active, .btn-3d-slate.is-pressed {
+      box-shadow: 0 1px 0 #1e293b, 0 2px 4px rgba(30, 41, 59, 0.18) !important;
+    }
+    .btn-3d-rose {
+      box-shadow: 0 5px 0 #fda4af, 0 8px 14px rgba(244, 63, 94, 0.16);
+    }
+    .btn-3d-rose:active, .btn-3d-rose.is-pressed {
+      box-shadow: 0 1px 0 #fda4af, 0 2px 4px rgba(244, 63, 94, 0.12) !important;
+    }
+    .btn-3d-mint {
+      box-shadow: 0 5px 0 #6ee7b7, 0 8px 14px rgba(16, 185, 129, 0.18);
+    }
+    .btn-3d-mint:active, .btn-3d-mint.is-pressed {
+      box-shadow: 0 1px 0 #6ee7b7, 0 2px 4px rgba(16, 185, 129, 0.14) !important;
+    }
     .tile-3d {
-      background: var(--tile-card);
-      border: 1px solid rgba(15, 23, 42, 0.08);
-      box-shadow: 0 5px 0 rgba(15, 23, 42, 0.08), 0 10px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.07), 0 12px 24px rgba(15, 23, 42, 0.06);
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .tile-service { background: var(--tile-service); }
-    .tile-ldpb { background: var(--tile-ldpb); }
-    .tile-total {
-      background: var(--tile-total);
-      border-color: rgba(22, 163, 74, 0.25);
-      box-shadow: 0 5px 0 rgba(21, 128, 61, 0.22), 0 10px 20px rgba(22, 163, 74, 0.12);
+    .tile-3d:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.07), 0 6px 12px rgba(15, 23, 42, 0.06);
     }
-
-    .btn-3d {
-      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16), 0 6px 12px rgba(15, 23, 42, 0.08);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
     }
-    .btn-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16), 0 2px 4px rgba(15, 23, 42, 0.06);
-    }
-
-    /* Retro Split-Flap Stopwatch */
-    .retro-panel {
-      background: linear-gradient(180deg, #1b2220 0%, #0e1312 100%);
-      border-bottom: 1px solid #33413b;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
-    }
-    .flap-unit {
-      position: relative;
-      font-family: 'Courier New', Courier, monospace;
-      background: linear-gradient(180deg, #252c2a 0%, #171c1b 49.5%, #0e1211 50.5%, #1c2220 100%);
-      color: #ecfccb;
-      border: 1px solid #3f4f48;
-      border-radius: 12px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 10px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-      user-select: none;
-    }
-    .flap-unit::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 2px;
-      background: rgba(0, 0, 0, 0.78);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-    .flap-hinge-l,
-    .flap-hinge-r {
-      position: absolute;
-      top: 50%;
-      width: 6px;
-      height: 10px;
-      background: #090c0b;
-      border: 1px solid #475569;
-      border-radius: 2px;
-      transform: translateY(-50%);
-      z-index: 2;
-      pointer-events: none;
-    }
-    .flap-hinge-l { left: -1px; }
-    .flap-hinge-r { right: -1px; }
-
-    @keyframes flapTick {
-      0% { transform: rotateX(0deg); }
-      45% { transform: rotateX(-72deg); filter: brightness(1.25); }
-      55% { transform: rotateX(65deg); filter: brightness(0.85); }
-      100% { transform: rotateX(0deg); filter: brightness(1); }
-    }
-    .flap-tick {
-      animation: flapTick 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-origin: center center;
-    }
-    .flap-paused { color: #fde68a; }
-
-    /* Running red LED indicator */
-    .led-running {
-      background: #ef4444;
-      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28), 0 0 12px rgba(239, 68, 68, 0.95);
-    }
-
-    /* Confetti canvas */
-    #confettiCanvas {
+    .confetti-piece {
       position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
+      top: -12px;
+      width: 10px;
+      height: 16px;
+      border-radius: 2px;
       pointer-events: none;
-      z-index: 60;
-      display: none;
+      z-index: 9999;
+      animation: confettiFall 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col lg:flex-row">
+<body class="text-slate-900 antialiased">
 
-  <!-- Confetti Layer -->
-  <canvas id="confettiCanvas"></canvas>
-
-  <!-- Toast feedback (only for goal celebration / non-timer actions) -->
-  <div id="toastBanner" class="fixed top-20 right-3 sm:right-6 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border border-lime-400/40"></div>
-
-  <!-- Hidden Avatar Input -->
-  <input type="file" id="avatarInput" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden" />
-
-  <!-- Sidebar (Desktop & Landscape Tablet >= 1024px) -->
-  <aside class="hidden lg:flex lg:w-[280px] lg:shrink-0 lg:flex-col lg:fixed lg:inset-y-0 tile-3d rounded-none border-r border-slate-200 z-30">
-    <div class="p-4 border-b border-slate-200/70 flex items-center justify-between gap-2.5">
-      <div class="flex items-center gap-3 min-w-0">
-        <button onclick="triggerAvatarPicker()" title="Zmień zdjęcie profilowe" class="w-12 h-12 rounded-2xl overflow-hidden bg-teal-600 text-white flex items-center justify-center shrink-0 btn-3d border border-white/60"></button>
-        <div class="min-w-0">
-          <h1 class="font-extrabold text-slate-900 text-sm leading-tight truncate">Asystent Pioniera</h1>
-          <button onclick="triggerAvatarPicker()" class="text-[11px] font-semibold text-teal-700 hover:underline">Zmień zdjęcie</button>
+  <!-- STOPER -->
+  <header class="bg-black text-white px-4 pt-4 pb-5 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-xl mx-auto">
+      <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-4">
+        <span id="timerDot" class="w-3.5 h-3.5 rounded-full bg-slate-500"></span>
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
+          <div id="tHours" class="text-3xl font-extrabold tabular-nums">00</div>
+          <div class="text-[10px] tracking-widest text-slate-400">GODZ</div>
+        </div>
+        <span class="text-2xl font-bold text-emerald-400">:</span>
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
+          <div id="tMinutes" class="text-3xl font-extrabold tabular-nums">00</div>
+          <div class="text-[10px] tracking-widest text-slate-400">MIN</div>
+        </div>
+        <span class="text-2xl font-bold text-emerald-400">:</span>
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
+          <div id="tSeconds" class="text-3xl font-extrabold tabular-nums">00</div>
+          <div class="text-[10px] tracking-widest text-slate-400">SEK</div>
         </div>
       </div>
-    </div>
 
-    <div class="p-3.5 border-b border-slate-200/70 bg-white/50">
-      <label class="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Profil</label>
-      <div class="flex gap-1.5">
-        <select id="profileSelectDesktop" onchange="switchProfile(this.value)" class="flex-1 min-w-0 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"></select>
-        <button onclick="openProfileModal()" title="Zarządzaj profilami" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold btn-3d">+</button>
+      <div id="timerTypeBar" class="flex justify-center gap-2 mb-3 hidden">
+        <button type="button" onclick="setTimerType('service')" id="typeServiceBtn" class="btn-3d px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-slate-950">Służba</button>
+        <button type="button" onclick="setTimerType('ldpb')" id="typeLdpbBtn" class="btn-3d px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200">LDPB</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <button type="button" id="startStopBtn" onclick="toggleTimer()" class="btn-3d btn-3d-green bg-[#84cc16] text-slate-950 font-bold py-3 rounded-2xl flex items-center justify-center gap-2">
+          <span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span>
+          <span id="startStopLabel">Start</span>
+        </button>
+        <button type="button" onclick="saveTimerEntry()" class="btn-3d btn-3d-teal bg-teal-600 text-white font-bold py-3 rounded-2xl">
+          Zapisz
+        </button>
+        <button type="button" onclick="resetTimer()" class="btn-3d btn-3d-slate bg-slate-800 text-slate-100 font-bold py-3 rounded-2xl border border-slate-600">
+          Wyzeruj
+        </button>
       </div>
     </div>
+  </header>
 
-    <nav class="flex-1 p-2.5 space-y-1">
-      <button data-nav="dashboard" onclick="setTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
-      <button data-nav="calendar" onclick="setTab('calendar')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
-      <button data-nav="studies" onclick="setTab('studies')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
-      <button data-nav="report" onclick="setTab('report')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
-      <button data-nav="settings" onclick="setTab('settings')" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition"></button>
-    </nav>
+  <!-- GŁÓWNA ZAWARTOŚĆ -->
+  <main class="max-w-xl mx-auto px-4 py-4 space-y-4">
 
-    <div class="p-3 border-t border-slate-200/70 space-y-1.5">
-      <button onclick="forceRefreshApp()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold btn-3d">
-        <span>Odśwież aplikację</span>
-      </button>
-      <button onclick="openInstallModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold btn-3d">
-        <span>Ekran główny / Udostępnij</span>
-      </button>
-      <button onclick="openTutorialModal()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-teal-50 text-teal-800 hover:bg-teal-100 text-xs font-semibold btn-3d">
-        <span>Samouczek</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- Main Column -->
-  <div class="flex-1 min-w-0 lg:pl-[280px] flex flex-col min-h-screen">
-    <!-- Enlarged Top Bar (Mobile & Portrait Tablet < 1024px) -->
-    <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-3 py-2.5 sm:py-3 flex items-center justify-between gap-2 shadow-sm">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button id="avatarMobileBtn" onclick="triggerAvatarPicker()" title="Dodaj lub zmień zdjęcie profilowe" class="w-11 h-11 rounded-2xl overflow-hidden bg-teal-600 text-white flex items-center justify-center shrink-0 btn-3d border border-white"></button>
-        <div class="min-w-0">
-          <div class="font-extrabold text-sm text-slate-900 truncate leading-tight">Asystent Pioniera</div>
-          <div id="activeStatusBadge" class="text-[11px] text-teal-700 font-semibold truncate leading-tight"></div>
-        </div>
+    <!-- WIDOK: PULPIT -->
+    <section id="tab-dashboard" class="space-y-4">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h1 id="roleHeading" class="text-2xl font-extrabold tracking-tight">Pionier pomocniczy (15 h)</h1>
+        <select id="profileSelect" onchange="switchProfile(this.value)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold shadow-sm"></select>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="forceRefreshApp()" title="Odśwież aplikację" class="px-2.5 h-9 rounded-xl border border-slate-200 bg-white text-slate-700 text-xs font-bold btn-3d">↻</button>
-        <button onclick="openInstallModal()" title="Ekran główny" class="px-2.5 h-9 rounded-xl bg-slate-900 text-white text-xs font-semibold btn-3d">Apka</button>
-        <button onclick="openTutorialModal()" title="Samouczek" class="px-2.5 h-9 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold btn-3d">Pomoc</button>
-        <select id="profileSelectMobile" onchange="switchProfile(this.value)" class="rounded-xl border border-slate-200 bg-slate-50 px-1.5 py-1.5 text-xs font-medium text-slate-800 max-w-[82px]"></select>
-        <button onclick="openProfileModal()" title="Profile" class="w-9 h-9 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm font-bold btn-3d">+</button>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="changeMonth(-1)" class="btn-3d w-10 h-10 rounded-full bg-white border border-slate-300 font-bold shadow">&lt;</button>
+        <div id="monthLabel" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 font-semibold text-sm shadow-sm">grudzień 2026</div>
+        <button type="button" onclick="changeMonth(1)" class="btn-3d w-10 h-10 rounded-full bg-white border border-slate-300 font-bold shadow">&gt;</button>
+        <button type="button" onclick="goToCurrentMonth()" class="btn-3d px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-white border border-slate-200">Ten miesiąc</button>
+        <button type="button" onclick="openManualEntryModal()" class="btn-3d btn-3d-teal ml-auto px-4 py-2 rounded-xl bg-teal-700 text-white font-bold text-sm">+ Wpis</button>
       </div>
-    </header>
 
-    <!-- Large Retro Split-Flap Stopwatch Bar -->
-    <section class="sticky top-[64px] lg:top-0 z-20 retro-panel">
-      <div class="max-w-6xl mx-auto px-3 sm:px-5 lg:px-6 py-3.5 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3.5">
-        <div class="flex items-center gap-2.5 sm:gap-3">
-          <span id="miniTimerDot" title="Stan stopera" class="w-3.5 h-3.5 rounded-full bg-slate-600 shrink-0 transition"></span>
-
-          <div class="flex items-center gap-1.5 sm:gap-2" aria-live="off">
-            <div id="flapHours" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
-              <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
-              <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
-              <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">GODZ</span>
-            </div>
-            <span class="text-lime-400 font-black text-2xl sm:text-3xl select-none">:</span>
-            <div id="flapMinutes" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
-              <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
-              <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
-              <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">MIN</span>
-            </div>
-            <span class="text-lime-400 font-black text-2xl sm:text-3xl select-none">:</span>
-            <div id="flapSeconds" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
-              <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
-              <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
-              <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">SEK</span>
-            </div>
+      <!-- KAFELEK 1: Aktualna służba -->
+      <div class="tile-3d rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-white to-emerald-50/80 p-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold tracking-wider uppercase text-emerald-900/70">Służba</div>
+            <div id="serviceTileValue" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">0 h 0 min</div>
+            <div id="servicePendingHint" class="mt-1.5 text-xs font-medium text-emerald-800/80 hidden"></div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button type="button" onclick="adjustMonthService(-15)" title="Odejmij 15 min" class="btn-3d btn-3d-rose w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 font-extrabold text-3xl leading-none">−</button>
+            <button type="button" onclick="adjustMonthService(15)" title="Dodaj 15 min" class="btn-3d btn-3d-mint w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 font-extrabold text-3xl leading-none">+</button>
           </div>
         </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <select id="miniTimerType" onchange="updateTimerType(this.value)" class="rounded-xl border border-slate-600 bg-slate-800 px-3 py-2.5 text-sm font-semibold text-lime-200 btn-3d"></select>
-          <div id="miniTimerActions" class="inline-flex items-center gap-2 flex-wrap"></div>
+        <div id="pendingAdjustBar" class="mt-3 pt-3 border-t border-emerald-900/10 flex items-center justify-between gap-2 hidden">
+          <span id="pendingAdjustLabel" class="text-xs font-semibold text-slate-700 tabular-nums"></span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="cancelPendingServiceAdjust()" class="btn-3d px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">Anuluj</button>
+            <button type="button" onclick="commitPendingServiceAdjust()" class="btn-3d btn-3d-green px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-semibold text-white">Zatwierdź</button>
+          </div>
         </div>
+      </div>
+
+      <!-- KAFELEK 2: Łącznie z całego miesiąca -->
+      <div class="tile-3d rounded-2xl bg-gradient-to-br from-emerald-200 via-emerald-300 to-green-300 p-5 border border-emerald-500/20">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-bold tracking-wider uppercase text-emerald-950/80">Łącznie</div>
+          <span id="goalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/75 text-emerald-950 hidden">Cel osiągnięty!</span>
+        </div>
+        <div id="monthTotalTileValue" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 tabular-nums">0 h 0 min</div>
+        <div id="monthTotalSubtext" class="mt-1 text-xs font-medium text-emerald-950/75 tabular-nums">Suma z całego miesiąca</div>
+      </div>
+
+      <!-- LICZNIKI MINUSA: MIESIĄC I ROK -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div id="monthDeficitCard" class="tile-3d rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 border border-rose-200/80 p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-800/80">Minus w miesiącu</span>
+            <span id="monthDeficitStatus" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Brak</span>
+          </div>
+          <div id="monthDeficitValue" class="mt-2 text-2xl font-extrabold text-rose-700 tabular-nums">0 h 0 min</div>
+          <div id="monthDeficitHint" class="mt-1 text-[11px] text-slate-600 tabular-nums">Do celu miesięcznego</div>
+        </div>
+
+        <div id="yearDeficitCard" class="tile-3d rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-900/80">Minus w roku</span>
+            <span id="yearDeficitStatus" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Brak</span>
+          </div>
+          <div id="yearDeficitValue" class="mt-2 text-2xl font-extrabold text-amber-800 tabular-nums">0 h 0 min</div>
+          <div id="yearDeficitHint" class="mt-1 text-[11px] text-slate-600 tabular-nums">Narastająco do końca roku</div>
+        </div>
+      </div>
+
+      <!-- ZAKRES MIESIĘCZNY -->
+      <div class="tile-3d rounded-2xl bg-white p-4 border border-slate-200/70">
+        <div class="flex items-center justify-between text-sm font-bold mb-2">
+          <span>Zakres miesięczny</span>
+          <span id="monthlyRangeText" class="text-emerald-700 tabular-nums">0 h 0 min / 15 h</span>
+        </div>
+        <div class="h-3 w-full rounded-full bg-slate-200 overflow-hidden">
+          <div id="monthlyProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- OSTATNIE WPISY -->
+      <div class="tile-3d rounded-2xl bg-white p-4 border border-slate-200/70">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold">Ostatnie wpisy</h2>
+          <button type="button" onclick="switchTab('report')" class="text-sm font-semibold text-teal-700">Pełna historia →</button>
+        </div>
+        <div id="recentEntriesList" class="text-sm text-slate-500 text-center py-4">Brak wpisów.</div>
       </div>
     </section>
 
-    <main id="appContent" class="flex-1 min-w-0 max-w-6xl w-full mx-auto px-2.5 sm:px-5 lg:px-6 py-4 sm:py-5 pb-24 lg:pb-10 space-y-4 sm:space-y-5"></main>
-  </div>
+    <!-- POZOSTAŁE ZAKŁADKI -->
+    <section id="tab-calendar" class="tile-3d hidden rounded-2xl bg-white p-4">
+      <h2 class="font-bold text-lg mb-2">Kalendarz</h2>
+      <div id="calendarEntriesList" class="space-y-2 text-sm text-slate-600">Brak wpisów w tym miesiącu.</div>
+    </section>
 
-  <!-- Bottom Nav (Mobile & Portrait Tablet < 1024px) -->
-  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-30 safe-bottom">
-    <div class="grid grid-cols-5 px-1 py-1 max-w-xl mx-auto">
-      <button data-mob="dashboard" onclick="setTab('dashboard')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-medium min-w-0"></button>
-      <button data-mob="calendar" onclick="setTab('calendar')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-medium min-w-0"></button>
-      <button data-mob="studies" onclick="setTab('studies')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-medium min-w-0"></button>
-      <button data-mob="report" onclick="setTab('report')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-medium min-w-0"></button>
-      <button data-mob="settings" onclick="setTab('settings')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-medium min-w-0"></button>
+    <section id="tab-courses" class="tile-3d hidden rounded-2xl bg-white p-4">
+      <h2 class="font-bold text-lg mb-2">Kursy biblijne</h2>
+      <p class="text-sm text-slate-600">Liczba aktywnych kursów: <strong id="coursesCount">0</strong></p>
+      <button type="button" onclick="addCourse()" class="btn-3d btn-3d-green mt-3 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">+ Dodaj kurs</button>
+    </section>
+
+    <section id="tab-report" class="tile-3d hidden rounded-2xl bg-white p-4 space-y-3">
+      <h2 class="font-bold text-lg">Raport miesięczny</h2>
+      <pre id="reportText" class="bg-slate-100 p-3 rounded-xl text-xs whitespace-pre-wrap"></pre>
+      <button type="button" onclick="copyReport()" class="btn-3d btn-3d-teal px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">Kopiuj raport</button>
+    </section>
+
+    <section id="tab-settings" class="tile-3d hidden rounded-2xl bg-white p-4 space-y-3">
+      <h2 class="font-bold text-lg">Ustawienia</h2>
+      <label class="block text-sm font-semibold">Rola
+        <select id="roleSelect" onchange="updateProfileRole(this.value)" class="mt-1 w-full rounded-xl border border-slate-300 p-2">
+          <option value="aux15">Pionier pomocniczy (15 h)</option>
+          <option value="aux30">Pionier pomocniczy (30 h)</option>
+          <option value="regular">Pionier stały (50 h)</option>
+        </select>
+      </label>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="exportJson()" class="btn-3d btn-3d-slate px-3 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold">Eksport JSON</button>
+        <button type="button" onclick="addProfile()" class="btn-3d btn-3d-green px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">+ Nowy profil</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- DOLNA NAWIGACJA -->
+  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
+    <div class="max-w-xl mx-auto grid grid-cols-5 text-center text-[11px] font-semibold">
+      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="btn-3d py-2.5 text-teal-700">Pulpit</button>
+      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="btn-3d py-2.5 text-slate-500">Kalendarz</button>
+      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="btn-3d py-2.5 text-slate-500">Kursy</button>
+      <button type="button" data-nav="report" onclick="switchTab('report')" class="btn-3d py-2.5 text-slate-500">Raport</button>
+      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="btn-3d py-2.5 text-slate-500">Ustaw.</button>
     </div>
   </nav>
 
-  <!-- Modal: Install / Share -->
-  <div id="installModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-2.5 sm:p-4">
-    <div class="tile-3d rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-xl space-y-4 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">Ekran główny i udostępnianie</h3>
-        <button onclick="closeInstallModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <div id="installNativeArea" class="hidden">
-        <button onclick="triggerNativeInstall()" class="w-full py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 btn-3d">Zainstaluj aplikację na tym urządzeniu</button>
-      </div>
-      <div class="space-y-2 text-xs text-slate-600 leading-relaxed">
-        <p><strong class="text-slate-800">Android (Chrome):</strong> menu (⋮) → <em>Dodaj do ekranu głównego</em> lub <em>Zainstaluj aplikację</em>.</p>
-        <p><strong class="text-slate-800">iPhone / iPad (Safari):</strong> zapisane dane w aplikacji nie znikną przy odświeżeniu, ale po większej zmianie pliku czasem trzeba usunąć stary skrót, wyczyścić dane witryny w Safari i dodać ponownie przez <em>Do ekranu początkowego</em>.</p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-2 pt-1">
-        <button onclick="shareAppLink()" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 btn-3d">Udostępnij / Kopiuj link</button>
-        <button onclick="closeInstallModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 btn-3d">Zamknij</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Tutorial -->
-  <div id="tutorialModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-2.5 sm:p-4">
-    <div class="tile-3d rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-xl space-y-4 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 border-b border-slate-200/70 pb-3">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">Samouczek</h3>
-        <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 leading-relaxed">
-        <div class="tile-3d tile-service rounded-xl p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Stoper retro z klapkami</div>
-          <p>Czerwona dioda oznacza, że czas płynie. Kliknij Zapisz, aby dodać minuty do kafelków.</p>
-        </div>
-        <div class="tile-3d tile-ldpb rounded-xl p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Pastelowe kafelki 3D i style</div>
-          <p>W zakładce <strong>Ustaw.</strong> zmienisz styl aplikacji, a kliknięcie zdjęcia w górnym pasku ustawia avatar.</p>
-        </div>
-        <div class="tile-3d rounded-xl p-3.5 bg-rose-50/80 border-rose-200 space-y-1">
-          <div class="font-semibold text-rose-900">Kalendarz: święta i Dziś</div>
-          <p>Święta są zaznaczone bladym czerwonym kolorem, a aktualny dzień ma wyróżnioną ramkę i etykietę <strong>Dziś</strong>.</p>
-        </div>
-        <div class="tile-3d tile-total rounded-xl p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Cel miesięczny i konfetti</div>
-          <p>Po osiągnięciu celu miesięcznego pojawia się krótka animacja konfetti, a zielony kafelek pokazuje łączny czas.</p>
-        </div>
-      </div>
-      <div class="flex justify-end">
-        <button onclick="closeTutorialModal()" class="w-full sm:w-auto px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 btn-3d">Rozumiem</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: Add/Edit Log Entry -->
-  <div id="logModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-2.5 sm:p-4">
-    <div class="tile-3d rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-xl space-y-4 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="logModalTitle" class="text-base sm:text-lg font-bold text-slate-900">Dodaj wpis</h3>
-        <button onclick="closeLogModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
-      </div>
-      <form id="logForm" onsubmit="saveLogEntry(event)" class="space-y-3.5">
-        <input type="hidden" id="logId" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Data</label>
-            <input type="date" id="logDate" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-          </div>
-          <div class="min-w-0">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Rodzaj wpisu</label>
-            <select id="logType" onchange="toggleLogTimeFields()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"></select>
-          </div>
-        </div>
-        <div id="logTimeFields" class="space-y-2">
-          <div class="grid grid-cols-2 gap-3">
-            <div class="min-w-0">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Godziny</label>
-              <input type="number" id="logHours" min="0" max="999" value="1" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm tabular-nums" />
-            </div>
-            <div class="min-w-0">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Minuty</label>
-              <input type="number" id="logMinutes" min="0" max="59" step="1" value="0" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm tabular-nums" />
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="adjustModalMinutes(-60)" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold btn-3d">-1 h</button>
-            <button type="button" onclick="adjustModalMinutes(-15)" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold btn-3d">-15 min</button>
-            <button type="button" onclick="adjustModalMinutes(-1)" class="px-2 py-1 rounded-lg border border-slate-200 bg-white text-xs font-semibold btn-3d">-1 min</button>
-            <button type="button" onclick="adjustModalMinutes(1)" class="px-2 py-1 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 text-xs font-semibold btn-3d">+1 min</button>
-            <button type="button" onclick="adjustModalMinutes(15)" class="px-2 py-1 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 text-xs font-semibold btn-3d">+15 min</button>
-            <button type="button" onclick="adjustModalMinutes(60)" class="px-2 py-1 rounded-lg border border-teal-200 bg-teal-50 text-teal-800 text-xs font-semibold btn-3d">+1 h</button>
-          </div>
-        </div>
-        <div class="min-w-0">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Powiązany kurs biblijny (opcjonalnie)</label>
-          <select id="logStudyId" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"></select>
-        </div>
-        <div class="min-w-0">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Notatki</label>
-          <textarea id="logNotes" rows="3" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"></textarea>
-        </div>
-        <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
-          <button type="button" onclick="closeLogModal()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 btn-3d">Anuluj</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 btn-3d">Zapisz</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Add/Edit Study -->
-  <div id="studyModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-2.5 sm:p-4">
-    <div class="tile-3d rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-xl space-y-4 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 id="studyModalTitle" class="text-base sm:text-lg font-bold text-slate-900">Kurs biblijny</h3>
-        <button onclick="closeStudyModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
-      </div>
-      <form id="studyForm" onsubmit="saveStudy(event)" class="space-y-3.5">
-        <input type="hidden" id="studyId" />
-        <div class="min-w-0">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Imię / osoba</label>
-          <input type="text" id="studyName" required class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Publikacja / lekcja</label>
-            <input type="text" id="studyTopic" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-          </div>
-          <div class="min-w-0">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Kolejne spotkanie</label>
-            <input type="datetime-local" id="studyNextDate" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="min-w-0">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Kontakt / telefon</label>
-            <input type="text" id="studyContact" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-          </div>
-          <div class="flex items-end pb-1 sm:pb-2">
-            <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
-              <input type="checkbox" id="studyActive" checked class="rounded border-slate-300 text-teal-600" />
-              Aktywny kurs
-            </label>
-          </div>
-        </div>
-        <div class="min-w-0">
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Notatki</label>
-          <textarea id="studyNotes" rows="3" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"></textarea>
-        </div>
-        <div class="flex flex-col-reverse sm:flex-row justify-end gap-2 pt-2">
-          <button type="button" onclick="closeStudyModal()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 btn-3d">Anuluj</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 btn-3d">Zapisz kurs</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Profiles -->
-  <div id="profileModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-2.5 sm:p-4">
-    <div class="tile-3d rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-xl space-y-4 max-h-[90dvh] overflow-y-auto">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base sm:text-lg font-bold text-slate-900">Profile użytkowników</h3>
-        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
-      </div>
-      <div id="profileList" class="space-y-2 max-h-56 overflow-y-auto"></div>
-      <form onsubmit="createProfile(event)" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-slate-200/70">
-        <input type="text" id="newProfileName" required placeholder="Nowy profil" class="flex-1 min-w-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold shrink-0 btn-3d">Dodaj</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: SMS Confirm -->
-  <div id="smsConfirmModal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-2.5 sm:p-4">
-    <div class="tile-3d rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-xl space-y-4 max-h-[90dvh] overflow-y-auto">
-      <h3 class="text-base sm:text-lg font-bold text-slate-900">Potwierdź wysyłkę SMS</h3>
-      <div class="rounded-xl bg-white/80 border border-slate-200 p-3 text-xs space-y-1">
-        <div class="text-slate-500 break-all">Odbiorca: <strong id="smsConfirmPhone" class="text-slate-800">brak numeru</strong></div>
-        <pre id="smsConfirmBody" class="whitespace-pre-wrap font-sans text-slate-800 pt-1"></pre>
-      </div>
-      <div class="flex flex-col-reverse sm:flex-row justify-end gap-2">
-        <button onclick="closeSmsConfirm()" class="px-4 py-2 rounded-xl border border-slate-200 bg-white text-sm font-medium text-slate-700 btn-3d">Anuluj</button>
-        <button onclick="executeSmsLaunch()" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold btn-3d">Potwierdź i otwórz SMS</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const APP_BUILD_VERSION = '2026-12-26-pastel-3d-v4';
-    const STORAGE_KEY = 'pioneer_assistant_v1';
-    const DEFAULT_TEMPLATE =
-`Sprawozdanie za {monthName} {year}:
-Służba: {serviceHours} godz. ({serviceExact})
-LDPB: {ldpbHours} godz. ({ldpbExact})
-Łącznie: {totalHours} godz. ({totalExact})
-Kursy biblijne: {studiesCount}`;
-
-    const STATUS_CONFIG = {
-      regular: { label: 'Pionier stały', monthlyTarget: 50, yearlyTarget: 600, hasLdpb: true },
-      auxiliary_30: { label: 'Pionier pomocniczy (30 h)', monthlyTarget: 30, yearlyTarget: null, hasLdpb: false },
-      auxiliary_15: { label: 'Pionier pomocniczy (15 h)', monthlyTarget: 15, yearlyTarget: null, hasLdpb: false }
+    const STORAGE_KEY = 'pioneer_app_state_v1';
+    const ROLE_GOALS = { aux15: 15, aux30: 30, regular: 50 };
+    const ROLE_NAMES = {
+      aux15: 'Pionier pomocniczy (15 h)',
+      aux30: 'Pionier pomocniczy (30 h)',
+      regular: 'Pionier stały (50 h)'
     };
 
-    const THEMES = {
-      sage: { label: 'Szałwia (pastel)' },
-      sky: { label: 'Błękit poranka' },
-      lavender: { label: 'Lawenda' },
-      sand: { label: 'Piaskowy' }
-    };
-
-    const MONTHS_PL = [
-      'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
-      'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
-    ];
-
-    let deferredInstallPrompt = null;
-    let historyLimit = 50;
-    let totalLogsCount = 0;
-    let profileIndexCache = { profileId: null, logsRef: null, studiesRef: null, index: null };
-    const holidayCache = new Map();
-    let lastFlapParts = { h: null, m: null, s: null };
-    let toastTimeout = null;
-    const celebratedGoals = new Set();
-
-    function launchConfetti() {
-      const canvas = document.getElementById('confettiCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      canvas.style.display = 'block';
-
-      const colors = ['#16a34a', '#22c55e', '#f59e0b', '#0ea5e9', '#ec4899', '#8b5cf6'];
-      const pieces = Array.from({ length: 90 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * canvas.height * 0.4,
-        w: 6 + Math.random() * 7,
-        h: 4 + Math.random() * 5,
-        vy: 2.6 + Math.random() * 4.2,
-        vx: (Math.random() - 0.5) * 3.2,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.22,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      }));
-
-      const start = performance.now();
-      const duration = 2400;
-
-      function frame(now) {
-        const elapsed = now - start;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const alpha = Math.max(0, 1 - elapsed / duration);
-
-        for (const p of pieces) {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.rot += p.vr;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        }
-
-        if (elapsed < duration) {
-          requestAnimationFrame(frame);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.style.display = 'none';
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    function maybeCelebrateGoal(profileId, ym, statusKey, currentMin, targetHours) {
-      if (!targetHours) return;
-      const key = `${profileId}_${ym}_${statusKey}`;
-      if (currentMin >= targetHours * 60 && !celebratedGoals.has(key)) {
-        celebratedGoals.add(key);
-        launchConfetti();
-        showToast(`Cel miesięczny (${targetHours} h) osiągnięty!`);
-      }
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        el.classList.add('hidden');
-      }, 3600);
-    }
-
-    function invalidateProfileIndex() {
-      profileIndexCache = { profileId: null, logsRef: null, studiesRef: null, index: null };
-    }
-
-    function isRegularPioneer(profile) {
-      return (profile?.settings?.status || 'regular') === 'regular';
-    }
-
-    function applyTheme(themeKey) {
-      const valid = THEMES[themeKey] ? themeKey : 'sage';
-      document.documentElement.setAttribute('data-theme', valid);
-    }
-
-    function triggerAvatarPicker() {
-      document.getElementById('avatarInput')?.click();
-    }
-
-    function handleAvatarUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const size = 160;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          getProfile().settings.avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-          saveState();
-          renderAvatars();
-          showToast('Zaktualizowano zdjęcie profilowe');
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    }
-
-    function removeAvatar() {
-      getProfile().settings.avatarDataUrl = '';
-      saveState();
-      renderAvatars();
-      if (state.activeTab === 'settings') renderAll();
-    }
-
-    function renderAvatars() {
-      const p = getProfile();
-      const src = p.settings.avatarDataUrl;
-      const initials = escapeHtml((p.name || 'AP').slice(0, 2).toUpperCase());
-      const content = src
-        ? `<img src="${src}" alt="Profil" class="w-full h-full object-cover" />`
-        : `<span class="text-xs font-extrabold tracking-wide">${initials}</span>`;
-
-      document.querySelectorAll('aside button[onclick="triggerAvatarPicker()"]').forEach(btn => {
-        if (btn.classList.contains('w-12')) btn.innerHTML = content;
-      });
-      const mobBtn = document.getElementById('avatarMobileBtn');
-      if (mobBtn) mobBtn.innerHTML = content;
-    }
-
-    function forceRefreshApp() {
-      const p = getProfile();
-      if (p?.timer?.running) {
-        p.timer.accumulatedMs = getCurrentTimerMs(p);
-        p.timer.startedAt = Date.now();
-      }
-      saveState();
-      const url = new URL(window.location.href);
-      url.searchParams.set('_r', String(Date.now()));
-      window.location.replace(url.toString());
-    }
-
-    function getEasterSunday(year) {
-      const a = year % 19;
-      const b = Math.floor(year / 100);
-      const c = year % 100;
-      const d = Math.floor(b / 4);
-      const e = b % 4;
-      const f = Math.floor((b + 8) / 25);
-      const g = Math.floor((b - f + 1) / 3);
-      const h = (19 * a + b - d - g + 15) % 30;
-      const i = Math.floor(c / 4);
-      const k = c % 4;
-      const l = (32 + 2 * e + 2 * i - h - k) % 7;
-      const m = Math.floor((a + 11 * h + 22 * l) / 451);
-      const month = Math.floor((h + l - 7 * m + 114) / 31);
-      const day = ((h + l - 7 * m + 114) % 31) + 1;
-      return new Date(year, month - 1, day);
-    }
-
-    function formatIsoDate(date) {
-      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    }
-
-    function getPolishHolidaysMap(year) {
-      if (holidayCache.has(year)) return holidayCache.get(year);
-      const map = new Map();
-      const fixed = [
-        ['01-01', 'Nowy Rok'],
-        ['01-06', 'Trzech Króli'],
-        ['05-01', 'Święto Pracy'],
-        ['05-03', 'Święto Konstytucji 3 Maja'],
-        ['08-15', 'Wniebowzięcie NMP'],
-        ['11-01', 'Wszystkich Świętych'],
-        ['11-11', 'Święto Niepodległości'],
-        ['12-25', 'Boże Narodzenie'],
-        ['12-26', 'Drugi dzień Bożego Narodzenia']
-      ];
-      for (const [md, name] of fixed) map.set(`${year}-${md}`, name);
-
-      const easter = getEasterSunday(year);
-      const addOffset = (days, name) => {
-        const d = new Date(easter.getFullYear(), easter.getMonth(), easter.getDate() + days);
-        map.set(formatIsoDate(d), name);
-      };
-      addOffset(0, 'Wielkanoc');
-      addOffset(1, 'Poniedziałek Wielkanocny');
-      addOffset(49, 'Zesłanie Ducha Świętego');
-      addOffset(60, 'Boże Ciało');
-
-      holidayCache.set(year, map);
-      return map;
-    }
-
-    function setupPwaManifest() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0f766e"/><path fill="#fff" d="M32 36h24c6 0 8 4 8 8v48c-6-4-14-6-22-6H32zm64 0H72c-6 0-8 4-8 8v48c6-4 14-6 22-6h10z"/></svg>`;
-      const manifest = {
-        name: 'Asystent Pioniera',
-        short_name: 'Pionier',
-        id: './?v=' + APP_BUILD_VERSION,
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#f4f7f6',
-        theme_color: '#0f766e',
-        icons: [{ src: 'data:image/svg+xml;base64,' + btoa(svg), sizes: '128x128', type: 'image/svg+xml' }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      const area = document.getElementById('installNativeArea');
-      if (area) area.classList.remove('hidden');
-    });
-
-    function uid() {
-      return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-    }
-
-    function getCurrentYm() {
-      return new Date().toISOString().slice(0, 7);
-    }
-
-    function getTodayIso() {
-      return formatIsoDate(new Date());
-    }
-
-    function shiftYm(ym, deltaMonths) {
-      const [y, m] = ym.split('-').map(Number);
-      const d = new Date(y, (m - 1) + deltaMonths, 1);
+    function currentMonthKey() {
+      const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    function createDefaultProfile(name = 'Profil główny') {
+    function createDefaultState() {
+      const mk = currentMonthKey();
       return {
-        id: uid(),
-        name,
-        settings: { status: 'regular', supervisorPhone: '', smsTemplate: DEFAULT_TEMPLATE, serviceYearStartMonth: 9, theme: 'sage', avatarDataUrl: '' },
-        timer: { running: false, startedAt: null, accumulatedMs: 0, type: 'service', studyId: '' },
-        pendingAdjustments: {},
-        logs: [],
-        studies: []
+        activeProfileId: 'p1',
+        selectedMonth: mk,
+        celebratedMonths: {},
+        profiles: [
+          {
+            id: 'p1',
+            name: 'Profil 1',
+            role: 'aux15',
+            courses: 0,
+            pendingServiceDeltaMs: 0,
+            timer: { running: false, type: 'service', elapsedMs: 0, lastTick: null },
+            entries: []
+          }
+        ]
       };
-    }
-
-    function normalizeState(raw) {
-      const first = createDefaultProfile('Mój profil');
-      if (!raw || !Array.isArray(raw.profiles) || raw.profiles.length === 0) {
-        return { activeTab: 'dashboard', activeProfileId: first.id, selectedMonth: getCurrentYm(), profiles: [first] };
-      }
-      raw.profiles = raw.profiles.map(p => {
-        const status = STATUS_CONFIG[p.settings?.status] ? p.settings.status : 'regular';
-        const allowLdpb = STATUS_CONFIG[status].hasLdpb;
-        return {
-          id: p.id || uid(),
-          name: p.name || 'Profil',
-          settings: {
-            status,
-            supervisorPhone: p.settings?.supervisorPhone || '',
-            smsTemplate: p.settings?.smsTemplate || DEFAULT_TEMPLATE,
-            serviceYearStartMonth: p.settings?.serviceYearStartMonth || 9,
-            theme: THEMES[p.settings?.theme] ? p.settings.theme : 'sage',
-            avatarDataUrl: typeof p.settings?.avatarDataUrl === 'string' ? p.settings.avatarDataUrl : ''
-          },
-          timer: {
-            running: Boolean(p.timer?.running),
-            startedAt: p.timer?.startedAt || null,
-            accumulatedMs: Number(p.timer?.accumulatedMs || 0),
-            type: (allowLdpb && p.timer?.type === 'ldpb') ? 'ldpb' : 'service',
-            studyId: p.timer?.studyId || ''
-          },
-          pendingAdjustments: (p.pendingAdjustments && typeof p.pendingAdjustments === 'object') ? p.pendingAdjustments : {},
-          logs: Array.isArray(p.logs) ? p.logs : [],
-          studies: Array.isArray(p.studies) ? p.studies : []
-        };
-      });
-      if (!raw.profiles.some(p => p.id === raw.activeProfileId)) {
-        raw.activeProfileId = raw.profiles[0].id;
-      }
-      raw.selectedMonth = /^\d{4}-\d{2}$/.test(raw.selectedMonth) ? raw.selectedMonth : getCurrentYm();
-      raw.activeTab = raw.activeTab || 'dashboard';
-      return raw;
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return normalizeState(JSON.parse(raw));
-      } catch (e) { console.error(e); }
-      return normalizeState(null);
     }
 
     let state = loadState();
 
-    function saveState() {
-      invalidateProfileIndex();
+    function loadState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage quota:', e);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch {
+        return createDefaultState();
       }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
     function getProfile() {
       return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
     }
 
-    function getPendingDelta(profile, ym, type) {
-      if (type === 'ldpb' && !isRegularPioneer(profile)) return 0;
-      const key = `${ym}_${type}`;
-      return Number(profile.pendingAdjustments?.[key] || 0);
-    }
-
-    function adjustPendingCard(type, deltaMinutes) {
-      const p = getProfile();
-      if (type === 'ldpb' && !isRegularPioneer(p)) return;
-      const idx = getProfileIndex(p);
-      const stats = idx.byMonth.get(state.selectedMonth) || { serviceMin: 0, ldpbMin: 0 };
-      const currentCatMin = type === 'ldpb' ? stats.ldpbMin : stats.serviceMin;
-      const key = `${state.selectedMonth}_${type}`;
-      const currentPending = Number(p.pendingAdjustments[key] || 0);
-      const nextPending = Math.max(-currentCatMin, currentPending + deltaMinutes);
-
-      if (nextPending === 0) delete p.pendingAdjustments[key];
-      else p.pendingAdjustments[key] = nextPending;
-
-      saveState();
-      renderAll();
-    }
-
-    function cancelPendingCard(type) {
-      const p = getProfile();
-      delete p.pendingAdjustments[`${state.selectedMonth}_${type}`];
-      saveState();
-      renderAll();
-    }
-
-    function commitPendingCard(type) {
-      const p = getProfile();
-      if (type === 'ldpb' && !isRegularPioneer(p)) return;
-      const key = `${state.selectedMonth}_${type}`;
-      const delta = Number(p.pendingAdjustments[key] || 0);
-      if (delta === 0) return;
-
-      const today = getTodayIso();
-      const defaultDate = today.startsWith(state.selectedMonth) ? today : `${state.selectedMonth}-01`;
-      p.logs.push({
-        id: uid(),
-        date: defaultDate,
-        type: type === 'ldpb' ? 'ldpb' : 'service',
-        minutes: delta,
-        studyId: '',
-        notes: delta > 0 ? `Korekta +${delta} min` : `Korekta ${delta} min`
-      });
-
-      delete p.pendingAdjustments[key];
-      saveState();
-      renderAll();
-    }
-
-    function getProfileIndex(profile) {
-      if (
-        profileIndexCache.profileId === profile.id &&
-        profileIndexCache.logsRef === profile.logs &&
-        profileIndexCache.studiesRef === profile.studies &&
-        profileIndexCache.index
-      ) {
-        return profileIndexCache.index;
-      }
-
-      const byMonth = new Map();
-      const byDay = new Map();
-      const studyMinutes = new Map();
-      const studiesById = new Map();
-      let activeStudies = 0;
-
-      for (const s of profile.studies) {
-        studiesById.set(s.id, s);
-        if (s.active) activeStudies++;
-      }
-
-      const sortedLogs = [...profile.logs].sort((a, b) => b.date.localeCompare(a.date));
-
-      for (const l of sortedLogs) {
-        const ym = (l.date || '').slice(0, 7);
-        if (!byMonth.has(ym)) byMonth.set(ym, { serviceMin: 0, ldpbMin: 0, totalMin: 0, logs: [] });
-        const mEntry = byMonth.get(ym);
-        mEntry.logs.push(l);
-
-        if (l.type !== 'planned') {
-          const mins = Number(l.minutes || 0);
-          if (l.type === 'ldpb') mEntry.ldpbMin += mins;
-          else mEntry.serviceMin += mins;
-          mEntry.totalMin = Math.max(0, mEntry.serviceMin + mEntry.ldpbMin);
-
-          if (l.studyId) studyMinutes.set(l.studyId, Math.max(0, (studyMinutes.get(l.studyId) || 0) + mins));
-        }
-
-        if (!byDay.has(l.date)) byDay.set(l.date, { serviceMin: 0, ldpbMin: 0, hasPlanned: false });
-        const dEntry = byDay.get(l.date);
-        if (l.type === 'planned') dEntry.hasPlanned = true;
-        else if (l.type === 'ldpb') dEntry.ldpbMin += Number(l.minutes || 0);
-        else dEntry.serviceMin += Number(l.minutes || 0);
-      }
-
-      const idx = { byMonth, byDay, studyMinutes, studiesById, activeStudies, sortedLogs };
-      profileIndexCache = { profileId: profile.id, logsRef: profile.logs, studiesRef: profile.studies, index: idx };
-      return idx;
-    }
-
-    function formatDuration(minutesTotal) {
-      const sign = minutesTotal < 0 ? '-' : '';
-      const mins = Math.max(0, Math.round(Math.abs(minutesTotal)));
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      return `${sign}${h} h ${m} min`;
-    }
-
-    function formatHoursDecimal(minutesTotal) {
-      return (Math.max(0, minutesTotal) / 60).toFixed(2).replace('.', ',');
-    }
-
-    function getTimerParts(ms) {
-      const totalSec = Math.max(0, Math.floor(ms / 1000));
-      return {
-        h: String(Math.floor(totalSec / 3600)).padStart(2, '0'),
-        m: String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0'),
-        s: String(totalSec % 60).padStart(2, '0')
-      };
+    function formatHm(ms) {
+      const safe = Math.max(0, Number(ms) || 0);
+      const totalMin = Math.round(safe / 60000);
+      return `${Math.floor(totalMin / 60)} h ${totalMin % 60} min`;
     }
 
     function getCurrentTimerMs(profile) {
-      const t = profile.timer;
-      if (!t) return 0;
-      let ms = t.accumulatedMs || 0;
-      if (t.running && t.startedAt) ms += Date.now() - t.startedAt;
-      return ms;
-    }
-
-    function updateFlapUnit(elId, nextVal, prevVal, isPaused) {
-      const unit = document.getElementById(elId);
-      if (!unit) return;
-      const numEl = unit.querySelector('span.tabular-nums');
-      if (numEl) {
-        numEl.textContent = nextVal;
-        numEl.classList.toggle('flap-paused', isPaused);
+      const t = profile.timer || { running: false, elapsedMs: 0, lastTick: null };
+      if (t.running && t.lastTick) {
+        return t.elapsedMs + (Date.now() - t.lastTick);
       }
-      if (prevVal !== null && prevVal !== nextVal) {
-        unit.classList.remove('flap-tick');
-        void unit.offsetWidth;
-        unit.classList.add('flap-tick');
+      return t.elapsedMs || 0;
+    }
+
+    function getMonthServiceMs(profile, monthKey) {
+      return (profile.entries || [])
+        .filter(e => (e.date || '').startsWith(monthKey) && (!e.type || e.type === 'service'))
+        .reduce((sum, e) => sum + (Number(e.durationMs) || 0), 0);
+    }
+
+    function getYearServiceMs(profile, yearKey) {
+      return (profile.entries || [])
+        .filter(e => (e.date || '').startsWith(`${yearKey}-`) && (!e.type || e.type === 'service'))
+        .reduce((sum, e) => sum + (Number(e.durationMs) || 0), 0);
+    }
+
+    function setTimerType(type) {
+      const p = getProfile();
+      if (p.role !== 'regular') return;
+      p.timer.type = type;
+      saveState();
+      renderTimerControls();
+    }
+
+    function toggleTimer() {
+      const p = getProfile();
+      const t = p.timer;
+      if (t.running) {
+        t.elapsedMs = getCurrentTimerMs(p);
+        t.running = false;
+        t.lastTick = null;
+      } else {
+        t.running = true;
+        t.lastTick = Date.now();
       }
-    }
-
-    function getServiceYearStats(profile, ym) {
-      const idx = getProfileIndex(profile);
-      const [y, m] = ym.split('-').map(Number);
-      const startMonth = profile.settings.serviceYearStartMonth || 9;
-      const startYear = m >= startMonth ? y : y - 1;
-      const startKey = `${startYear}-${String(startMonth).padStart(2, '0')}`;
-      const endYear = startMonth === 1 ? startYear : startYear + 1;
-      const endMonth = startMonth === 1 ? 12 : startMonth - 1;
-      const endKey = `${endYear}-${String(endMonth).padStart(2, '0')}`;
-
-      let totalMin = 0;
-      for (const [k, v] of idx.byMonth.entries()) {
-        if (k >= startKey && k <= endKey) totalMin += v.totalMin;
-      }
-      return { totalMin, label: `${startYear}/${endYear}` };
-    }
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
-
-    function switchProfile(id) {
-      state.activeProfileId = id;
-      historyLimit = 50;
       saveState();
-      renderAll();
+      renderTimerControls();
+      updateServiceAndTotalTiles();
     }
 
-    function setTab(tab) {
-      state.activeTab = tab;
-      saveState();
-      renderAll();
-    }
-
-    function goToCurrentMonth() {
-      state.selectedMonth = getCurrentYm();
-      saveState();
-      renderAll();
-    }
-
-    function shiftMonth(delta) {
-      if (state.activeTab !== 'dashboard' && state.activeTab !== 'calendar' && state.activeTab !== 'report') return;
-      state.selectedMonth = shiftYm(state.selectedMonth, delta);
-      saveState();
-      renderAll();
-    }
-
-    function showAllHistory() {
-      historyLimit = totalLogsCount || 1000;
-      renderAll();
-    }
-
-    function renderMiniTimer() {
-      const p = getProfile();
-      const allowLdpb = isRegularPioneer(p);
-      if (!allowLdpb && p.timer.type === 'ldpb') p.timer.type = 'service';
-
-      const ms = getCurrentTimerMs(p);
-      const parts = getTimerParts(ms);
-      const isPaused = !p.timer.running && ms > 0;
-
-      updateFlapUnit('flapHours', parts.h, lastFlapParts.h, isPaused);
-      updateFlapUnit('flapMinutes', parts.m, lastFlapParts.m, isPaused);
-      updateFlapUnit('flapSeconds', parts.s, lastFlapParts.s, isPaused);
-      lastFlapParts = parts;
-
-      const sel = document.getElementById('miniTimerType');
-      const actions = document.getElementById('miniTimerActions');
-      const dot = document.getElementById('miniTimerDot');
-
-      if (sel) {
-        if (allowLdpb) {
-          sel.classList.remove('hidden');
-          sel.innerHTML = `<option value="service">Służba</option><option value="ldpb">LDPB</option>`;
-          sel.value = p.timer.type || 'service';
-        } else {
-          sel.classList.add('hidden');
-        }
-      }
-      if (dot) {
-        dot.className = `w-3.5 h-3.5 rounded-full shrink-0 transition ${
-          p.timer.running ? 'led-running animate-pulse' : (ms > 0 ? 'bg-amber-400' : 'bg-slate-600')
-        }`;
-      }
-
-      if (actions) {
-        actions.innerHTML = `
-          ${!p.timer.running
-            ? `<button onclick="startTimer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lime-500 text-slate-950 text-sm font-extrabold hover:bg-lime-400 btn-3d">
-                 <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
-                 <span>Start</span>
-               </button>`
-            : `<button onclick="pauseTimer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold hover:bg-amber-300 btn-3d">
-                 <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
-                 <span>Pauza</span>
-               </button>`
-          }
-          <button onclick="saveTimerToLog()" class="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-500 btn-3d">Zapisz</button>
-          <button onclick="resetTimer()" title="Wyzeruj stoper" class="px-3 py-2.5 rounded-xl border border-slate-600 bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 btn-3d">Wyzeruj</button>
-        `;
-      }
-    }
-
-    function renderNav() {
-      const navItems = [
-        { id: 'dashboard', label: 'Pulpit', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
-        { id: 'calendar', label: 'Kalendarz', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
-        { id: 'studies', label: 'Kursy', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
-        { id: 'report', label: 'Raport', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
-        { id: 'settings', label: 'Ustaw.', icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z' }
-      ];
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const item = navItems.find(n => n.id === btn.dataset.nav);
-        const active = state.activeTab === item.id;
-        btn.className = `nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition ${active ? 'bg-teal-100/80 text-teal-900 font-semibold btn-3d' : 'text-slate-600 hover:bg-white/60'}`;
-        btn.innerHTML = `<svg class="w-4 h-4 ${active ? 'text-teal-700' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg><span>${item.label}</span>`;
-      });
-
-      document.querySelectorAll('.mob-btn').forEach(btn => {
-        const item = navItems.find(n => n.id === btn.dataset.mob);
-        const active = state.activeTab === item.id;
-        btn.className = `mob-btn flex flex-col items-center py-1 rounded-xl text-[10px] font-medium min-w-0 ${active ? 'text-teal-700 font-semibold' : 'text-slate-400'}`;
-        btn.innerHTML = `<svg class="w-5 h-5 mb-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg><span class="truncate max-w-full">${item.label}</span>`;
-      });
-
-      const p = getProfile();
-      applyTheme(p.settings.theme);
-      renderAvatars();
-
-      const statusCfg = STATUS_CONFIG[p.settings.status] || STATUS_CONFIG.regular;
-      const badge = document.getElementById('activeStatusBadge');
-      if (badge) badge.textContent = statusCfg.label;
-
-      ['profileSelectDesktop', 'profileSelectMobile'].forEach(id => {
-        const sel = document.getElementById(id);
-        if (!sel) return;
-        sel.innerHTML = state.profiles.map(pr => `<option value="${pr.id}" ${pr.id === p.id ? 'selected' : ''}>${escapeHtml(pr.name)}</option>`).join('');
-      });
-    }
-
-    function monthToolbarHtml() {
-      const isCurrent = state.selectedMonth === getCurrentYm();
-      return `
-        <div class="flex items-center gap-1 flex-wrap min-w-0">
-          <button onclick="shiftMonth(-1)" title="Poprzedni miesiąc" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shrink-0 btn-3d">&lt;</button>
-          <input type="month" value="${state.selectedMonth}" onchange="state.selectedMonth=this.value;saveState();renderAll();" class="rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-xs font-medium text-slate-800 max-w-[136px] sm:max-w-none" />
-          <button onclick="shiftMonth(1)" title="Kolejny miesiąc" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shrink-0 btn-3d">&gt;</button>
-          <button onclick="goToCurrentMonth()" ${isCurrent ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition shrink-0 ${isCurrent ? 'border-slate-100 bg-slate-50 text-slate-400 cursor-default' : 'border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 btn-3d'}">Ten miesiąc</button>
-        </div>
-      `;
-    }
-
-    function renderLogRow(log, studiesById) {
-      const study = log.studyId ? studiesById.get(log.studyId) : null;
-      const badge = log.type === 'ldpb'
-        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">LDPB</span>`
-        : log.type === 'planned'
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-100 text-sky-800">Plan</span>`
-          : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-teal-100 text-teal-800">Służba</span>`;
-
-      return `
-        <div class="py-2.5 flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-semibold text-slate-900 tabular-nums">${escapeHtml(log.date)}</span>
-              ${badge}
-              ${log.type !== 'planned' ? `<span class="text-xs font-bold text-slate-800 tabular-nums">${formatDuration(log.minutes)}</span>` : ''}
-              ${study ? `<span class="text-[11px] text-teal-700 font-medium truncate">• ${escapeHtml(study.name)}</span>` : ''}
-            </div>
-            ${log.notes ? `<p class="text-xs text-slate-500 mt-0.5 break-words">${escapeHtml(log.notes)}</p>` : ''}
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="openLogModal('${log.id}')" class="px-2 py-1 rounded-lg text-[11px] font-medium text-slate-600 hover:bg-slate-100">Edytuj</button>
-            <button onclick="deleteLog('${log.id}')" class="px-2 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50">Usuń</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAdjustableCard({ title, type, baseMin, pendingMin, tileClass, labelClass, valueClass }) {
-      const previewMin = Math.max(0, baseMin + pendingMin);
-      const pendingLabel = pendingMin > 0 ? `+${pendingMin} min` : `${pendingMin} min`;
-      return `
-        <div class="tile-3d ${tileClass} rounded-2xl p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-xs font-bold uppercase tracking-wider ${labelClass}">${title}</div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="adjustPendingCard('${type}', 15)" title="Dodaj 15 min" class="w-14 h-14 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-700 font-black text-3xl leading-none flex items-center justify-center btn-3d">+</button>
-              <button type="button" onclick="adjustPendingCard('${type}', -15)" title="Odejmij 15 min" class="w-14 h-14 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-3xl leading-none flex items-center justify-center btn-3d">&minus;</button>
-            </div>
-          </div>
-          <div class="flex items-baseline justify-between gap-2 flex-wrap">
-            <div class="text-2xl sm:text-3xl font-extrabold ${valueClass} tabular-nums">${formatDuration(previewMin)}</div>
-            ${pendingMin !== 0 ? `
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold px-2.5 py-1 rounded-full ${pendingMin > 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} tabular-nums">${pendingLabel}</span>
-                <button type="button" onclick="commitPendingCard('${type}')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold btn-3d">Zatwierdź</button>
-                <button type="button" onclick="cancelPendingCard('${type}')" class="px-2 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-600 hover:bg-slate-50 btn-3d">&times;</button>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderDashboard() {
-      const p = getProfile();
-      const allowLdpb = isRegularPioneer(p);
-      const idx = getProfileIndex(p);
-      const statusCfg = STATUS_CONFIG[p.settings.status] || STATUS_CONFIG.regular;
-      const stats = idx.byMonth.get(state.selectedMonth) || { serviceMin: 0, ldpbMin: 0, totalMin: 0, logs: [] };
-      const yearStats = getServiceYearStats(p, state.selectedMonth);
-
-      const pendingService = getPendingDelta(p, state.selectedMonth, 'service');
-      const pendingLdpb = allowLdpb ? getPendingDelta(p, state.selectedMonth, 'ldpb') : 0;
-      const effectiveServiceMin = Math.max(0, stats.serviceMin + pendingService);
-      const effectiveLdpbMin = allowLdpb ? Math.max(0, stats.ldpbMin + pendingLdpb) : 0;
-      const totalWithPendingMin = effectiveServiceMin + effectiveLdpbMin;
-      const yearWithPendingMin = Math.max(0, yearStats.totalMin + pendingService + pendingLdpb);
-
-      const monthlyTargetMin = statusCfg.monthlyTarget * 60;
-      const goalReached = totalWithPendingMin >= monthlyTargetMin;
-      const pctMonth = Math.min(100, Math.round((totalWithPendingMin / monthlyTargetMin) * 100));
-
-      maybeCelebrateGoal(p.id, state.selectedMonth, p.settings.status, totalWithPendingMin, statusCfg.monthlyTarget);
-
-      const yearlyHtml = statusCfg.yearlyTarget
-        ? (() => {
-            const targetMin = statusCfg.yearlyTarget * 60;
-            const pctYear = Math.min(100, Math.round((yearWithPendingMin / targetMin) * 100));
-            return `
-              <div class="tile-3d rounded-2xl p-4 sm:p-5 space-y-2.5 min-w-0">
-                <div class="flex items-baseline justify-between gap-2 flex-wrap">
-                  <span class="text-sm sm:text-base font-bold text-slate-800">Rok służbowy ${yearStats.label}</span>
-                  <span class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums">${formatDuration(yearWithPendingMin)} / ${statusCfg.yearlyTarget} h</span>
-                </div>
-                <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden border border-slate-200/70">
-                  <div class="h-full bg-teal-600 rounded-full" style="width:${pctYear}%"></div>
-                </div>
-              </div>`;
-          })()
-        : '';
-
-      const recentLogs = stats.logs.slice(0, 6);
-
-      return `
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 min-w-0">
-          <div class="min-w-0">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">${statusCfg.label}</h2>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-            ${monthToolbarHtml()}
-            <button onclick="openLogModal()" class="px-3.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 shrink-0 btn-3d">+ Wpis</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 ${allowLdpb ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-3.5">
-          ${renderAdjustableCard({
-            title: 'Służba',
-            type: 'service',
-            baseMin: stats.serviceMin,
-            pendingMin: pendingService,
-            tileClass: 'tile-service',
-            labelClass: 'text-slate-600',
-            valueClass: 'text-slate-900'
-          })}
-          ${allowLdpb ? renderAdjustableCard({
-            title: 'LDPB',
-            type: 'ldpb',
-            baseMin: stats.ldpbMin,
-            pendingMin: pendingLdpb,
-            tileClass: 'tile-ldpb',
-            labelClass: 'text-amber-800',
-            valueClass: 'text-amber-950'
-          }) : ''}
-          <div class="tile-3d tile-total rounded-2xl p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Łącznie</div>
-              ${goalReached ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold uppercase">Cel osiągnięty</span>` : ''}
-            </div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950 tabular-nums">${formatDuration(totalWithPendingMin)}</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 ${statusCfg.yearlyTarget ? 'md:grid-cols-2' : ''} gap-3.5">
-          <div class="tile-3d rounded-2xl p-4 sm:p-5 space-y-2.5 min-w-0">
-            <div class="flex items-baseline justify-between gap-2 flex-wrap">
-              <span class="text-sm sm:text-base font-bold text-slate-800">Zakres miesięczny</span>
-              <span class="text-lg sm:text-2xl font-extrabold text-emerald-700 tabular-nums">${formatDuration(totalWithPendingMin)} / ${statusCfg.monthlyTarget} h</span>
-            </div>
-            <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden border border-slate-200/70">
-              <div class="h-full bg-emerald-600 rounded-full" style="width:${pctMonth}%"></div>
-            </div>
-          </div>
-          ${yearlyHtml}
-        </div>
-
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-2 min-w-0">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm text-slate-900">Ostatnie wpisy</h3>
-            <button onclick="setTab('calendar')" class="text-xs font-semibold text-teal-700 hover:underline">Pełna historia →</button>
-          </div>
-          ${recentLogs.length === 0
-            ? `<p class="text-xs text-slate-400 py-3 text-center">Brak wpisów.</p>`
-            : `<div class="divide-y divide-slate-200/60">${recentLogs.map(l => renderLogRow(l, idx.studiesById)).join('')}</div>`
-          }
-        </div>
-      `;
-    }
-
-    function renderCalendar() {
-      const p = getProfile();
-      const allowLdpb = isRegularPioneer(p);
-      const idx = getProfileIndex(p);
-      const [year, month] = state.selectedMonth.split('-').map(Number);
-      const startWeekday = (new Date(year, month - 1, 1).getDay() + 6) % 7;
-      const daysInMonth = new Date(year, month, 0).getDate();
-      const holidays = getPolishHolidaysMap(year);
-      const todayIso = getTodayIso();
-
-      const cells = [];
-      for (let i = 0; i < startWeekday; i++) cells.push(`<div class="h-16 sm:h-20 rounded-xl bg-white/40"></div>`);
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const day = idx.byDay.get(iso);
-        const holidayName = holidays.get(iso);
-        const isToday = iso === todayIso;
-
-        let cellStyle = 'border-slate-200/80 bg-white/90 hover:border-teal-400';
-        if (holidayName) cellStyle = 'border-rose-200 bg-rose-50/95 hover:border-rose-400';
-        if (isToday) cellStyle += ' ring-2 ring-teal-600 ring-offset-1';
-
-        cells.push(`
-          <button onclick="openLogModal(null, '${iso}')" title="${escapeHtml(holidayName ? `${iso} — ${holidayName}` : iso)}" class="h-16 sm:h-20 rounded-xl border ${cellStyle} p-1 sm:p-1.5 flex flex-col items-start justify-between text-left transition min-w-0 shadow-sm">
-            <div class="w-full flex items-center justify-between gap-0.5">
-              <span class="text-[11px] font-bold tabular-nums ${holidayName ? 'text-rose-800' : 'text-slate-700'}">${d}</span>
-              ${isToday ? `<span class="px-1 py-0.5 rounded bg-teal-600 text-white text-[8px] font-bold uppercase leading-none">Dziś</span>` : ''}
-            </div>
-            <div class="w-full space-y-0.5 overflow-hidden">
-              ${holidayName ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-rose-100/90 text-rose-800 truncate">${escapeHtml(holidayName)}</div>` : ''}
-              ${day?.serviceMin ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-teal-50 text-teal-800 truncate">${formatDuration(day.serviceMin)}</div>` : ''}
-              ${(allowLdpb && day?.ldpbMin) ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-amber-50 text-amber-800 truncate">LDPB ${formatDuration(day.ldpbMin)}</div>` : ''}
-              ${day?.hasPlanned ? `<div class="text-[8px] sm:text-[9px] font-semibold px-1 rounded bg-sky-50 text-sky-800 truncate">Plan</div>` : ''}
-            </div>
-          </button>
-        `);
-      }
-
-      totalLogsCount = idx.sortedLogs.length;
-      const visibleLogs = idx.sortedLogs.slice(0, historyLimit);
-
-      return `
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 min-w-0">
-          <div class="flex items-center gap-3 flex-wrap">
-            <h2 class="text-lg font-bold text-slate-900">Kalendarz i historia</h2>
-            <div class="flex items-center gap-2 text-[11px] font-medium">
-              <span class="inline-flex items-center gap-1 text-rose-800"><span class="w-2.5 h-2.5 rounded bg-rose-200 border border-rose-300 inline-block"></span>Święta</span>
-              <span class="inline-flex items-center gap-1 text-teal-800"><span class="w-2.5 h-2.5 rounded ring-2 ring-teal-600 bg-white inline-block"></span>Dziś</span>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-            ${monthToolbarHtml()}
-            <button onclick="openLogModal(null, null, 'planned')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700 shrink-0 btn-3d">+ Plan</button>
-          </div>
-        </div>
-
-        <div class="tile-3d rounded-2xl p-2 sm:p-3 min-w-0">
-          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-400 mb-1.5">
-            <div>Pn</div><div>Wt</div><div>Śr</div><div>Cz</div><div>Pt</div><div>Sb</div><div>Nd</div>
-          </div>
-          <div class="grid grid-cols-7 gap-1">${cells.join('')}</div>
-        </div>
-
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-2 min-w-0">
-          <h3 class="font-bold text-sm text-slate-900">Historia (${visibleLogs.length} / ${totalLogsCount})</h3>
-          ${visibleLogs.length === 0
-            ? `<p class="text-xs text-slate-400 py-3 text-center">Brak wpisów.</p>`
-            : `<div class="divide-y divide-slate-200/60">${visibleLogs.map(l => renderLogRow(l, idx.studiesById)).join('')}</div>`
-          }
-          ${totalLogsCount > historyLimit
-            ? `<div class="pt-2 flex flex-wrap gap-2">
-                <button onclick="historyLimit += 100; renderAll();" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 btn-3d">Pokaż kolejne 100</button>
-                <button onclick="showAllHistory()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 btn-3d">Pokaż wszystkie</button>
-              </div>`
-            : ''
-          }
-        </div>
-      `;
-    }
-
-    function renderStudies() {
-      const p = getProfile();
-      const idx = getProfileIndex(p);
-      return `
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <h2 class="text-lg font-bold text-slate-900">Kursy biblijne</h2>
-          <button onclick="openStudyModal()" class="px-3.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 shrink-0 btn-3d">+ Nowy kurs</button>
-        </div>
-        ${p.studies.length === 0
-          ? `<div class="tile-3d rounded-2xl p-6 text-center text-xs text-slate-400">Brak kursów biblijnych.</div>`
-          : `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">${p.studies.map(s => {
-              const totalMin = idx.studyMinutes.get(s.id) || 0;
-              return `
-                <div class="tile-3d tile-service rounded-2xl p-4 space-y-2.5 min-w-0">
-                  <div class="flex items-start justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <h3 class="font-bold text-sm text-slate-900 break-words">${escapeHtml(s.name)}</h3>
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${s.active ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-600'}">${s.active ? 'Aktywny' : 'Archiwalny'}</span>
-                      </div>
-                      ${s.topic ? `<p class="text-xs text-slate-500 break-words">${escapeHtml(s.topic)}</p>` : ''}
-                    </div>
-                    <span class="text-xs font-bold text-teal-700 tabular-nums shrink-0">${formatDuration(totalMin)}</span>
-                  </div>
-                  ${s.nextDate ? `<div class="text-xs text-sky-700 font-medium break-words">Spotkanie: ${escapeHtml(s.nextDate.replace('T', ' '))}</div>` : ''}
-                  ${s.contact ? `<div class="text-xs text-slate-500 break-words">Kontakt: ${escapeHtml(s.contact)}</div>` : ''}
-                  ${s.notes ? `<p class="text-xs text-slate-600 bg-white/70 rounded-xl p-2 break-words">${escapeHtml(s.notes)}</p>` : ''}
-                  <div class="flex items-center justify-between pt-1 gap-2 flex-wrap">
-                    <button onclick="openLogModal(null, null, 'service', '${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-white text-teal-800 text-xs font-semibold btn-3d">+ Zaloguj wizytę</button>
-                    <div class="flex gap-1">
-                      <button onclick="openStudyModal('${s.id}')" class="px-2 py-1 rounded-lg text-xs text-slate-600 hover:bg-white/60">Edytuj</button>
-                      <button onclick="deleteStudy('${s.id}')" class="px-2 py-1 rounded-lg text-xs text-rose-600 hover:bg-rose-50">Usuń</button>
-                    </div>
-                  </div>
-                </div>
-              `;
-            }).join('')}</div>`
-        }
-      `;
-    }
-
-    function buildSmsText(profile, ym, customTemplate) {
-      const idx = getProfileIndex(profile);
-      const allowLdpb = isRegularPioneer(profile);
-      const [y, m] = ym.split('-').map(Number);
-      const stats = idx.byMonth.get(ym) || { serviceMin: 0, ldpbMin: 0, totalMin: 0 };
-      const serviceMin = stats.serviceMin;
-      const ldpbMin = allowLdpb ? stats.ldpbMin : 0;
-      const totalMin = serviceMin + ldpbMin;
-
-      const tpl = customTemplate ?? profile.settings.smsTemplate ?? DEFAULT_TEMPLATE;
-      let out = tpl
-        .replaceAll('{monthName}', MONTHS_PL[m - 1] || '')
-        .replaceAll('{year}', String(y))
-        .replaceAll('{serviceHours}', formatHoursDecimal(serviceMin))
-        .replaceAll('{serviceExact}', formatDuration(serviceMin))
-        .replaceAll('{ldpbHours}', formatHoursDecimal(ldpbMin))
-        .replaceAll('{ldpbExact}', formatDuration(ldpbMin))
-        .replaceAll('{totalHours}', formatHoursDecimal(totalMin))
-        .replaceAll('{totalExact}', formatDuration(totalMin))
-        .replaceAll('{studiesCount}', String(idx.activeStudies));
-
-      if (!allowLdpb) out = out.split('\n').filter(line => !/ldpb/i.test(line)).join('\n');
-      return out.trim();
-    }
-
-    function renderReport() {
-      const p = getProfile();
-      const smsText = buildSmsText(p, state.selectedMonth);
-      return `
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2 min-w-0">
-          <h2 class="text-lg font-bold text-slate-900">Raport miesięczny i SMS</h2>
-          ${monthToolbarHtml()}
-        </div>
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-3 min-w-0">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="min-w-0">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Numer nadzorcy</label>
-              <input type="tel" value="${escapeHtml(p.settings.supervisorPhone || '')}" onchange="updateSupervisorPhone(this.value)" placeholder="+48 600 000 000" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm" />
-            </div>
-            <div class="flex items-end">
-              <button onclick="resetSmsTemplate()" class="w-full sm:w-auto px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-600 btn-3d">Przywróć szablon</button>
-            </div>
-          </div>
-          <textarea id="smsEditor" rows="7" onchange="updateSmsTemplate(this.value)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm leading-relaxed">${escapeHtml(smsText)}</textarea>
-          <div class="flex flex-col sm:flex-row flex-wrap gap-2">
-            <button onclick="openSmsConfirm()" class="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-semibold hover:bg-teal-700 btn-3d">Wyślij raport</button>
-            <button onclick="copySmsText()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 btn-3d">Kopiuj treść</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderSettings() {
-      const p = getProfile();
-      return `
-        <h2 class="text-lg font-bold text-slate-900">Ustawienia i kopia zapasowa</h2>
-
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-3 min-w-0">
-          <h3 class="font-bold text-sm text-slate-900">Styl aplikacji (pastelowy 3D)</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            ${Object.entries(THEMES).map(([key, cfg]) => {
-              const active = (p.settings.theme || 'sage') === key;
-              return `<button type="button" onclick="updateTheme('${key}')" class="px-3 py-2.5 rounded-xl text-xs font-bold border btn-3d ${active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-200 bg-white text-slate-800'}">${cfg.label}</button>`;
-            }).join('')}
-          </div>
-        </div>
-
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-3 min-w-0">
-          <h3 class="font-bold text-sm text-slate-900">Zdjęcie profilowe</h3>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <button type="button" onclick="triggerAvatarPicker()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold btn-3d">Wybierz zdjęcie</button>
-            ${p.settings.avatarDataUrl ? `<button type="button" onclick="removeAvatar()" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold btn-3d">Usuń zdjęcie</button>` : ''}
-          </div>
-        </div>
-
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-3 min-w-0">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="min-w-0">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Status służby</label>
-              <select onchange="updateStatus(this.value)" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
-                <option value="regular" ${p.settings.status === 'regular' ? 'selected' : ''}>Pionier stały (50 h / mies., 600 h / rok, LDPB)</option>
-                <option value="auxiliary_30" ${p.settings.status === 'auxiliary_30' ? 'selected' : ''}>Pionier pomocniczy (30 h / mies.)</option>
-                <option value="auxiliary_15" ${p.settings.status === 'auxiliary_15' ? 'selected' : ''}>Pionier pomocniczy (15 h / mies.)</option>
-              </select>
-            </div>
-            <div class="min-w-0">
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Początek roku służbowego</label>
-              <select onchange="updateYearStart(Number(this.value))" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm">
-                ${MONTHS_PL.map((m, i) => `<option value="${i + 1}" ${p.settings.serviceYearStartMonth === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <div class="tile-3d rounded-2xl p-3.5 sm:p-4 space-y-2.5 min-w-0">
-          <h3 class="font-bold text-sm text-slate-900">Kopia zapasowa (JSON)</h3>
-          <div class="flex flex-col sm:flex-row flex-wrap gap-2">
-            <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold text-center btn-3d">Eksportuj kopię</button>
-            <label class="px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer text-center btn-3d">
-              Importuj kopię
-              <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderAll() {
-      renderNav();
-      renderMiniTimer();
-      const el = document.getElementById('appContent');
-      if (state.activeTab === 'calendar') el.innerHTML = renderCalendar();
-      else if (state.activeTab === 'studies') el.innerHTML = renderStudies();
-      else if (state.activeTab === 'report') el.innerHTML = renderReport();
-      else if (state.activeTab === 'settings') el.innerHTML = renderSettings();
-      else el.innerHTML = renderDashboard();
-    }
-
-    function setupMonthSwipe() {
-      const target = document.getElementById('appContent');
-      if (!target) return;
-      let startX = 0, startY = 0, ignore = false;
-
-      target.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        const tag = e.target?.tagName;
-        ignore = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-      }, { passive: true });
-
-      target.addEventListener('touchend', (e) => {
-        if (ignore || !e.changedTouches.length) return;
-        const anyModalOpen = ['installModal', 'tutorialModal', 'logModal', 'studyModal', 'profileModal', 'smsConfirmModal']
-          .some(id => !document.getElementById(id)?.classList.contains('hidden'));
-        if (anyModalOpen) return;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
-        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-          if (dx < 0) shiftMonth(1);
-          else shiftMonth(-1);
-        }
-      }, { passive: true });
-    }
-
-    function syncFromStorageAndRender() {
-      state = loadState();
-      invalidateProfileIndex();
-      renderAll();
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') syncFromStorageAndRender();
-      else saveState();
-    });
-    window.addEventListener('focus', syncFromStorageAndRender);
-    window.addEventListener('pageshow', syncFromStorageAndRender);
-    window.addEventListener('storage', (e) => {
-      if (e.key === STORAGE_KEY) syncFromStorageAndRender();
-    });
-
-    function startTimer() {
-      const p = getProfile();
-      p.timer.running = true;
-      p.timer.startedAt = Date.now();
-      saveState();
-      renderMiniTimer();
-    }
-
-    function pauseTimer() {
-      const p = getProfile();
-      if (!p.timer.running) return;
-      p.timer.accumulatedMs = getCurrentTimerMs(p);
-      p.timer.running = false;
-      p.timer.startedAt = null;
-      saveState();
-      renderMiniTimer();
-    }
-
-    function updateTimerType(type) {
-      const p = getProfile();
-      p.timer.type = (type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service';
-      saveState();
-    }
-
-    function saveTimerToLog() {
+    function saveTimerEntry() {
       const p = getProfile();
       const ms = getCurrentTimerMs(p);
-      if (ms < 1000) {
-        alert('Stoper jest wyzerowany.');
-        return;
-      }
-      const minsToSave = Math.max(1, Math.round(ms / 60000));
-      const entryType = (p.timer.type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service';
-      const today = getTodayIso();
-      const todayYm = today.slice(0, 7);
-
-      p.logs.push({
-        id: uid(),
+      if (ms < 1000) return alert('Brak czasu na stoperze do zapisania.');
+      const today = new Date().toISOString().slice(0, 10);
+      p.entries.unshift({
+        id: String(Date.now()),
         date: today,
-        type: entryType,
-        minutes: minsToSave,
-        studyId: p.timer.studyId || '',
-        notes: `Zapisano ze stopera (${minsToSave} min)`
+        type: p.role === 'regular' ? p.timer.type : 'service',
+        durationMs: ms,
+        note: 'Stoper'
       });
-      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: entryType, studyId: '' };
-
-      if (state.selectedMonth !== todayYm) {
-        state.selectedMonth = todayYm;
-      }
-
+      p.timer = { running: false, type: 'service', elapsedMs: 0, lastTick: null };
       saveState();
-      renderAll();
+      renderDashboard();
     }
 
     function resetTimer() {
       const p = getProfile();
-      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer.type || 'service', studyId: '' };
+      p.timer = { running: false, type: 'service', elapsedMs: 0, lastTick: null };
       saveState();
-      renderMiniTimer();
+      renderTimerControls();
+      updateServiceAndTotalTiles();
     }
 
-    function openInstallModal() { const m = document.getElementById('installModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeInstallModal() { const m = document.getElementById('installModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    async function triggerNativeInstall() { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; closeInstallModal(); }
-    async function shareAppLink() { const url = window.location.href; if (navigator.share) { try { await navigator.share({ title: 'Asystent Pioniera', url }); return; } catch {} } try { await navigator.clipboard.writeText(url); alert('Skopiowano link do aplikacji.'); } catch { alert(url); } }
-
-    function openTutorialModal() { const m = document.getElementById('tutorialModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-    function closeTutorialModal() { const m = document.getElementById('tutorialModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-    function toggleLogTimeFields() { const type = document.getElementById('logType').value; document.getElementById('logTimeFields').classList.toggle('hidden', type === 'planned'); }
-    function adjustModalMinutes(delta) {
-      const hEl = document.getElementById('logHours'), mEl = document.getElementById('logMinutes');
-      const next = Math.max(0, (Number(hEl.value || 0) * 60 + Number(mEl.value || 0)) + delta);
-      hEl.value = Math.floor(next / 60); mEl.value = next % 60;
-    }
-
-    function openLogModal(logId = null, dateStr = null, defaultType = 'service', defaultStudyId = '') {
-      const p = getProfile(), allowLdpb = isRegularPioneer(p);
-      const typeSel = document.getElementById('logType');
-      typeSel.innerHTML = `<option value="service">Służba (ogólna)</option>${allowLdpb ? `<option value="ldpb">LDPB (oddzielnie)</option>` : ''}<option value="planned">Planowany dzień służby</option>`;
-      const sel = document.getElementById('logStudyId');
-      sel.innerHTML = `<option value="">— brak —</option>` + p.studies.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
-      if (logId) {
-        const log = p.logs.find(l => l.id === logId); if (!log) return;
-        document.getElementById('logModalTitle').textContent = 'Edytuj wpis';
-        document.getElementById('logId').value = log.id; document.getElementById('logDate').value = log.date;
-        typeSel.value = (log.type === 'ldpb' && !allowLdpb) ? 'service' : log.type;
-        document.getElementById('logHours').value = Math.floor((log.minutes || 0) / 60);
-        document.getElementById('logMinutes').value = (log.minutes || 0) % 60;
-        document.getElementById('logStudyId').value = log.studyId || ''; document.getElementById('logNotes').value = log.notes || '';
-      } else {
-        document.getElementById('logModalTitle').textContent = 'Dodaj wpis';
-        document.getElementById('logId').value = ''; document.getElementById('logDate').value = dateStr || getTodayIso();
-        typeSel.value = (defaultType === 'ldpb' && !allowLdpb) ? 'service' : defaultType;
-        document.getElementById('logHours').value = 0; document.getElementById('logMinutes').value = 15;
-        document.getElementById('logStudyId').value = defaultStudyId || ''; document.getElementById('logNotes').value = '';
-      }
-      toggleLogTimeFields();
-      const m = document.getElementById('logModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeLogModal() { const m = document.getElementById('logModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-
-    function saveLogEntry(e) {
-      e.preventDefault(); const p = getProfile(), id = document.getElementById('logId').value;
-      let type = document.getElementById('logType').value; if (type === 'ldpb' && !isRegularPioneer(p)) type = 'service';
-      const mins = type === 'planned' ? 0 : (Number(document.getElementById('logHours').value || 0) * 60 + Number(document.getElementById('logMinutes').value || 0));
-      const entry = { id: id || uid(), date: document.getElementById('logDate').value, type, minutes: mins, studyId: document.getElementById('logStudyId').value, notes: document.getElementById('logNotes').value.trim() };
-      if (id) p.logs = p.logs.map(l => l.id === id ? entry : l); else p.logs.push(entry);
-      saveState(); closeLogModal(); renderAll();
-    }
-    function deleteLog(id) { if (!confirm('Usunąć ten wpis?')) return; const p = getProfile(); p.logs = p.logs.filter(l => l.id !== id); saveState(); renderAll(); }
-
-    function openStudyModal(studyId = null) {
+    function openManualEntryModal() {
+      const input = prompt('Podaj czas w minutach (np. 60):', '60');
+      if (!input) return;
+      const mins = Number(input);
+      if (!Number.isFinite(mins) || mins <= 0) return;
       const p = getProfile();
-      if (studyId) {
-        const s = p.studies.find(x => x.id === studyId); if (!s) return;
-        document.getElementById('studyModalTitle').textContent = 'Edytuj kurs'; document.getElementById('studyId').value = s.id;
-        document.getElementById('studyName').value = s.name; document.getElementById('studyTopic').value = s.topic || '';
-        document.getElementById('studyNextDate').value = s.nextDate || ''; document.getElementById('studyContact').value = s.contact || '';
-        document.getElementById('studyActive').checked = s.active !== false; document.getElementById('studyNotes').value = s.notes || '';
-      } else {
-        document.getElementById('studyModalTitle').textContent = 'Nowy kurs'; document.getElementById('studyId').value = '';
-        document.getElementById('studyName').value = ''; document.getElementById('studyTopic').value = '';
-        document.getElementById('studyNextDate').value = ''; document.getElementById('studyContact').value = '';
-        document.getElementById('studyActive').checked = true; document.getElementById('studyNotes').value = '';
+      const dateStr = state.selectedMonth === currentMonthKey()
+        ? new Date().toISOString().slice(0, 10)
+        : `${state.selectedMonth}-01`;
+      p.entries.unshift({
+        id: String(Date.now()),
+        date: dateStr,
+        type: 'service',
+        durationMs: mins * 60000,
+        note: 'Wpis ręczny'
+      });
+      saveState();
+      renderDashboard();
+    }
+
+    function adjustMonthService(deltaMinutes) {
+      const p = getProfile();
+      const monthSavedMs = getMonthServiceMs(p, state.selectedMonth);
+      p.pendingServiceDeltaMs = Math.max(
+        -monthSavedMs,
+        (p.pendingServiceDeltaMs || 0) + deltaMinutes * 60000
+      );
+      saveState();
+      updateServiceAndTotalTiles();
+    }
+
+    function cancelPendingServiceAdjust() {
+      const p = getProfile();
+      p.pendingServiceDeltaMs = 0;
+      saveState();
+      updateServiceAndTotalTiles();
+    }
+
+    function commitPendingServiceAdjust() {
+      const p = getProfile();
+      const deltaMs = p.pendingServiceDeltaMs || 0;
+      if (!deltaMs) return;
+      const dateStr = state.selectedMonth === currentMonthKey()
+        ? new Date().toISOString().slice(0, 10)
+        : `${state.selectedMonth}-01`;
+      p.entries.unshift({
+        id: String(Date.now()),
+        date: dateStr,
+        type: 'service',
+        durationMs: deltaMs,
+        note: 'Korekta +/- 15 min'
+      });
+      p.pendingServiceDeltaMs = 0;
+      saveState();
+      renderDashboard();
+    }
+
+    function triggerConfetti() {
+      const colors = ['#10b981', '#84cc16', '#0ea5e9', '#f59e0b', '#ec4899'];
+      for (let i = 0; i < 45; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.background = colors[i % colors.length];
+        el.style.animationDelay = `${Math.random() * 0.45}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
       }
-      const m = document.getElementById('studyModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeStudyModal() { const m = document.getElementById('studyModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function saveStudy(e) {
-      e.preventDefault(); const p = getProfile(), id = document.getElementById('studyId').value;
-      const study = { id: id || uid(), name: document.getElementById('studyName').value.trim(), topic: document.getElementById('studyTopic').value.trim(), nextDate: document.getElementById('studyNextDate').value, contact: document.getElementById('studyContact').value.trim(), active: document.getElementById('studyActive').checked, notes: document.getElementById('studyNotes').value.trim() };
-      if (id) p.studies = p.studies.map(s => s.id === id ? study : s); else p.studies.push(study);
-      saveState(); closeStudyModal(); renderAll();
-    }
-    function deleteStudy(id) { if (!confirm('Usunąć ten kurs?')) return; const p = getProfile(); p.studies = p.studies.filter(s => s.id !== id); saveState(); renderAll(); }
-
-    function openProfileModal() {
-      const list = document.getElementById('profileList');
-      list.innerHTML = state.profiles.map(p => `<div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-white/80"><div class="min-w-0"><div class="text-sm font-semibold text-slate-900 truncate">${escapeHtml(p.name)}</div><div class="text-[11px] text-slate-500">${p.logs.length} wpisów • ${p.studies.length} kursów</div></div><div class="flex gap-1.5 shrink-0"><button onclick="switchProfile('${p.id}');closeProfileModal();" class="px-3 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-semibold">Wybierz</button>${state.profiles.length > 1 ? `<button onclick="deleteProfile('${p.id}')" class="px-2.5 py-1 rounded-lg text-rose-600 text-xs">Usuń</button>` : ''}</div></div>`).join('');
-      const m = document.getElementById('profileModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeProfileModal() { const m = document.getElementById('profileModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function createProfile(e) { e.preventDefault(); const input = document.getElementById('newProfileName'), name = input.value.trim(); if (!name) return; const p = createDefaultProfile(name); state.profiles.push(p); state.activeProfileId = p.id; input.value = ''; saveState(); openProfileModal(); renderAll(); }
-    function deleteProfile(id) { if (state.profiles.length <= 1 || !confirm('Usunąć ten profil?')) return; state.profiles = state.profiles.filter(p => p.id !== id); if (state.activeProfileId === id) state.activeProfileId = state.profiles[0].id; saveState(); openProfileModal(); renderAll(); }
-
-    function updateSupervisorPhone(v) { getProfile().settings.supervisorPhone = v.trim(); saveState(); }
-    function updateSmsTemplate(v) { getProfile().settings.smsTemplate = v; saveState(); }
-    function resetSmsTemplate() { getProfile().settings.smsTemplate = DEFAULT_TEMPLATE; saveState(); renderAll(); }
-    async function copySmsText() { const text = document.getElementById('smsEditor')?.value || buildSmsText(getProfile(), state.selectedMonth); try { await navigator.clipboard.writeText(text); alert('Skopiowano treść raportu.'); } catch { alert('Nie udało się skopiować.'); } }
-    function openSmsConfirm() {
-      const p = getProfile(), body = document.getElementById('smsEditor')?.value || buildSmsText(p, state.selectedMonth);
-      p.settings.smsTemplate = body; saveState();
-      document.getElementById('smsConfirmPhone').textContent = p.settings.supervisorPhone || 'brak numeru';
-      document.getElementById('smsConfirmBody').textContent = body;
-      const m = document.getElementById('smsConfirmModal'); m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeSmsConfirm() { const m = document.getElementById('smsConfirmModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-    function executeSmsLaunch() {
-      const p = getProfile(), phone = encodeURIComponent(p.settings.supervisorPhone || ''), body = encodeURIComponent(document.getElementById('smsConfirmBody').textContent || '');
-      const sep = /iPhone|iPad/i.test(navigator.userAgent) ? '&' : '?';
-      window.location.href = `sms:${phone}${sep}body=${body}`; closeSmsConfirm();
     }
 
-    function updateTheme(themeKey) { getProfile().settings.theme = THEMES[themeKey] ? themeKey : 'sage'; saveState(); renderAll(); }
-    function updateStatus(s) { const p = getProfile(); p.settings.status = STATUS_CONFIG[s] ? s : 'regular'; if (!isRegularPioneer(p) && p.timer.type === 'ldpb') p.timer.type = 'service'; saveState(); renderAll(); }
-    function updateYearStart(m) { getProfile().settings.serviceYearStartMonth = m; saveState(); renderAll(); }
+    function updateDeficitCounters(profile, monthTotalPreviewMs) {
+      const goalHours = ROLE_GOALS[profile.role] || 15;
+      const goalMs = goalHours * 3600000;
+      const [yearStr, monthStr] = (state.selectedMonth || currentMonthKey()).split('-');
+      const yearNum = Number(yearStr) || new Date().getFullYear();
+      const monthNum = Number(monthStr) || 1;
 
-    function exportBackup() {
+      // Minus w wybranym miesiącu
+      const monthDeficitMs = Math.max(0, goalMs - monthTotalPreviewMs);
+      const monthDeficitEl = document.getElementById('monthDeficitValue');
+      const monthStatusEl = document.getElementById('monthDeficitStatus');
+      const monthHintEl = document.getElementById('monthDeficitHint');
+
+      if (monthDeficitMs > 0) {
+        monthDeficitEl.textContent = `-${formatHm(monthDeficitMs)}`;
+        monthStatusEl.textContent = 'W plecy';
+        monthStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+      } else {
+        monthDeficitEl.textContent = '0 h 0 min';
+        monthStatusEl.textContent = 'Na plusie / OK';
+        monthStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      }
+      monthHintEl.textContent = `Cel miesięczny: ${goalHours} h`;
+
+      // Minus w całym roku (narastająco względem celu rocznego 12 * cel miesięczny)
+      const yearSavedMs = getYearServiceMs(profile, String(yearNum));
+      const pendingDeltaMs = profile.pendingServiceDeltaMs || 0;
+      const yearTotalPreviewMs = Math.max(0, yearSavedMs + pendingDeltaMs);
+      const annualGoalMs = goalMs * 12;
+      const yearDeficitMs = Math.max(0, annualGoalMs - yearTotalPreviewMs);
+
+      const yearDeficitEl = document.getElementById('yearDeficitValue');
+      const yearStatusEl = document.getElementById('yearDeficitStatus');
+      const yearHintEl = document.getElementById('yearDeficitHint');
+
+      if (yearDeficitMs > 0) {
+        yearDeficitEl.textContent = `-${formatHm(yearDeficitMs)}`;
+        yearStatusEl.textContent = 'W plecy';
+        yearStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      } else {
+        yearDeficitEl.textContent = '0 h 0 min';
+        yearStatusEl.textContent = 'Cel roczny OK';
+        yearStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+      }
+      yearHintEl.textContent = `Rok ${yearNum} (cel: ${goalHours * 12} h, ${monthNum}/12 mies.)`;
+    }
+
+    function updateServiceAndTotalTiles() {
+      const p = getProfile();
+      const goalHours = ROLE_GOALS[p.role] || 15;
+      const goalMs = goalHours * 3600000;
+
+      const currentTimerMs = getCurrentTimerMs(p);
+      const monthSavedMs = getMonthServiceMs(p, state.selectedMonth);
+      const pendingDeltaMs = p.pendingServiceDeltaMs || 0;
+
+      document.getElementById('serviceTileValue').textContent =
+        formatHm(currentTimerMs + pendingDeltaMs);
+
+      const monthTotalPreviewMs = Math.max(0, monthSavedMs + pendingDeltaMs);
+      document.getElementById('monthTotalTileValue').textContent = formatHm(monthTotalPreviewMs);
+
+      const bar = document.getElementById('pendingAdjustBar');
+      const hint = document.getElementById('servicePendingHint');
+      if (pendingDeltaMs !== 0) {
+        const sign = pendingDeltaMs > 0 ? '+' : '-';
+        document.getElementById('pendingAdjustLabel').textContent =
+          `Oczekująca korekta: ${sign}${formatHm(Math.abs(pendingDeltaMs))}`;
+        hint.textContent = `Zapisane w miesiącu: ${formatHm(monthSavedMs)}`;
+        hint.classList.remove('hidden');
+        bar.classList.remove('hidden');
+      } else {
+        hint.classList.add('hidden');
+        bar.classList.add('hidden');
+      }
+
+      const reached = monthTotalPreviewMs >= goalMs;
+      document.getElementById('goalBadge').classList.toggle('hidden', !reached);
+      document.getElementById('monthlyRangeText').textContent =
+        `${formatHm(monthTotalPreviewMs)} / ${goalHours} h`;
+      document.getElementById('monthlyProgressBar').style.width =
+        `${Math.min(100, (monthTotalPreviewMs / goalMs) * 100)}%`;
+
+      updateDeficitCounters(p, monthTotalPreviewMs);
+
+      const celebKey = `${p.id}:${state.selectedMonth}`;
+      if (reached && !state.celebratedMonths[celebKey]) {
+        state.celebratedMonths[celebKey] = true;
+        saveState();
+        triggerConfetti();
+      }
+    }
+
+    function renderTimerControls() {
+      const p = getProfile();
+      const t = p.timer;
+      const ms = getCurrentTimerMs(p);
+      const totalSec = Math.floor(ms / 1000);
+      document.getElementById('tHours').textContent = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      document.getElementById('tMinutes').textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      document.getElementById('tSeconds').textContent = String(totalSec % 60).padStart(2, '0');
+      document.getElementById('startStopLabel').textContent = t.running ? 'Pauza' : 'Start';
+      document.getElementById('timerDot').className =
+        `w-3.5 h-3.5 rounded-full ${t.running ? 'bg-lime-400 animate-pulse' : 'bg-slate-500'}`;
+      document.getElementById('timerTypeBar').classList.toggle('hidden', p.role !== 'regular');
+    }
+
+    function changeMonth(delta) {
+      const [y, m] = state.selectedMonth.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      state.selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      saveState();
+      renderDashboard();
+    }
+
+    function goToCurrentMonth() {
+      state.selectedMonth = currentMonthKey();
+      saveState();
+      renderDashboard();
+    }
+
+    function switchProfile(id) {
+      state.activeProfileId = id;
+      saveState();
+      renderDashboard();
+    }
+
+    function addProfile() {
+      const name = prompt('Nazwa nowego profilu:', `Profil ${state.profiles.length + 1}`);
+      if (!name) return;
+      const id = 'p' + Date.now();
+      state.profiles.push({
+        id,
+        name,
+        role: 'aux15',
+        courses: 0,
+        pendingServiceDeltaMs: 0,
+        timer: { running: false, type: 'service', elapsedMs: 0, lastTick: null },
+        entries: []
+      });
+      state.activeProfileId = id;
+      saveState();
+      renderDashboard();
+    }
+
+    function updateProfileRole(role) {
+      const p = getProfile();
+      p.role = role;
+      saveState();
+      renderDashboard();
+    }
+
+    function addCourse() {
+      const p = getProfile();
+      p.courses = (p.courses || 0) + 1;
+      saveState();
+      renderDashboard();
+    }
+
+    function exportJson() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob); const a = document.createElement('a');
-      a.href = url; a.download = `asystent-pioniera-kopia-${getTodayIso()}.json`; a.click(); URL.revokeObjectURL(url);
-    }
-    function importBackup(e) {
-      const file = e.target.files?.[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length === 0) throw new Error();
-          state = normalizeState(parsed); historyLimit = 50; saveState(); renderAll(); alert('Zaimportowano kopię zapasową.');
-        } catch { alert('Nieprawidłowy plik kopii zapasowej.'); }
-      };
-      reader.readAsText(file);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `pionier-backup-${currentMonthKey()}.json`;
+      a.click();
     }
 
-    setupPwaManifest();
-    setupMonthSwipe();
-    setInterval(() => {
+    function copyReport() {
+      navigator.clipboard?.writeText(document.getElementById('reportText').textContent || '');
+      alert('Skopiowano raport.');
+    }
+
+    function switchTab(tab) {
+      ['dashboard', 'calendar', 'courses', 'report', 'settings'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.querySelector(`[data-nav="${t}"]`);
+        if (btn) btn.className = `btn-3d py-2.5 ${t === tab ? 'text-teal-700' : 'text-slate-500'}`;
+      });
+    }
+
+    function renderDashboard() {
       const p = getProfile();
-      if (p?.timer?.running) {
-        const parts = getTimerParts(getCurrentTimerMs(p));
-        updateFlapUnit('flapHours', parts.h, lastFlapParts.h, false);
-        updateFlapUnit('flapMinutes', parts.m, lastFlapParts.m, false);
-        updateFlapUnit('flapSeconds', parts.s, lastFlapParts.s, false);
-        lastFlapParts = parts;
-      }
+      document.getElementById('roleHeading').textContent = ROLE_NAMES[p.role] || ROLE_NAMES.aux15;
+      document.getElementById('roleSelect').value = p.role;
+
+      const select = document.getElementById('profileSelect');
+      select.innerHTML = state.profiles.map(pr =>
+        `<option value="${pr.id}" ${pr.id === p.id ? 'selected' : ''}>${pr.name}</option>`
+      ).join('');
+
+      const [y, m] = state.selectedMonth.split('-').map(Number);
+      document.getElementById('monthLabel').textContent =
+        new Date(y, m - 1, 1).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+
+      const monthEntries = (p.entries || []).filter(e => (e.date || '').startsWith(state.selectedMonth));
+      const recentEl = document.getElementById('recentEntriesList');
+      recentEl.innerHTML = monthEntries.length
+        ? monthEntries.slice(0, 5).map(e =>
+            `<div class="flex justify-between py-1.5 border-b border-slate-100 last:border-0">
+              <span>${e.date} · ${e.note || 'Służba'}</span>
+              <span class="font-semibold">${formatHm(e.durationMs)}</span>
+            </div>`
+          ).join('')
+        : 'Brak wpisów.';
+
+      document.getElementById('calendarEntriesList').innerHTML = monthEntries.length
+        ? monthEntries.map(e => `<div><strong>${e.date}</strong> — ${formatHm(e.durationMs)}</div>`).join('')
+        : 'Brak wpisów w tym miesiącu.';
+
+      document.getElementById('coursesCount').textContent = p.courses || 0;
+      const goalHours = ROLE_GOALS[p.role] || 15;
+      const monthMs = getMonthServiceMs(p, state.selectedMonth);
+      const yearMs = getYearServiceMs(p, String(y));
+      const monthDeficit = Math.max(0, goalHours * 3600000 - monthMs);
+      const yearDeficit = Math.max(0, goalHours * 12 * 3600000 - yearMs);
+
+      document.getElementById('reportText').textContent =
+        `${p.name} (${ROLE_NAMES[p.role]})
+Miesiąc: ${state.selectedMonth}
+Służba: ${formatHm(monthMs)}
+Minus w miesiącu: -${formatHm(monthDeficit)}
+Minus w roku (${y}): -${formatHm(yearDeficit)}
+Kursy: ${p.courses || 0}`;
+
+      renderTimerControls();
+      updateServiceAndTotalTiles();
+    }
+
+    // Dodatkowy efekt wciskania dla klawiatury/dotyku
+    document.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.btn-3d');
+      if (btn) btn.classList.add('is-pressed');
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+      document.addEventListener(ev, () => {
+        document.querySelectorAll('.btn-3d.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+      });
+    });
+
+    setInterval(() => {
+      renderTimerControls();
+      updateServiceAndTotalTiles();
     }, 1000);
-    renderAll();
+
+    renderDashboard();
   </script>
 </body>
 </html>
