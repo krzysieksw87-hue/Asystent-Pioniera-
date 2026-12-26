@@ -146,6 +146,9 @@
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
+  <!-- Toast feedback -->
+  <div id="toastBanner" class="fixed top-20 right-3 sm:right-6 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border border-lime-400/40"></div>
+
   <!-- Hidden Avatar Input -->
   <input type="file" id="avatarInput" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden" />
 
@@ -449,7 +452,7 @@
   </div>
 
   <script>
-    const APP_BUILD_VERSION = '2026-12-26-pastel-3d-v1';
+    const APP_BUILD_VERSION = '2026-12-26-pastel-3d-v2';
     const STORAGE_KEY = 'pioneer_assistant_v1';
     const DEFAULT_TEMPLATE =
 `Sprawozdanie za {monthName} {year}:
@@ -482,6 +485,22 @@ Kursy biblijne: {studiesCount}`;
     let profileIndexCache = { profileId: null, logsRef: null, studiesRef: null, index: null };
     const holidayCache = new Map();
     let lastFlapParts = { h: null, m: null, s: null };
+    let toastTimeout = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3600);
+    }
+
+    function invalidateProfileIndex() {
+      profileIndexCache = { profileId: null, logsRef: null, studiesRef: null, index: null };
+    }
 
     function isRegularPioneer(profile) {
       return (profile?.settings?.status || 'regular') === 'regular';
@@ -515,6 +534,7 @@ Kursy biblijne: {studiesCount}`;
           getProfile().settings.avatarDataUrl = canvas.toDataURL('image/jpeg', 0.82);
           saveState();
           renderAvatars();
+          showToast('Zaktualizowano zdjęcie profilowe');
         };
         img.src = reader.result;
       };
@@ -714,6 +734,7 @@ Kursy biblijne: {studiesCount}`;
     let state = loadState();
 
     function saveState() {
+      invalidateProfileIndex();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
@@ -776,6 +797,7 @@ Kursy biblijne: {studiesCount}`;
       delete p.pendingAdjustments[key];
       saveState();
       renderAll();
+      showToast(`Zatwierdzono korektę ${delta > 0 ? '+' : ''}${delta} min`);
     }
 
     function getProfileIndex(profile) {
@@ -1441,7 +1463,7 @@ Kursy biblijne: {studiesCount}`;
 
     function syncFromStorageAndRender() {
       state = loadState();
-      profileIndexCache = { profileId: null, logsRef: null, studiesRef: null, index: null };
+      invalidateProfileIndex();
       renderAll();
     }
 
@@ -1455,20 +1477,72 @@ Kursy biblijne: {studiesCount}`;
       if (e.key === STORAGE_KEY) syncFromStorageAndRender();
     });
 
-    function startTimer() { const p = getProfile(); p.timer.running = true; p.timer.startedAt = Date.now(); saveState(); renderMiniTimer(); }
-    function pauseTimer() { const p = getProfile(); if (!p.timer.running) return; p.timer.accumulatedMs = getCurrentTimerMs(p); p.timer.running = false; p.timer.startedAt = null; saveState(); renderMiniTimer(); }
-    function updateTimerType(type) { const p = getProfile(); p.timer.type = (type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service'; saveState(); }
+    function startTimer() {
+      const p = getProfile();
+      p.timer.running = true;
+      p.timer.startedAt = Date.now();
+      saveState();
+      renderMiniTimer();
+      showToast('Stoper uruchomiony');
+    }
+
+    function pauseTimer() {
+      const p = getProfile();
+      if (!p.timer.running) return;
+      p.timer.accumulatedMs = getCurrentTimerMs(p);
+      p.timer.running = false;
+      p.timer.startedAt = null;
+      saveState();
+      renderMiniTimer();
+      showToast('Wstrzymano stoper — kliknij Zapisz, aby dodać do kafelków');
+    }
+
+    function updateTimerType(type) {
+      const p = getProfile();
+      p.timer.type = (type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service';
+      saveState();
+    }
+
     function saveTimerToLog() {
       const p = getProfile();
       const ms = getCurrentTimerMs(p);
-      if (ms < 1000) { alert('Stoper jest wyzerowany.'); return; }
+      if (ms < 1000) {
+        alert('Stoper jest wyzerowany.');
+        return;
+      }
       const minsToSave = Math.max(1, Math.round(ms / 60000));
       const entryType = (p.timer.type === 'ldpb' && isRegularPioneer(p)) ? 'ldpb' : 'service';
-      p.logs.push({ id: uid(), date: getTodayIso(), type: entryType, minutes: minsToSave, studyId: p.timer.studyId || '', notes: `Zapisano ze stopera (${minsToSave} min)` });
+      const today = getTodayIso();
+      const todayYm = today.slice(0, 7);
+
+      p.logs.push({
+        id: uid(),
+        date: today,
+        type: entryType,
+        minutes: minsToSave,
+        studyId: p.timer.studyId || '',
+        notes: `Zapisano ze stopera (${minsToSave} min)`
+      });
       p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: entryType, studyId: '' };
-      saveState(); renderAll();
+
+      if (state.selectedMonth !== todayYm) {
+        state.selectedMonth = todayYm;
+      }
+
+      saveState();
+      renderAll();
+
+      const label = entryType === 'ldpb' ? 'LDPB' : 'Służba';
+      showToast(`Zapisano ${minsToSave} min do: ${label} (${today})`);
     }
-    function resetTimer() { const p = getProfile(); p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer.type || 'service', studyId: '' }; saveState(); renderMiniTimer(); }
+
+    function resetTimer() {
+      const p = getProfile();
+      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer.type || 'service', studyId: '' };
+      saveState();
+      renderMiniTimer();
+      showToast('Stoper wyzerowany');
+    }
 
     function openInstallModal() { const m = document.getElementById('installModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
     function closeInstallModal() { const m = document.getElementById('installModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
@@ -1518,8 +1592,9 @@ Kursy biblijne: {studiesCount}`;
       const entry = { id: id || uid(), date: document.getElementById('logDate').value, type, minutes: mins, studyId: document.getElementById('logStudyId').value, notes: document.getElementById('logNotes').value.trim() };
       if (id) p.logs = p.logs.map(l => l.id === id ? entry : l); else p.logs.push(entry);
       saveState(); closeLogModal(); renderAll();
+      showToast('Zapisano wpis');
     }
-    function deleteLog(id) { if (!confirm('Usunąć ten wpis?')) return; const p = getProfile(); p.logs = p.logs.filter(l => l.id !== id); saveState(); renderAll(); }
+    function deleteLog(id) { if (!confirm('Usunąć ten wpis?')) return; const p = getProfile(); p.logs = p.logs.filter(l => l.id !== id); saveState(); renderAll(); showToast('Usunięto wpis'); }
 
     function openStudyModal(studyId = null) {
       const p = getProfile();
