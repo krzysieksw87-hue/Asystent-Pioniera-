@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Asystent Pioniera</title>
+  <meta name="theme-color" content="#0f766e" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- Sidebar (Desktop) -->
+  <aside class="hidden lg:flex lg:w-72 lg:flex-col lg:fixed lg:inset-y-0 bg-white border-r border-slate-200 z-30">
+    <div class="p-5 border-b border-slate-100 flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-slate-900 leading-tight">Asystent Pioniera</h1>
+        <p class="text-xs text-slate-500">Lokalnie • Wiele profili</p>
+      </div>
+    </div>
+
+    <!-- Profile Selector Desktop -->
+    <div class="p-4 border-b border-slate-100 bg-slate-50/70">
+      <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Aktywny profil</label>
+      <div class="flex gap-2">
+        <select id="profileSelectDesktop" onchange="switchProfile(this.value)" class="flex-1 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+        <button onclick="openProfileModal()" title="Zarządzaj profilami" class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 text-sm font-medium">+</button>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1">
+      <button data-nav="dashboard" onclick="setTab('dashboard')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition"></button>
+      <button data-nav="calendar" onclick="setTab('calendar')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition"></button>
+      <button data-nav="studies" onclick="setTab('studies')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition"></button>
+      <button data-nav="report" onclick="setTab('report')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition"></button>
+      <button data-nav="settings" onclick="setTab('settings')" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition"></button>
+    </nav>
+
+    <div class="p-3 border-t border-slate-100 space-y-2">
+      <button onclick="openTutorialModal()" class="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-teal-50 text-teal-800 hover:bg-teal-100 text-sm font-semibold transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Samouczek</span>
+      </button>
+      <p class="text-[11px] text-slate-400 px-1">Dane zapisywane wyłącznie w przeglądarce tego urządzenia.</p>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 lg:pl-72 flex flex-col min-h-screen">
+    <!-- Top Bar (Mobile) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="font-bold text-sm text-slate-900 truncate">Asystent Pioniera</div>
+          <div id="activeStatusBadge" class="text-[11px] text-teal-700 font-medium truncate"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openTutorialModal()" title="Samouczek" class="px-2.5 h-8 rounded-xl bg-teal-50 text-teal-800 border border-teal-200 flex items-center justify-center text-xs font-semibold">Pomoc</button>
+        <select id="profileSelectMobile" onchange="switchProfile(this.value)" class="rounded-xl border border-slate-200 bg-slate-50 px-2 py-1.5 text-xs font-medium text-slate-800 max-w-[105px]"></select>
+        <button onclick="openProfileModal()" title="Profile" class="w-8 h-8 rounded-xl border border-slate-200 bg-white flex items-center justify-center text-slate-700 font-semibold">+</button>
+      </div>
+    </header>
+
+    <main id="appContent" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 pb-24 lg:pb-10 space-y-6"></main>
+  </div>
+
+  <!-- Bottom Nav (Mobile) -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 z-30 safe-bottom">
+    <div class="grid grid-cols-5 px-1 py-1.5">
+      <button data-mob="dashboard" onclick="setTab('dashboard')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[11px] font-medium"></button>
+      <button data-mob="calendar" onclick="setTab('calendar')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[11px] font-medium"></button>
+      <button data-mob="studies" onclick="setTab('studies')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[11px] font-medium"></button>
+      <button data-mob="report" onclick="setTab('report')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[11px] font-medium"></button>
+      <button data-mob="settings" onclick="setTab('settings')" class="mob-btn flex flex-col items-center py-1 rounded-xl text-[11px] font-medium"></button>
+    </div>
+  </nav>
+
+  <!-- Modal: Tutorial -->
+  <div id="tutorialModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Samouczek — Asystent Pioniera</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Przewodnik po wszystkich funkcjach aplikacji i zasadach prywatności.</p>
+        </div>
+        <button onclick="closeTutorialModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div class="rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+          <div class="font-semibold text-teal-800">1. Pulpit i stoper</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Pokazuje podsumowanie miesiąca (Służba, LDPB, Łącznie) oraz paski postępu. Stoper zapisuje czas w tle — możesz wybrać tryb i zapisać wynik do wpisów jednym kliknięciem.</p>
+          <button onclick="closeTutorialModal(); setTab('dashboard');" class="text-xs font-semibold text-teal-700 hover:underline">Przejdź do pulpitu →</button>
+        </div>
+
+        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-3.5 space-y-1.5">
+          <div class="font-semibold text-amber-900">2. Oddzielne LDPB</div>
+          <p class="text-xs text-slate-700 leading-relaxed">Godziny na LDPB są liczone osobno od innych form służby, aby nie mieszały się w statystykach, a jednocześnie wliczają się do łącznego podsumowania.</p>
+          <button onclick="closeTutorialModal(); openLogModal(null, null, 'ldpb');" class="text-xs font-semibold text-amber-900 hover:underline">Dodaj wpis LDPB →</button>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+          <div class="font-semibold text-slate-900">3. Kalendarz i pełna historia</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Kliknij dowolny dzień, aby dodać czas lub zaplanować służbę. Na dole znajduje się pełna historia wszystkich wpisów z możliwością edycji i usuwania.</p>
+          <button onclick="closeTutorialModal(); setTab('calendar');" class="text-xs font-semibold text-teal-700 hover:underline">Otwórz kalendarz →</button>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+          <div class="font-semibold text-slate-900">4. Kursy biblijne</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Przechowuj publikację, termin kolejnego spotkania, kontakt i notatki. Przycisk <strong>„+ Zaloguj wizytę”</strong> łączy czas spędzony na kursie z konkretną osobą.</p>
+          <button onclick="closeTutorialModal(); setTab('studies');" class="text-xs font-semibold text-teal-700 hover:underline">Otwórz kursy →</button>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+          <div class="font-semibold text-slate-900">5. Raport SMS z potwierdzeniem</div>
+          <p class="text-xs text-slate-600 leading-relaxed">Generuje wiadomość na podstawie szablonu. Możesz ją edytować, skopiować lub użyć opcji <strong>„Wyślij raport”</strong> — aplikacja SMS otworzy się dopiero po potwierdzeniu.</p>
+          <button onclick="closeTutorialModal(); setTab('report');" class="text-xs font-semibold text-teal-700 hover:underline">Przejdź do raportu →</button>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 p-3.5 space-y-1.5">
+          <div class="font-semibold text-slate-900">6. Statusy, profile i kopia JSON</div>
+          <p class="text-xs text-slate-600 leading-relaxed">W Ustawieniach wybierzesz status (50 h / 600 h, 30 h lub 15 h) i wykonasz kopię zapasową. Przycisk <strong>„+”</strong> tworzy osobne profile lokalne.</p>
+          <button onclick="closeTutorialModal(); setTab('settings');" class="text-xs font-semibold text-teal-700 hover:underline">Otwórz ustawienia →</button>
+        </div>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs text-slate-600 space-y-1">
+        <div class="font-semibold text-slate-800">Prywatność i bezpieczeństwo</div>
+        <p>Każdy użytkownik na swoim telefonie ma własny magazyn lokalny. Przełącznik profili nie posiada hasła ani szyfrowania — na wspólnym urządzeniu używaj osobnych profili przeglądarki lub skrótów zamiast wrażliwych danych.</p>
+      </div>
+
+      <div class="flex justify-end">
+        <button onclick="closeTutorialModal()" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Rozumiem</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Log Entry -->
+  <div id="logModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="logModalTitle" class="text-lg font-bold text-slate-900">Dodaj wpis</h3>
+        <button onclick="closeLogModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="logForm" onsubmit="saveLogEntry(event)" class="space-y-3.5">
+        <input type="hidden" id="logId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Data</label>
+            <input type="date" id="logDate" required class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Rodzaj wpisu</label>
+            <select id="logType" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <option value="service">Służba (ogólna)</option>
+              <option value="ldpb">LDPB (oddzielnie)</option>
+              <option value="planned">Planowany dzień służby</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Godziny</label>
+            <input type="number" id="logHours" min="0" max="24" value="1" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Minuty</label>
+            <input type="number" id="logMinutes" min="0" max="59" step="5" value="0" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm tabular-nums" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Powiązany kurs biblijny (opcjonalnie)</label>
+          <select id="logStudyId" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Notatki / szczegóły</label>
+          <textarea id="logNotes" rows="3" placeholder="Np. teren mieszkalny, prace LDPB, temat lekcji..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeLogModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">Anuluj</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Zapisz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Study -->
+  <div id="studyModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="studyModalTitle" class="text-lg font-bold text-slate-900">Kurs biblijny</h3>
+        <button onclick="closeStudyModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <form id="studyForm" onsubmit="saveStudy(event)" class="space-y-3.5">
+        <input type="hidden" id="studyId" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Imię / osoba</label>
+          <input type="text" id="studyName" required placeholder="Np. Anna Kowalska" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Publikacja / lekcja</label>
+            <input type="text" id="studyTopic" placeholder="Np. Broszura, lekcja 03" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kolejne spotkanie</label>
+            <input type="datetime-local" id="studyNextDate" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kontakt / telefon</label>
+            <input type="text" id="studyContact" placeholder="Opcjonalnie" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 cursor-pointer">
+              <input type="checkbox" id="studyActive" checked class="rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
+              Aktywny kurs
+            </label>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Praktyczne notatki</label>
+          <textarea id="studyNotes" rows="3" placeholder="Adres, pytania, ważne wątki z rozmowy..." class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeStudyModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">Anuluj</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Zapisz kurs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Profiles -->
+  <div id="profileModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-900">Profile użytkowników</h3>
+        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500">Każdy profil ma własne wpisy, kursy biblijne, kalendarz i ustawienia w pamięci tego urządzenia.</p>
+      <div id="profileList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+      <form onsubmit="createProfile(event)" class="flex gap-2 pt-2 border-t border-slate-100">
+        <input type="text" id="newProfileName" required placeholder="Nowy profil (np. Małżonek / Rodzic)" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+        <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Dodaj</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: SMS Confirm -->
+  <div id="smsConfirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Potwierdź wysyłkę SMS</h3>
+      <p class="text-sm text-slate-600">Po potwierdzeniu otworzy się aplikacja SMS na urządzeniu z poniższą wiadomością. Nie zostanie wysłana automatycznie bez Twojego kliknięcia w aplikacji SMS.</p>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-1">
+        <div class="text-slate-500">Odbiorca: <strong id="smsConfirmPhone" class="text-slate-800">brak numeru</strong></div>
+        <pre id="smsConfirmBody" class="whitespace-pre-wrap font-sans text-slate-800 pt-1"></pre>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeSmsConfirm()" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700">Anuluj</button>
+        <button onclick="executeSmsLaunch()" class="px-5 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Potwierdź i otwórz SMS</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'pioneer_assistant_v1';
+    const DEFAULT_TEMPLATE =
+`Sprawozdanie za {monthName} {year}:
+Służba: {serviceHours} godz.
+LDPB: {ldpbHours} godz.
+Łącznie: {totalHours} godz.
+Kursy biblijne: {studiesCount}`;
+
+    const STATUS_CONFIG = {
+      regular: { label: 'Pionier stały', monthlyTarget: 50, yearlyTarget: 600 },
+      auxiliary_30: { label: 'Pionier pomocniczy (30 h)', monthlyTarget: 30, yearlyTarget: null },
+      auxiliary_15: { label: 'Pionier pomocniczy (15 h)', monthlyTarget: 15, yearlyTarget: null }
+    };
+
+    const MONTHS_PL = [
+      'Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec',
+      'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'
+    ];
+
+    function uid() {
+      return 'id_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+    }
+
+    function createDefaultProfile(name = 'Profil główny') {
+      return {
+        id: uid(),
+        name,
+        settings: {
+          status: 'regular',
+          supervisorPhone: '',
+          smsTemplate: DEFAULT_TEMPLATE,
+          serviceYearStartMonth: 9
+        },
+        timer: {
+          running: false,
+          startedAt: null,
+          accumulatedMs: 0,
+          type: 'service',
+          studyId: ''
+        },
+        logs: [],
+        studies: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.profiles) && parsed.profiles.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) { console.error(e); }
+      const first = createDefaultProfile('Mój profil');
+      return {
+        activeTab: 'dashboard',
+        activeProfileId: first.id,
+        selectedMonth: new Date().toISOString().slice(0, 7),
+        profiles: [first]
+      };
+    }
+
+    let state = loadState();
+    let timerInterval = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getProfile() {
+      return state.profiles.find(p => p.id === state.activeProfileId) || state.profiles[0];
+    }
+
+    function formatDuration(minutesTotal) {
+      const mins = Math.max(0, Math.round(minutesTotal));
+      const h = Math.floor(mins / 60);
+      const m = mins % 60;
+      return m === 0 ? `${h} h` : `${h} h ${m} min`;
+    }
+
+    function formatHoursDecimal(minutesTotal) {
+      return (Math.max(0, minutesTotal) / 60).toFixed(1).replace('.', ',');
+    }
+
+    function formatTimerMs(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function getCurrentTimerMs(profile) {
+      if (!profile.timer) return 0;
+      let ms = profile.timer.accumulatedMs || 0;
+      if (profile.timer.running && profile.timer.startedAt) {
+        ms += Date.now() - profile.timer.startedAt;
+      }
+      return ms;
+    }
+
+    function getMonthStats(profile, ym) {
+      const logs = (profile.logs || []).filter(l => l.type !== 'planned' && l.date.startsWith(ym));
+      const serviceMin = logs.filter(l => l.type === 'service').reduce((s, l) => s + (l.minutes || 0), 0);
+      const ldpbMin = logs.filter(l => l.type === 'ldpb').reduce((s, l) => s + (l.minutes || 0), 0);
+      const totalMin = serviceMin + ldpbMin;
+      const studyIdsUsed = new Set(logs.filter(l => l.studyId).map(l => l.studyId));
+      const activeStudies = (profile.studies || []).filter(s => s.active).length;
+      return { serviceMin, ldpbMin, totalMin, studyLogsCount: studyIdsUsed.size, activeStudies, logs };
+    }
+
+    function getServiceYearStats(profile, ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const startMonth = profile.settings.serviceYearStartMonth || 9;
+      const startYear = m >= startMonth ? y : y - 1;
+      const startKey = `${startYear}-${String(startMonth).padStart(2, '0')}`;
+      const endYear = startMonth === 1 ? startYear : startYear + 1;
+      const endMonth = startMonth === 1 ? 12 : startMonth - 1;
+      const endKey = `${endYear}-${String(endMonth).padStart(2, '0')}`;
+
+      const logs = (profile.logs || []).filter(l => {
+        if (l.type === 'planned') return false;
+        const lYm = l.date.slice(0, 7);
+        return lYm >= startKey && lYm <= endKey;
+      });
+      const totalMin = logs.reduce((s, l) => s + (l.minutes || 0), 0);
+      return { totalMin, label: `${startYear}/${endYear}` };
+    }
+
+    function switchProfile(id) {
+      state.activeProfileId = id;
+      saveState();
+      renderAll();
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      renderAll();
+    }
+
+    function openTutorialModal() {
+      const modal = document.getElementById('tutorialModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTutorialModal() {
+      const modal = document.getElementById('tutorialModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderNav() {
+      const navItems = [
+        { id: 'dashboard', label: 'Pulpit', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+        { id: 'calendar', label: 'Kalendarz', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+        { id: 'studies', label: 'Kursy', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+        { id: 'report', label: 'Raport SMS', icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z' },
+        { id: 'settings', label: 'Ustawienia', icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z' }
+      ];
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const item = navItems.find(n => n.id === btn.dataset.nav);
+        const active = state.activeTab === item.id;
+        btn.className = `nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${
+          active ? 'bg-teal-50 text-teal-800 font-semibold' : 'text-slate-600 hover:bg-slate-50'
+        }`;
+        btn.innerHTML = `<svg class="w-5 h-5 ${active ? 'text-teal-700' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg><span>${item.label}</span>`;
+      });
+
+      document.querySelectorAll('.mob-btn').forEach(btn => {
+        const item = navItems.find(n => n.id === btn.dataset.mob);
+        const active = state.activeTab === item.id;
+        btn.className = `mob-btn flex flex-col items-center py-1 rounded-xl text-[11px] font-medium ${
+          active ? 'text-teal-700 font-semibold' : 'text-slate-400'
+        }`;
+        btn.innerHTML = `<svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg><span>${item.label}</span>`;
+      });
+
+      const profile = getProfile();
+      const statusCfg = STATUS_CONFIG[profile.settings.status] || STATUS_CONFIG.regular;
+      const badge = document.getElementById('activeStatusBadge');
+      if (badge) badge.textContent = `${profile.name} • ${statusCfg.label}`;
+
+      ['profileSelectDesktop', 'profileSelectMobile'].forEach(id => {
+        const sel = document.getElementById(id);
+        if (!sel) return;
+        sel.innerHTML = state.profiles.map(p => `<option value="${p.id}" ${p.id === profile.id ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('');
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function renderDashboard() {
+      const profile = getProfile();
+      const statusCfg = STATUS_CONFIG[profile.settings.status] || STATUS_CONFIG.regular;
+      const stats = getMonthStats(profile, state.selectedMonth);
+      const yearStats = getServiceYearStats(profile, state.selectedMonth);
+
+      const monthlyTargetMin = statusCfg.monthlyTarget * 60;
+      const pctMonth = Math.min(100, Math.round((stats.totalMin / monthlyTargetMin) * 100));
+      const remainingMin = Math.max(0, monthlyTargetMin - stats.totalMin);
+
+      const yearlyHtml = statusCfg.yearlyTarget
+        ? (() => {
+            const targetMin = statusCfg.yearlyTarget * 60;
+            const pctYear = Math.min(100, Math.round((yearStats.totalMin / targetMin) * 100));
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-slate-800">Cel roczny (${yearStats.label})</span>
+                  <span class="font-bold text-teal-700 tabular-nums">${formatHoursDecimal(yearStats.totalMin)} / ${statusCfg.yearlyTarget} h (${pctYear}%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-teal-600 rounded-full transition-all" style="width:${pctYear}%"></div>
+                </div>
+              </div>`;
+          })()
+        : '';
+
+      const studyOptions = `<option value="">— brak —</option>` + (profile.studies || []).map(s => `<option value="${s.id}" ${profile.timer?.studyId === s.id ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+
+      const recentLogs = [...stats.logs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Pulpit</h2>
+            <p class="text-sm text-slate-500">${statusCfg.label} • Cel miesięczny: ${statusCfg.monthlyTarget} h</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="month" value="${state.selectedMonth}" onchange="state.selectedMonth=this.value;saveState();renderAll();" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800" />
+            <button onclick="openLogModal()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700 shadow-xs">+ Wpis</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Służba (inne formy)</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1 tabular-nums">${formatDuration(stats.serviceMin)}</div>
+            <div class="text-xs text-slate-500 mt-1">Suma bez LDPB</div>
+          </div>
+          <div class="rounded-2xl border border-amber-200 bg-amber-50/40 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-700">LDPB (oddzielnie)</div>
+            <div class="text-2xl font-bold text-amber-900 mt-1 tabular-nums">${formatDuration(stats.ldpbMin)}</div>
+            <div class="text-xs text-amber-700/80 mt-1">Nie miesza się ze służbą</div>
+          </div>
+          <div class="rounded-2xl border border-teal-200 bg-teal-50/40 p-4">
+            <div class="text-xs font-semibold uppercase tracking-wider text-teal-700">Łącznie w miesiącu</div>
+            <div class="text-2xl font-bold text-teal-900 mt-1 tabular-nums">${formatDuration(stats.totalMin)}</div>
+            <div class="text-xs text-teal-700/80 mt-1">Aktywne kursy: ${stats.activeStudies}</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 ${statusCfg.yearlyTarget ? 'md:grid-cols-2' : ''} gap-3.5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+            <div class="flex items-center justify-between text-sm">
+              <span class="font-semibold text-slate-800">Postęp miesięczny</span>
+              <span class="font-bold text-teal-700 tabular-nums">${formatHoursDecimal(stats.totalMin)} / ${statusCfg.monthlyTarget} h (${pctMonth}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-600 rounded-full transition-all" style="width:${pctMonth}%"></div>
+            </div>
+            <div class="text-xs text-slate-500">Pozostało: <strong class="text-slate-700 tabular-nums">${formatDuration(remainingMin)}</strong></div>
+          </div>
+          ${yearlyHtml}
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-slate-900">Stoper służby</h3>
+              <p class="text-xs text-slate-500">Stan zapisuje się automatycznie — możesz zamknąć kartę.</p>
+            </div>
+            <div id="timerDisplay" class="text-3xl font-bold text-slate-900 tabular-nums">${formatTimerMs(getCurrentTimerMs(profile))}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <select id="timerType" onchange="updateTimerMeta()" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              <option value="service" ${profile.timer?.type === 'service' ? 'selected' : ''}>Tryb: Służba (ogólna)</option>
+              <option value="ldpb" ${profile.timer?.type === 'ldpb' ? 'selected' : ''}>Tryb: LDPB (oddzielnie)</option>
+            </select>
+            <select id="timerStudy" onchange="updateTimerMeta()" class="rounded-xl border border-slate-200 px-3 py-2 text-sm">
+              ${studyOptions}
+            </select>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${!profile.timer?.running
+              ? `<button onclick="startTimer()" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Start</button>`
+              : `<button onclick="pauseTimer()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-white text-sm font-semibold hover:bg-amber-600">Pauza</button>`
+            }
+            <button onclick="saveTimerToLog()" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Zapisz do wpisów</button>
+            <button onclick="resetTimer()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-medium text-slate-600 hover:bg-slate-50">Wyzeruj</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-slate-900">Ostatnie wpisy w miesiącu</h3>
+            <button onclick="setTab('calendar')" class="text-sm font-semibold text-teal-700 hover:underline">Pełna historia →</button>
+          </div>
+          ${recentLogs.length === 0
+            ? `<p class="text-sm text-slate-400 py-4 text-center">Brak wpisów w wybranym miesiącu.</p>`
+            : `<div class="divide-y divide-slate-100">${recentLogs.map(renderLogRow).join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderLogRow(log) {
+      const profile = getProfile();
+      const study = (profile.studies || []).find(s => s.id === log.studyId);
+      const badge = log.type === 'ldpb'
+        ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">LDPB</span>`
+        : log.type === 'planned'
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-800">Plan</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800">Służba</span>`;
+
+      return `
+        <div class="py-3 flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm font-semibold text-slate-900 tabular-nums">${log.date}</span>
+              ${badge}
+              ${log.type !== 'planned' ? `<span class="text-sm font-bold text-slate-800 tabular-nums">${formatDuration(log.minutes)}</span>` : ''}
+              ${study ? `<span class="text-xs text-teal-700 font-medium">• ${escapeHtml(study.name)}</span>` : ''}
+            </div>
+            ${log.notes ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(log.notes)}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openLogModal('${log.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">Edytuj</button>
+            <button onclick="deleteLog('${log.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50">Usuń</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const profile = getProfile();
+      const [year, month] = state.selectedMonth.split('-').map(Number);
+      const firstDay = new Date(year, month - 1, 1);
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      const monthLogs = (profile.logs || []).filter(l => l.date.startsWith(state.selectedMonth));
+      const cells = [];
+      for (let i = 0; i < startWeekday; i++) {
+        cells.push(`<div class="h-20 rounded-xl bg-slate-50/50 border border-transparent"></div>`);
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dayLogs = monthLogs.filter(l => l.date === iso);
+        const serviceMin = dayLogs.filter(l => l.type === 'service').reduce((s, l) => s + (l.minutes || 0), 0);
+        const ldpbMin = dayLogs.filter(l => l.type === 'ldpb').reduce((s, l) => s + (l.minutes || 0), 0);
+        const hasPlanned = dayLogs.some(l => l.type === 'planned');
+
+        cells.push(`
+          <button onclick="openLogModal(null, '${iso}')" class="h-20 rounded-xl border border-slate-200 bg-white hover:border-teal-400 p-1.5 flex flex-col items-start justify-between text-left transition">
+            <span class="text-xs font-semibold text-slate-700 tabular-nums">${d}</span>
+            <div class="w-full space-y-0.5">
+              ${serviceMin ? `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-teal-50 text-teal-800 truncate">${formatDuration(serviceMin)}</div>` : ''}
+              ${ldpbMin ? `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 truncate">LDPB ${formatDuration(ldpbMin)}</div>` : ''}
+              ${hasPlanned ? `<div class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-sky-50 text-sky-800 truncate">Plan</div>` : ''}
+            </div>
+          </button>
+        `);
+      }
+
+      const sortedAll = [...(profile.logs || [])].sort((a, b) => b.date.localeCompare(a.date));
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Kalendarz i historia</h2>
+            <p class="text-sm text-slate-500">Kliknij dzień, aby dodać wpis lub zaplanować służbę.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="month" value="${state.selectedMonth}" onchange="state.selectedMonth=this.value;saveState();renderAll();" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium" />
+            <button onclick="openLogModal(null, null, 'planned')" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-sm font-semibold hover:bg-sky-700">+ Plan dnia</button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-400 mb-2">
+            <div>Pn</div><div>Wt</div><div>Śr</div><div>Cz</div><div>Pt</div><div>Sb</div><div>Nd</div>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">${cells.join('')}</div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <h3 class="font-bold text-slate-900">Cała historia wpisów (${sortedAll.length})</h3>
+          ${sortedAll.length === 0
+            ? `<p class="text-sm text-slate-400 py-4 text-center">Brak zapisanych wpisów.</p>`
+            : `<div class="divide-y divide-slate-100">${sortedAll.map(renderLogRow).join('')}</div>`
+          }
+        </div>
+      `;
+    }
+
+    function renderStudies() {
+      const profile = getProfile();
+      const studies = profile.studies || [];
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Kursy biblijne</h2>
+            <p class="text-sm text-slate-500">Notatki, kolejne spotkania i szybkie logowanie czasu.</p>
+          </div>
+          <button onclick="openStudyModal()" class="px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">+ Nowy kurs</button>
+        </div>
+
+        ${studies.length === 0
+          ? `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-400">Nie dodano jeszcze żadnego kursu biblijnego.</div>`
+          : `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${studies.map(s => {
+              const studyLogs = (profile.logs || []).filter(l => l.studyId === s.id && l.type !== 'planned');
+              const totalMin = studyLogs.reduce((sum, l) => sum + (l.minutes || 0), 0);
+              return `
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h3 class="font-bold text-slate-900">${escapeHtml(s.name)}</h3>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${s.active ? 'bg-teal-100 text-teal-800' : 'bg-slate-100 text-slate-600'}">${s.active ? 'Aktywny' : 'Archiwalny'}</span>
+                      </div>
+                      ${s.topic ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHtml(s.topic)}</p>` : ''}
+                    </div>
+                    <span class="text-xs font-bold text-teal-700 tabular-nums">${formatDuration(totalMin)}</span>
+                  </div>
+                  ${s.nextDate ? `<div class="text-xs text-sky-700 font-medium">Kolejne spotkanie: ${escapeHtml(s.nextDate.replace('T', ' '))}</div>` : ''}
+                  ${s.contact ? `<div class="text-xs text-slate-500">Kontakt: ${escapeHtml(s.contact)}</div>` : ''}
+                  ${s.notes ? `<p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5">${escapeHtml(s.notes)}</p>` : ''}
+                  <div class="flex items-center justify-between pt-1">
+                    <button onclick="openLogModal(null, null, 'service', '${s.id}')" class="px-3 py-1.5 rounded-xl bg-teal-50 text-teal-800 text-xs font-semibold hover:bg-teal-100">+ Zaloguj wizytę</button>
+                    <div class="flex gap-1">
+                      <button onclick="openStudyModal('${s.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100">Edytuj</button>
+                      <button onclick="deleteStudy('${s.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50">Usuń</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}</div>`
+        }
+      `;
+    }
+
+    function buildSmsText(profile, ym, customTemplate) {
+      const [y, m] = ym.split('-').map(Number);
+      const stats = getMonthStats(profile, ym);
+      const tpl = customTemplate ?? profile.settings.smsTemplate ?? DEFAULT_TEMPLATE;
+      return tpl
+        .replaceAll('{monthName}', MONTHS_PL[m - 1] || '')
+        .replaceAll('{year}', String(y))
+        .replaceAll('{serviceHours}', formatHoursDecimal(stats.serviceMin))
+        .replaceAll('{ldpbHours}', formatHoursDecimal(stats.ldpbMin))
+        .replaceAll('{totalHours}', formatHoursDecimal(stats.totalMin))
+        .replaceAll('{studiesCount}', String(stats.activeStudies));
+    }
+
+    function renderReport() {
+      const profile = getProfile();
+      const smsText = buildSmsText(profile, state.selectedMonth);
+
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">Raport miesięczny i SMS</h2>
+            <p class="text-sm text-slate-500">Sprawdź i edytuj treść przed otwarciem aplikacji SMS.</p>
+          </div>
+          <input type="month" value="${state.selectedMonth}" onchange="state.selectedMonth=this.value;saveState();renderAll();" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium" />
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Numer nadzorcy</label>
+              <input type="tel" id="supervisorPhoneInput" value="${escapeHtml(profile.settings.supervisorPhone || '')}" onchange="updateSupervisorPhone(this.value)" placeholder="+48 600 000 000" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button onclick="resetSmsTemplate()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Przywróć domyślny szablon</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Treść SMS (możesz edytować przed wysyłką)</label>
+            <textarea id="smsEditor" rows="7" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-sans leading-relaxed">${escapeHtml(smsText)}</textarea>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openSmsConfirm()" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-700">Wyślij raport</button>
+            <button onclick="copySmsText()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">Kopiuj treść</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSettings() {
+      const profile = getProfile();
+      return `
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Ustawienia i kopia zapasowa</h2>
+          <p class="text-sm text-slate-500">Status pioniera, rok służbowy oraz eksport/import danych.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <h3 class="font-bold text-slate-900">Status i cele (${escapeHtml(profile.name)})</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status służby</label>
+              <select onchange="updateStatus(this.value)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                <option value="regular" ${profile.settings.status === 'regular' ? 'selected' : ''}>Pionier stały (50 h / mies., 600 h / rok)</option>
+                <option value="auxiliary_30" ${profile.settings.status === 'auxiliary_30' ? 'selected' : ''}>Pionier pomocniczy (30 h / mies.)</option>
+                <option value="auxiliary_15" ${profile.settings.status === 'auxiliary_15' ? 'selected' : ''}>Pionier pomocniczy (15 h / mies.)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Początek roku służbowego</label>
+              <select onchange="updateYearStart(Number(this.value))" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                ${MONTHS_PL.map((m, idx) => `<option value="${idx + 1}" ${profile.settings.serviceYearStartMonth === idx + 1 ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-3">
+          <h3 class="font-bold text-slate-900">Kopia zapasowa (JSON)</h3>
+          <p class="text-xs text-slate-500">Pobierz plik z danymi przed zmianą telefonu lub zaimportuj wcześniejszą kopię.</p>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportBackup()" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800">Eksportuj kopię</button>
+            <label class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer">
+              Importuj kopię
+              <input type="file" accept=".json,application/json" onchange="importBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderNav();
+      const container = document.getElementById('appContent');
+      if (state.activeTab === 'calendar') container.innerHTML = renderCalendar();
+      else if (state.activeTab === 'studies') container.innerHTML = renderStudies();
+      else if (state.activeTab === 'report') container.innerHTML = renderReport();
+      else if (state.activeTab === 'settings') container.innerHTML = renderSettings();
+      else container.innerHTML = renderDashboard();
+    }
+
+    function startTimer() {
+      const p = getProfile();
+      p.timer = p.timer || { accumulatedMs: 0, type: 'service', studyId: '' };
+      p.timer.running = true;
+      p.timer.startedAt = Date.now();
+      saveState();
+      renderAll();
+    }
+
+    function pauseTimer() {
+      const p = getProfile();
+      if (!p.timer?.running) return;
+      p.timer.accumulatedMs = getCurrentTimerMs(p);
+      p.timer.running = false;
+      p.timer.startedAt = null;
+      saveState();
+      renderAll();
+    }
+
+    function updateTimerMeta() {
+      const p = getProfile();
+      p.timer = p.timer || { accumulatedMs: 0, running: false, startedAt: null };
+      const tEl = document.getElementById('timerType');
+      const sEl = document.getElementById('timerStudy');
+      if (tEl) p.timer.type = tEl.value;
+      if (sEl) p.timer.studyId = sEl.value;
+      saveState();
+    }
+
+    function saveTimerToLog() {
+      const p = getProfile();
+      const ms = getCurrentTimerMs(p);
+      const minutes = Math.round(ms / 60000);
+      if (minutes < 1) {
+        alert('Stoper ma mniej niż 1 minutę.');
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      p.logs.push({
+        id: uid(),
+        date: today,
+        type: p.timer?.type === 'ldpb' ? 'ldpb' : 'service',
+        minutes,
+        studyId: p.timer?.studyId || '',
+        notes: 'Zapisano ze stopera'
+      });
+      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer?.type || 'service', studyId: '' };
+      saveState();
+      renderAll();
+    }
+
+    function resetTimer() {
+      const p = getProfile();
+      p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer?.type || 'service', studyId: '' };
+      saveState();
+      renderAll();
+    }
+
+    function openLogModal(logId = null, dateStr = null, defaultType = 'service', defaultStudyId = '') {
+      const p = getProfile();
+      const modal = document.getElementById('logModal');
+      const studySelect = document.getElementById('logStudyId');
+      studySelect.innerHTML = `<option value="">— brak —</option>` + (p.studies || []).map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+
+      if (logId) {
+        const log = p.logs.find(l => l.id === logId);
+        if (!log) return;
+        document.getElementById('logModalTitle').textContent = 'Edytuj wpis';
+        document.getElementById('logId').value = log.id;
+        document.getElementById('logDate').value = log.date;
+        document.getElementById('logType').value = log.type;
+        document.getElementById('logHours').value = Math.floor((log.minutes || 0) / 60);
+        document.getElementById('logMinutes').value = (log.minutes || 0) % 60;
+        document.getElementById('logStudyId').value = log.studyId || '';
+        document.getElementById('logNotes').value = log.notes || '';
+      } else {
+        document.getElementById('logModalTitle').textContent = 'Dodaj wpis';
+        document.getElementById('logId').value = '';
+        document.getElementById('logDate').value = dateStr || new Date().toISOString().slice(0, 10);
+        document.getElementById('logType').value = defaultType;
+        document.getElementById('logHours').value = 1;
+        document.getElementById('logMinutes').value = 0;
+        document.getElementById('logStudyId').value = defaultStudyId || '';
+        document.getElementById('logNotes').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLogModal() {
+      const modal = document.getElementById('logModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveLogEntry(e) {
+      e.preventDefault();
+      const p = getProfile();
+      const id = document.getElementById('logId').value;
+      const type = document.getElementById('logType').value;
+      const hours = Number(document.getElementById('logHours').value || 0);
+      const mins = Number(document.getElementById('logMinutes').value || 0);
+      const totalMinutes = type === 'planned' ? 0 : (hours * 60 + mins);
+
+      const entry = {
+        id: id || uid(),
+        date: document.getElementById('logDate').value,
+        type,
+        minutes: totalMinutes,
+        studyId: document.getElementById('logStudyId').value,
+        notes: document.getElementById('logNotes').value.trim()
+      };
+
+      if (id) {
+        p.logs = p.logs.map(l => l.id === id ? entry : l);
+      } else {
+        p.logs.push(entry);
+      }
+      saveState();
+      closeLogModal();
+      renderAll();
+    }
+
+    function deleteLog(id) {
+      if (!confirm('Usunąć ten wpis?')) return;
+      const p = getProfile();
+      p.logs = p.logs.filter(l => l.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function openStudyModal(studyId = null) {
+      const p = getProfile();
+      const modal = document.getElementById('studyModal');
+      if (studyId) {
+        const s = p.studies.find(x => x.id === studyId);
+        if (!s) return;
+        document.getElementById('studyModalTitle').textContent = 'Edytuj kurs biblijny';
+        document.getElementById('studyId').value = s.id;
+        document.getElementById('studyName').value = s.name;
+        document.getElementById('studyTopic').value = s.topic || '';
+        document.getElementById('studyNextDate').value = s.nextDate || '';
+        document.getElementById('studyContact').value = s.contact || '';
+        document.getElementById('studyActive').checked = s.active !== false;
+        document.getElementById('studyNotes').value = s.notes || '';
+      } else {
+        document.getElementById('studyModalTitle').textContent = 'Nowy kurs biblijny';
+        document.getElementById('studyId').value = '';
+        document.getElementById('studyName').value = '';
+        document.getElementById('studyTopic').value = '';
+        document.getElementById('studyNextDate').value = '';
+        document.getElementById('studyContact').value = '';
+        document.getElementById('studyActive').checked = true;
+        document.getElementById('studyNotes').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStudyModal() {
+      const modal = document.getElementById('studyModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveStudy(e) {
+      e.preventDefault();
+      const p = getProfile();
+      const id = document.getElementById('studyId').value;
+      const study = {
+        id: id || uid(),
+        name: document.getElementById('studyName').value.trim(),
+        topic: document.getElementById('studyTopic').value.trim(),
+        nextDate: document.getElementById('studyNextDate').value,
+        contact: document.getElementById('studyContact').value.trim(),
+        active: document.getElementById('studyActive').checked,
+        notes: document.getElementById('studyNotes').value.trim()
+      };
+      if (id) p.studies = p.studies.map(s => s.id === id ? study : s);
+      else p.studies.push(study);
+      saveState();
+      closeStudyModal();
+      renderAll();
+    }
+
+    function deleteStudy(id) {
+      if (!confirm('Usunąć ten kurs biblijny?')) return;
+      const p = getProfile();
+      p.studies = p.studies.filter(s => s.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function openProfileModal() {
+      const modal = document.getElementById('profileModal');
+      const list = document.getElementById('profileList');
+      list.innerHTML = state.profiles.map(p => `
+        <div class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200">
+          <div>
+            <div class="text-sm font-semibold text-slate-900">${escapeHtml(p.name)}</div>
+            <div class="text-[11px] text-slate-500">${(p.logs || []).length} wpisów • ${(p.studies || []).length} kursów</div>
+          </div>
+          <div class="flex gap-1.5">
+            <button onclick="switchProfile('${p.id}');closeProfileModal();" class="px-3 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-semibold">Wybierz</button>
+            ${state.profiles.length > 1 ? `<button onclick="deleteProfile('${p.id}')" class="px-2.5 py-1 rounded-lg text-rose-600 hover:bg-rose-50 text-xs">Usuń</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function createProfile(e) {
+      e.preventDefault();
+      const input = document.getElementById('newProfileName');
+      const name = input.value.trim();
+      if (!name) return;
+      const p = createDefaultProfile(name);
+      state.profiles.push(p);
+      state.activeProfileId = p.id;
+      input.value = '';
+      saveState();
+      openProfileModal();
+      renderAll();
+    }
+
+    function deleteProfile(id) {
+      if (state.profiles.length <= 1) return;
+      if (!confirm('Usunąć ten profil wraz z jego danymi?')) return;
+      state.profiles = state.profiles.filter(p => p.id !== id);
+      if (state.activeProfileId === id) state.activeProfileId = state.profiles[0].id;
+      saveState();
+      openProfileModal();
+      renderAll();
+    }
+
+    function updateSupervisorPhone(val) {
+      getProfile().settings.supervisorPhone = val.trim();
+      saveState();
+    }
+
+    function resetSmsTemplate() {
+      const p = getProfile();
+      p.settings.smsTemplate = DEFAULT_TEMPLATE;
+      saveState();
+      renderAll();
+    }
+
+    function copySmsText() {
+      const el = document.getElementById('smsEditor');
+      const text = el ? el.value : buildSmsText(getProfile(), state.selectedMonth);
+      navigator.clipboard?.writeText(text);
+      alert('Skopiowano treść raportu.');
+    }
+
+    function openSmsConfirm() {
+      const p = getProfile();
+      const editor = document.getElementById('smsEditor');
+      const body = editor ? editor.value : buildSmsText(p, state.selectedMonth);
+      p.settings.smsTemplate = body;
+      saveState();
+
+      document.getElementById('smsConfirmPhone').textContent = p.settings.supervisorPhone || 'brak numeru';
+      document.getElementById('smsConfirmBody').textContent = body;
+      const modal = document.getElementById('smsConfirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSmsConfirm() {
+      const modal = document.getElementById('smsConfirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function executeSmsLaunch() {
+      const p = getProfile();
+      const phone = encodeURIComponent(p.settings.supervisorPhone || '');
+      const body = encodeURIComponent(document.getElementById('smsConfirmBody').textContent || '');
+      const sep = navigator.userAgent.includes('iPhone') || navigator.userAgent.includes('iPad') ? '&' : '?';
+      window.location.href = `sms:${phone}${sep}body=${body}`;
+      closeSmsConfirm();
+    }
+
+    function updateStatus(status) {
+      getProfile().settings.status = status;
+      saveState();
+      renderAll();
+    }
+
+    function updateYearStart(monthNum) {
+      getProfile().settings.serviceYearStartMonth = monthNum;
+      saveState();
+      renderAll();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `asystent-pioniera-kopia-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length === 0) {
+            throw new Error('Nieprawidłowy plik');
+          }
+          state = parsed;
+          saveState();
+          renderAll();
+          alert('Zaimportowano kopię zapasową.');
+        } catch {
+          alert('Nie udało się wczytać pliku kopii zapasowej.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    timerInterval = setInterval(() => {
+      const p = getProfile();
+      const el = document.getElementById('timerDisplay');
+      if (el && p?.timer?.running) {
+        el.textContent = formatTimerMs(getCurrentTimerMs(p));
+      }
+    }, 1000);
+
+    renderAll();
+  </script>
+</body>
+</html>
