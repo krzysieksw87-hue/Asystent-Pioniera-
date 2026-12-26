@@ -18,7 +18,7 @@
       --bg-page: #f4f7f6;
       --tile-service: linear-gradient(180deg, #ffffff 0%, #eef7f5 100%);
       --tile-ldpb: linear-gradient(180deg, #fffbeb 0%, #fef0c7 100%);
-      --tile-total: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      --tile-total: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
       --tile-card: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     }
     html[data-theme="sky"] {
@@ -27,7 +27,7 @@
       --bg-page: #f2f7fb;
       --tile-service: linear-gradient(180deg, #f0f9ff 0%, #dbeafe 100%);
       --tile-ldpb: linear-gradient(180deg, #fefce8 0%, #fef3c7 100%);
-      --tile-total: linear-gradient(180deg, #eff6ff 0%, #cffafe 100%);
+      --tile-total: linear-gradient(180deg, #dcfce7 0%, #a7f3d0 100%);
     }
     html[data-theme="lavender"] {
       --accent: #6d28d9;
@@ -35,7 +35,7 @@
       --bg-page: #f7f5fb;
       --tile-service: linear-gradient(180deg, #faf5ff 0%, #ede9fe 100%);
       --tile-ldpb: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
-      --tile-total: linear-gradient(180deg, #f3e8ff 0%, #e0e7ff 100%);
+      --tile-total: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
     }
     html[data-theme="sand"] {
       --accent: #b45309;
@@ -43,7 +43,7 @@
       --bg-page: #faf7f2;
       --tile-service: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
       --tile-ldpb: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
-      --tile-total: linear-gradient(180deg, #fefce8 0%, #dcfce7 100%);
+      --tile-total: linear-gradient(180deg, #dcfce7 0%, #86efac 100%);
     }
 
     html, body {
@@ -75,7 +75,11 @@
     }
     .tile-service { background: var(--tile-service); }
     .tile-ldpb { background: var(--tile-ldpb); }
-    .tile-total { background: var(--tile-total); }
+    .tile-total {
+      background: var(--tile-total);
+      border-color: rgba(22, 163, 74, 0.25);
+      box-shadow: 0 5px 0 rgba(21, 128, 61, 0.22), 0 10px 20px rgba(22, 163, 74, 0.12);
+    }
 
     .btn-3d {
       box-shadow: 0 4px 0 rgba(15, 23, 42, 0.16), 0 6px 12px rgba(15, 23, 42, 0.08);
@@ -142,11 +146,31 @@
       transform-origin: center center;
     }
     .flap-paused { color: #fde68a; }
+
+    /* Running red LED indicator */
+    .led-running {
+      background: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28), 0 0 12px rgba(239, 68, 68, 0.95);
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col lg:flex-row">
 
-  <!-- Toast feedback -->
+  <!-- Confetti Layer -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast feedback (only for goal celebration / non-timer actions) -->
   <div id="toastBanner" class="fixed top-20 right-3 sm:right-6 z-50 hidden max-w-sm rounded-2xl bg-slate-900 text-white px-4 py-3 text-xs sm:text-sm font-semibold shadow-2xl border border-lime-400/40"></div>
 
   <!-- Hidden Avatar Input -->
@@ -216,7 +240,9 @@
     <!-- Large Retro Split-Flap Stopwatch Bar -->
     <section class="sticky top-[64px] lg:top-0 z-20 retro-panel">
       <div class="max-w-6xl mx-auto px-3 sm:px-5 lg:px-6 py-3.5 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3.5">
-        <div class="flex items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <span id="miniTimerDot" title="Stan stopera" class="w-3.5 h-3.5 rounded-full bg-slate-600 shrink-0 transition"></span>
+
           <div class="flex items-center gap-1.5 sm:gap-2" aria-live="off">
             <div id="flapHours" class="flap-unit w-16 sm:w-20 h-16 sm:h-20 flex flex-col items-center justify-center">
               <span class="flap-hinge-l"></span><span class="flap-hinge-r"></span>
@@ -235,14 +261,6 @@
               <span class="text-3xl sm:text-4xl font-extrabold leading-none tabular-nums">00</span>
               <span class="text-[9px] uppercase tracking-widest text-slate-400 mt-0.5">SEK</span>
             </div>
-          </div>
-
-          <div class="hidden sm:flex flex-col items-start gap-1 pl-1">
-            <div class="flex items-center gap-1.5">
-              <span id="miniTimerDot" class="w-2.5 h-2.5 rounded-full bg-lime-400 shrink-0"></span>
-              <span id="miniTimerStateLabel" class="text-[11px] uppercase tracking-widest font-bold text-lime-200">READY</span>
-            </div>
-            <span class="text-[10px] text-slate-400">Split-Flap Retro</span>
           </div>
         </div>
 
@@ -298,7 +316,7 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600 leading-relaxed">
         <div class="tile-3d tile-service rounded-xl p-3.5 space-y-1">
           <div class="font-semibold text-slate-900">Stoper retro z klapkami</div>
-          <p>Duży licznik split-flap zapisuje każdą minutę do służby lub — przy statusie Pioniera stałego — do LDPB.</p>
+          <p>Czerwona dioda oznacza, że czas płynie. Kliknij Zapisz, aby dodać minuty do kafelków.</p>
         </div>
         <div class="tile-3d tile-ldpb rounded-xl p-3.5 space-y-1">
           <div class="font-semibold text-slate-900">Pastelowe kafelki 3D i style</div>
@@ -309,8 +327,8 @@
           <p>Święta są zaznaczone bladym czerwonym kolorem, a aktualny dzień ma wyróżnioną ramkę i etykietę <strong>Dziś</strong>.</p>
         </div>
         <div class="tile-3d tile-total rounded-xl p-3.5 space-y-1">
-          <div class="font-semibold text-slate-900">Odświeżanie i bezpieczeństwo danych</div>
-          <p>Przycisk <strong>↻</strong> nie usuwa wpisów, kursów ani zdjęć zapisanych w pamięci urządzenia.</p>
+          <div class="font-semibold text-slate-900">Cel miesięczny i konfetti</div>
+          <p>Po osiągnięciu celu miesięcznego pojawia się krótka animacja konfetti, a zielony kafelek pokazuje łączny czas.</p>
         </div>
       </div>
       <div class="flex justify-end">
@@ -452,7 +470,7 @@
   </div>
 
   <script>
-    const APP_BUILD_VERSION = '2026-12-26-pastel-3d-v2';
+    const APP_BUILD_VERSION = '2026-12-26-pastel-3d-v4';
     const STORAGE_KEY = 'pioneer_assistant_v1';
     const DEFAULT_TEMPLATE =
 `Sprawozdanie za {monthName} {year}:
@@ -486,6 +504,69 @@ Kursy biblijne: {studiesCount}`;
     const holidayCache = new Map();
     let lastFlapParts = { h: null, m: null, s: null };
     let toastTimeout = null;
+    const celebratedGoals = new Set();
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+
+      const colors = ['#16a34a', '#22c55e', '#f59e0b', '#0ea5e9', '#ec4899', '#8b5cf6'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 6 + Math.random() * 7,
+        h: 4 + Math.random() * 5,
+        vy: 2.6 + Math.random() * 4.2,
+        vx: (Math.random() - 0.5) * 3.2,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.22,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      const start = performance.now();
+      const duration = 2400;
+
+      function frame(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const alpha = Math.max(0, 1 - elapsed / duration);
+
+        for (const p of pieces) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        if (elapsed < duration) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          canvas.style.display = 'none';
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function maybeCelebrateGoal(profileId, ym, statusKey, currentMin, targetHours) {
+      if (!targetHours) return;
+      const key = `${profileId}_${ym}_${statusKey}`;
+      if (currentMin >= targetHours * 60 && !celebratedGoals.has(key)) {
+        celebratedGoals.add(key);
+        launchConfetti();
+        showToast(`Cel miesięczny (${targetHours} h) osiągnięty!`);
+      }
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toastBanner');
@@ -797,7 +878,6 @@ Kursy biblijne: {studiesCount}`;
       delete p.pendingAdjustments[key];
       saveState();
       renderAll();
-      showToast(`Zatwierdzono korektę ${delta > 0 ? '+' : ''}${delta} min`);
     }
 
     function getProfileIndex(profile) {
@@ -963,28 +1043,33 @@ Kursy biblijne: {studiesCount}`;
       const sel = document.getElementById('miniTimerType');
       const actions = document.getElementById('miniTimerActions');
       const dot = document.getElementById('miniTimerDot');
-      const stateLabel = document.getElementById('miniTimerStateLabel');
 
       if (sel) {
-        sel.innerHTML = allowLdpb
-          ? `<option value="service">Służba</option><option value="ldpb">LDPB</option>`
-          : `<option value="service">Służba</option>`;
-        sel.value = p.timer.type || 'service';
+        if (allowLdpb) {
+          sel.classList.remove('hidden');
+          sel.innerHTML = `<option value="service">Służba</option><option value="ldpb">LDPB</option>`;
+          sel.value = p.timer.type || 'service';
+        } else {
+          sel.classList.add('hidden');
+        }
       }
       if (dot) {
-        dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${
-          p.timer.running ? 'bg-lime-400 animate-pulse' : (ms > 0 ? 'bg-amber-400' : 'bg-slate-500')
+        dot.className = `w-3.5 h-3.5 rounded-full shrink-0 transition ${
+          p.timer.running ? 'led-running animate-pulse' : (ms > 0 ? 'bg-amber-400' : 'bg-slate-600')
         }`;
-      }
-      if (stateLabel) {
-        stateLabel.textContent = p.timer.running ? 'RUN' : (ms > 0 ? 'PAUSED' : 'READY');
       }
 
       if (actions) {
         actions.innerHTML = `
           ${!p.timer.running
-            ? `<button onclick="startTimer()" class="px-4 py-2.5 rounded-xl bg-lime-500 text-slate-950 text-sm font-extrabold hover:bg-lime-400 btn-3d">Start</button>`
-            : `<button onclick="pauseTimer()" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold hover:bg-amber-300 btn-3d">Pauza</button>`
+            ? `<button onclick="startTimer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lime-500 text-slate-950 text-sm font-extrabold hover:bg-lime-400 btn-3d">
+                 <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+                 <span>Start</span>
+               </button>`
+            : `<button onclick="pauseTimer()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-sm font-extrabold hover:bg-amber-300 btn-3d">
+                 <span class="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse"></span>
+                 <span>Pauza</span>
+               </button>`
           }
           <button onclick="saveTimerToLog()" class="px-4 py-2.5 rounded-xl bg-teal-600 text-white text-sm font-semibold hover:bg-teal-500 btn-3d">Zapisz</button>
           <button onclick="resetTimer()" title="Wyzeruj stoper" class="px-3 py-2.5 rounded-xl border border-slate-600 bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 btn-3d">Wyzeruj</button>
@@ -1111,7 +1196,10 @@ Kursy biblijne: {studiesCount}`;
       const yearWithPendingMin = Math.max(0, yearStats.totalMin + pendingService + pendingLdpb);
 
       const monthlyTargetMin = statusCfg.monthlyTarget * 60;
+      const goalReached = totalWithPendingMin >= monthlyTargetMin;
       const pctMonth = Math.min(100, Math.round((totalWithPendingMin / monthlyTargetMin) * 100));
+
+      maybeCelebrateGoal(p.id, state.selectedMonth, p.settings.status, totalWithPendingMin, statusCfg.monthlyTarget);
 
       const yearlyHtml = statusCfg.yearlyTarget
         ? (() => {
@@ -1163,8 +1251,11 @@ Kursy biblijne: {studiesCount}`;
             valueClass: 'text-amber-950'
           }) : ''}
           <div class="tile-3d tile-total rounded-2xl p-3.5 sm:p-4 min-w-0 flex flex-col justify-between gap-3">
-            <div class="text-xs font-bold uppercase tracking-wider text-teal-800">Łącznie</div>
-            <div class="text-2xl sm:text-3xl font-extrabold text-teal-950 tabular-nums">${formatDuration(totalWithPendingMin)}</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Łącznie</div>
+              ${goalReached ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-bold uppercase">Cel osiągnięty</span>` : ''}
+            </div>
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950 tabular-nums">${formatDuration(totalWithPendingMin)}</div>
           </div>
         </div>
 
@@ -1172,10 +1263,10 @@ Kursy biblijne: {studiesCount}`;
           <div class="tile-3d rounded-2xl p-4 sm:p-5 space-y-2.5 min-w-0">
             <div class="flex items-baseline justify-between gap-2 flex-wrap">
               <span class="text-sm sm:text-base font-bold text-slate-800">Zakres miesięczny</span>
-              <span class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums">${formatDuration(totalWithPendingMin)} / ${statusCfg.monthlyTarget} h</span>
+              <span class="text-lg sm:text-2xl font-extrabold text-emerald-700 tabular-nums">${formatDuration(totalWithPendingMin)} / ${statusCfg.monthlyTarget} h</span>
             </div>
             <div class="w-full h-3 bg-white/80 rounded-full overflow-hidden border border-slate-200/70">
-              <div class="h-full bg-teal-600 rounded-full" style="width:${pctMonth}%"></div>
+              <div class="h-full bg-emerald-600 rounded-full" style="width:${pctMonth}%"></div>
             </div>
           </div>
           ${yearlyHtml}
@@ -1483,7 +1574,6 @@ Kursy biblijne: {studiesCount}`;
       p.timer.startedAt = Date.now();
       saveState();
       renderMiniTimer();
-      showToast('Stoper uruchomiony');
     }
 
     function pauseTimer() {
@@ -1494,7 +1584,6 @@ Kursy biblijne: {studiesCount}`;
       p.timer.startedAt = null;
       saveState();
       renderMiniTimer();
-      showToast('Wstrzymano stoper — kliknij Zapisz, aby dodać do kafelków');
     }
 
     function updateTimerType(type) {
@@ -1531,9 +1620,6 @@ Kursy biblijne: {studiesCount}`;
 
       saveState();
       renderAll();
-
-      const label = entryType === 'ldpb' ? 'LDPB' : 'Służba';
-      showToast(`Zapisano ${minsToSave} min do: ${label} (${today})`);
     }
 
     function resetTimer() {
@@ -1541,7 +1627,6 @@ Kursy biblijne: {studiesCount}`;
       p.timer = { running: false, startedAt: null, accumulatedMs: 0, type: p.timer.type || 'service', studyId: '' };
       saveState();
       renderMiniTimer();
-      showToast('Stoper wyzerowany');
     }
 
     function openInstallModal() { const m = document.getElementById('installModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
@@ -1592,9 +1677,8 @@ Kursy biblijne: {studiesCount}`;
       const entry = { id: id || uid(), date: document.getElementById('logDate').value, type, minutes: mins, studyId: document.getElementById('logStudyId').value, notes: document.getElementById('logNotes').value.trim() };
       if (id) p.logs = p.logs.map(l => l.id === id ? entry : l); else p.logs.push(entry);
       saveState(); closeLogModal(); renderAll();
-      showToast('Zapisano wpis');
     }
-    function deleteLog(id) { if (!confirm('Usunąć ten wpis?')) return; const p = getProfile(); p.logs = p.logs.filter(l => l.id !== id); saveState(); renderAll(); showToast('Usunięto wpis'); }
+    function deleteLog(id) { if (!confirm('Usunąć ten wpis?')) return; const p = getProfile(); p.logs = p.logs.filter(l => l.id !== id); saveState(); renderAll(); }
 
     function openStudyModal(studyId = null) {
       const p = getProfile();
