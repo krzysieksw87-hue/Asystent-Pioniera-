@@ -1,3 +1,5 @@
+aplikacja-dla-pioniera-v5-6-9-fast.html
+100%
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -576,7 +578,7 @@
 
 
   <script>
-    const APP_VERSION = '5.6.8';
+    const APP_VERSION = '5.6.9';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -1927,14 +1929,15 @@
       const monthMs = getMonthServiceMs(p, state.selectedMonth);
       const svcMonthMs = getMonthServiceMs(p, state.selectedMonth);
       const ldpbMonthMs = getMonthLdpbMs(p, state.selectedMonth);
-      let report = `${p.name} (${ROLE_NAMES[p.role]})\nMiesiąc: ${state.selectedMonth}\nGodziny służby: ${formatHm(svcMonthMs)}`;
+      const monthLabelPl = new Date(y, m - 1, 1).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+      const roleShort = p.role === 'regular'
+        ? 'Pionier stały'
+        : (p.role === 'aux30' ? 'Pionier pomocniczy (30 h)' : 'Pionier pomocniczy (15 h)');
+
+      let report = `${p.name} - ${roleShort}\nMiesiąc: ${monthLabelPl}\nGodziny służby: ${formatHm(svcMonthMs)}`;
       if (p.role === 'regular') {
-        const yearMs = getYearServiceMs(p, String(y));
-        const yearLdpbMs = getYearLdpbMs(p, String(y));
         const buckets = computeRegularQuantumBuckets(svcMonthMs, ldpbMonthMs);
-        const monthDeficit = Math.max(0, goalHours * 3600000 - svcMonthMs);
-        const yearDeficit = Math.max(0, goalHours * 12 * 3600000 - yearMs);
-        report += `\nGodziny LDPB: ${formatHm(ldpbMonthMs)}\nWorek Kwantum: ${formatHm(buckets.quantumTotalMs)} (Służba ${formatHm(buckets.serviceMs)} + LDPB w kwantum ${formatHm(buckets.ldpbInQuantumMs)})\nWorek Inne (ponad limit 55 h): ${formatHm(buckets.otherLdpbMs)}\nLDPB (rok ${y}): ${formatHm(yearLdpbMs)}\nMinus w miesiącu: -${formatHm(monthDeficit)}\nMinus w roku (${y}): -${formatHm(yearDeficit)}`;
+        report += `\nGodziny LDPB: ${formatHm(ldpbMonthMs)}\nMiesięczne kwantum: ${formatHm(buckets.quantumTotalMs)}`;
       }
       report += `\nKursy: ${p.courses || 0}`;
       document.getElementById('reportText').textContent = report;
@@ -1984,3 +1987,4 @@
   </script>
 </body>
 </html>
+Wyświetlam aplikacja-dla-pioniera-v5-6-9-fast.html.
