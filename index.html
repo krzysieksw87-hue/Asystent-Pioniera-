@@ -4,137 +4,136 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aplikacja dla Pioniera</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Asystent Pioniera" />
+  <meta name="format-detection" content="telephone=no" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #f1f5f9;
+      --bg-app: #f4f5f7;
+      --surface: #ffffff;
+      --ink: #0b0f17;
+      --muted: #64748b;
+      --line: rgba(15, 23, 42, 0.08);
       --accent: #0f766e;
     }
     body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
       background: var(--bg-app);
-      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      color: var(--ink);
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
+      letter-spacing: -0.01em;
     }
-    .btn-3d {
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    .glass-header {
+      background: rgba(9, 12, 18, 0.88);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
-    .btn-3d:active, .btn-3d.is-pressed {
-      transform: translateY(4px) scale(0.985) !important;
-      filter: brightness(0.97);
+    .btn-luxury {
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
     }
-    .btn-3d-green {
-      box-shadow: 0 5px 0 #15803d, 0 8px 14px rgba(21, 128, 61, 0.22);
+    .btn-luxury:active, .btn-luxury.is-pressed {
+      transform: scale(0.975);
     }
-    .btn-3d-green:active, .btn-3d-green.is-pressed {
-      box-shadow: 0 1px 0 #15803d, 0 2px 4px rgba(21, 128, 61, 0.18) !important;
+    .card-luxury {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03), 0 10px 28px -12px rgba(15, 23, 42, 0.08);
     }
-    .btn-3d-teal {
-      box-shadow: 0 5px 0 #0f766e, 0 8px 14px rgba(15, 118, 110, 0.22);
-    }
-    .btn-3d-teal:active, .btn-3d-teal.is-pressed {
-      box-shadow: 0 1px 0 #0f766e, 0 2px 4px rgba(15, 118, 110, 0.18) !important;
-    }
-    .btn-3d-slate {
-      box-shadow: 0 5px 0 #1e293b, 0 8px 14px rgba(30, 41, 59, 0.22);
-    }
-    .btn-3d-slate:active, .btn-3d-slate.is-pressed {
-      box-shadow: 0 1px 0 #1e293b, 0 2px 4px rgba(30, 41, 59, 0.18) !important;
-    }
-    .btn-3d-rose {
-      box-shadow: 0 5px 0 #fda4af, 0 8px 14px rgba(244, 63, 94, 0.16);
-    }
-    .btn-3d-rose:active, .btn-3d-rose.is-pressed {
-      box-shadow: 0 1px 0 #fda4af, 0 2px 4px rgba(244, 63, 94, 0.12) !important;
-    }
-    .btn-3d-mint {
-      box-shadow: 0 5px 0 #6ee7b7, 0 8px 14px rgba(16, 185, 129, 0.18);
-    }
-    .btn-3d-mint:active, .btn-3d-mint.is-pressed {
-      box-shadow: 0 1px 0 #6ee7b7, 0 2px 4px rgba(16, 185, 129, 0.14) !important;
-    }
-    .tile-3d {
-      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.07), 0 12px 24px rgba(15, 23, 42, 0.06);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
-    }
-    .tile-3d:active {
-      transform: translateY(2px);
-      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.07), 0 6px 12px rgba(15, 23, 42, 0.06);
+    .card-total {
+      background: linear-gradient(145deg, #0b1315 0%, #102a27 60%, #134e4a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 32px -14px rgba(11, 19, 21, 0.45);
     }
     @keyframes confettiFall {
       0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
     }
     .confetti-piece {
       position: fixed;
       top: -12px;
-      width: 10px;
-      height: 16px;
+      width: 7px;
+      height: 13px;
       border-radius: 2px;
       pointer-events: none;
       z-index: 9999;
-      animation: confettiFall 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+      animation: confettiFall 2.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
   </style>
 </head>
-<body class="text-slate-900 antialiased">
+<body class="antialiased">
 
-  <!-- GÓRNY PASEK APLIKACJI (przywrócony + avatar + profil + odświeżanie) -->
-  <div class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-40">
-    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <button type="button" onclick="document.getElementById('avatarInput').click()" title="Zmień zdjęcie profilowe" class="btn-3d w-10 h-10 rounded-full overflow-hidden border-2 border-emerald-400/70 bg-slate-800 flex items-center justify-center shrink-0">
+  <!-- GÓRNY PASEK APLIKACJI -->
+  <div class="glass-header text-white border-b border-white/[0.08] sticky top-0 z-40">
+    <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" onclick="document.getElementById('avatarInput').click()" title="Zmień zdjęcie profilowe" class="btn-luxury w-9 h-9 rounded-full overflow-hidden border border-white/20 bg-white/[0.06] flex items-center justify-center shrink-0 hover:border-white/40">
           <img id="topAvatarImg" src="" alt="Profil" class="w-full h-full object-cover hidden" />
-          <span id="topAvatarFallback" class="text-sm font-extrabold text-emerald-300">P</span>
+          <span id="topAvatarFallback" class="text-xs font-semibold tracking-wide text-emerald-300">P</span>
         </button>
         <input id="avatarInput" type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)" />
         <div class="min-w-0">
-          <div class="text-sm font-extrabold tracking-tight leading-tight truncate">Asystent Pioniera</div>
+          <div class="text-[13px] font-semibold tracking-tight leading-tight truncate">Asystent Pioniera</div>
           <div id="topProfileSub" class="text-[11px] text-slate-400 truncate">Profil 1</div>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <select id="profileSelect" onchange="switchProfile(this.value)" class="rounded-xl border border-slate-700 bg-slate-900 text-white px-2.5 py-1.5 text-xs font-semibold"></select>
-        <button type="button" onclick="reloadApp()" title="Odśwież aplikację" class="btn-3d px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-600">↻</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <select id="profileSelect" onchange="switchProfile(this.value)" class="rounded-lg border border-white/15 bg-white/[0.06] text-slate-100 px-2.5 py-1.5 text-xs font-medium outline-none focus:border-teal-400/60"></select>
+        <button type="button" onclick="reloadApp()" title="Odśwież aplikację" class="btn-luxury w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-xs font-medium border border-white/15 flex items-center justify-center text-slate-200">↻</button>
       </div>
     </div>
   </div>
 
-  <!-- STOPER -->
-  <header class="bg-black text-white px-4 pt-3.5 pb-4 sticky top-[61px] z-30 shadow-lg">
+  <!-- STOPER (PRO / LUXURY CHRONOGRAPH) -->
+  <header class="glass-header text-white px-4 pt-4 pb-5 sticky top-[57px] z-30 border-b border-white/[0.08] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)]">
     <div class="max-w-xl mx-auto">
-      <div class="flex items-center justify-center gap-2.5 sm:gap-3 mb-3.5">
-        <span id="timerDot" class="w-3.5 h-3.5 rounded-full bg-slate-500"></span>
-        <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
-          <div id="tHours" class="text-3xl font-extrabold tabular-nums">00</div>
-          <div class="text-[10px] tracking-widest text-slate-400">GODZ</div>
+      <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 mb-3.5">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span id="timerDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <span id="timerStatusLabel" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Gotowy</span>
+          </div>
+          <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">Chronometr</span>
         </div>
-        <span class="text-2xl font-bold text-emerald-400">:</span>
-        <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
-          <div id="tMinutes" class="text-3xl font-extrabold tabular-nums">00</div>
-          <div class="text-[10px] tracking-widest text-slate-400">MIN</div>
-        </div>
-        <span class="text-2xl font-bold text-emerald-400">:</span>
-        <div class="bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-center min-w-[78px] sm:min-w-[88px] shadow-inner">
-          <div id="tSeconds" class="text-3xl font-extrabold tabular-nums">00</div>
-          <div class="text-[10px] tracking-widest text-slate-400">SEK</div>
+
+        <div class="flex items-baseline justify-center gap-2 sm:gap-3 py-0.5">
+          <div class="text-center min-w-[68px] sm:min-w-[80px]">
+            <div id="tHours" class="text-[36px] sm:text-[40px] font-light tracking-tight tabular-nums leading-none text-white">00</div>
+            <div class="mt-1.5 text-[9px] font-medium tracking-[0.2em] text-slate-400 uppercase">Godz</div>
+          </div>
+          <span class="text-2xl font-extralight text-white/25 -translate-y-2">:</span>
+          <div class="text-center min-w-[68px] sm:min-w-[80px]">
+            <div id="tMinutes" class="text-[36px] sm:text-[40px] font-light tracking-tight tabular-nums leading-none text-white">00</div>
+            <div class="mt-1.5 text-[9px] font-medium tracking-[0.2em] text-slate-400 uppercase">Min</div>
+          </div>
+          <span class="text-2xl font-extralight text-white/25 -translate-y-2">:</span>
+          <div class="text-center min-w-[68px] sm:min-w-[80px]">
+            <div id="tSeconds" class="text-[36px] sm:text-[40px] font-light tracking-tight tabular-nums leading-none text-emerald-300/95">00</div>
+            <div class="mt-1.5 text-[9px] font-medium tracking-[0.2em] text-slate-400 uppercase">Sek</div>
+          </div>
         </div>
       </div>
 
-      <div id="timerTypeBar" class="flex justify-center gap-2 mb-3 hidden">
-        <button type="button" onclick="setTimerType('service')" id="typeServiceBtn" class="btn-3d px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500 text-slate-950">Służba</button>
-        <button type="button" onclick="setTimerType('ldpb')" id="typeLdpbBtn" class="btn-3d px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-200">LDPB</button>
+      <div id="timerTypeBar" class="flex justify-center gap-1.5 mb-3 hidden">
+        <button type="button" onclick="setTimerType('service')" id="typeServiceBtn" class="btn-luxury px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide bg-white text-slate-950">Służba</button>
+        <button type="button" onclick="setTimerType('ldpb')" id="typeLdpbBtn" class="btn-luxury px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide bg-white/[0.06] text-slate-300 border border-white/10">LDPB</button>
       </div>
 
-      <div class="grid grid-cols-3 gap-2.5">
-        <button type="button" id="startStopBtn" onclick="toggleTimer()" class="btn-3d btn-3d-green bg-[#84cc16] text-slate-950 font-bold py-3 rounded-2xl flex items-center justify-center gap-2">
-          <span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" id="startStopBtn" onclick="toggleTimer()" class="btn-luxury bg-white text-slate-950 hover:bg-slate-100 font-semibold text-[13px] py-2.5 rounded-xl flex items-center justify-center gap-2 tracking-tight shadow-sm">
+          <span id="startStopIndicator" class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>
           <span id="startStopLabel">Start</span>
         </button>
-        <button type="button" onclick="saveTimerEntry()" class="btn-3d btn-3d-teal bg-teal-600 text-white font-bold py-3 rounded-2xl">
+        <button type="button" onclick="saveTimerEntry()" class="btn-luxury bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-400/30 font-medium text-[13px] py-2.5 rounded-xl tracking-tight">
           Zapisz
         </button>
-        <button type="button" onclick="resetTimer()" class="btn-3d btn-3d-slate bg-slate-800 text-slate-100 font-bold py-3 rounded-2xl border border-slate-600">
+        <button type="button" onclick="resetTimer()" class="btn-luxury bg-white/[0.05] hover:bg-white/[0.1] text-slate-300 border border-white/10 font-medium text-[13px] py-2.5 rounded-xl tracking-tight">
           Wyzeruj
         </button>
       </div>
@@ -142,143 +141,280 @@
   </header>
 
   <!-- GŁÓWNA ZAWARTOŚĆ -->
-  <main class="max-w-xl mx-auto px-4 py-4 space-y-4">
+  <main class="max-w-xl mx-auto px-4 py-5 space-y-4">
 
     <!-- WIDOK: PULPIT -->
     <section id="tab-dashboard" class="space-y-4">
       <div class="flex items-center justify-between gap-2 flex-wrap">
-        <h1 id="roleHeading" class="text-2xl font-extrabold tracking-tight">Pionier pomocniczy (15 h)</h1>
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Aktywny cel</div>
+          <h1 id="roleHeading" class="text-xl font-semibold tracking-tight text-slate-900">Pionier pomocniczy (15 h)</h1>
+        </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <button type="button" onclick="changeMonth(-1)" class="btn-3d w-10 h-10 rounded-full bg-white border border-slate-300 font-bold shadow">&lt;</button>
-        <div id="monthLabel" class="px-4 py-2 rounded-2xl bg-white border border-slate-200 font-semibold text-sm shadow-sm">grudzień 2026</div>
-        <button type="button" onclick="changeMonth(1)" class="btn-3d w-10 h-10 rounded-full bg-white border border-slate-300 font-bold shadow">&gt;</button>
-        <button type="button" onclick="goToCurrentMonth()" class="btn-3d px-3 py-2 rounded-xl text-sm font-semibold text-slate-600 bg-white border border-slate-200">Ten miesiąc</button>
-        <button type="button" onclick="openManualEntryModal()" class="btn-3d btn-3d-teal ml-auto px-4 py-2 rounded-xl bg-teal-700 text-white font-bold text-sm">+ Wpis</button>
+        <button type="button" onclick="changeMonth(-1)" class="btn-luxury w-9 h-9 rounded-xl card-luxury font-medium text-slate-700 hover:border-slate-300 flex items-center justify-center text-sm">&lt;</button>
+        <div id="monthLabel" class="px-3.5 py-2 rounded-xl card-luxury font-medium text-[13px] text-slate-800 capitalize">grudzień 2026</div>
+        <button type="button" onclick="changeMonth(1)" class="btn-luxury w-9 h-9 rounded-xl card-luxury font-medium text-slate-700 hover:border-slate-300 flex items-center justify-center text-sm">&gt;</button>
+        <button type="button" onclick="goToCurrentMonth()" class="btn-luxury px-3 py-2 rounded-xl text-xs font-medium text-slate-600 card-luxury hover:text-slate-900">Ten miesiąc</button>
+        <button type="button" onclick="switchTab('tutorial')" class="btn-luxury ml-auto px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200/80 font-medium text-xs">Samouczek</button>
+        <button type="button" onclick="openManualEntryModal()" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs tracking-wide">+ Wpis</button>
       </div>
 
-      <!-- KAFELEK 1: Aktualna służba -->
-      <div class="tile-3d rounded-2xl border border-emerald-900/10 bg-gradient-to-br from-white to-emerald-50/80 p-5">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold tracking-wider uppercase text-emerald-900/70">Służba</div>
-            <div id="serviceTileValue" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">0 h 0 min</div>
-            <div id="servicePendingHint" class="mt-1.5 text-xs font-medium text-emerald-800/80 hidden"></div>
+      <!-- KAFELEK 1: DZISIEJSZA SŁUŻBA -->
+      <div class="card-luxury rounded-2xl p-5">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-400">Dzisiejsza służba</div>
+            <div id="todayTileValue" class="mt-2.5 text-[32px] font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
+            <div id="todayTileHint" class="mt-2 text-xs text-slate-500">Użyj + / − lub stopera, a potem zatwierdź</div>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
-            <button type="button" onclick="adjustMonthService(-15)" title="Odejmij 15 min" class="btn-3d btn-3d-rose w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 font-extrabold text-3xl leading-none">−</button>
-            <button type="button" onclick="adjustMonthService(15)" title="Dodaj 15 min" class="btn-3d btn-3d-mint w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 font-extrabold text-3xl leading-none">+</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="adjustTodayService(-15)" title="Odejmij 15 min" class="btn-luxury w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 text-slate-700 hover:text-rose-700 font-medium text-xl flex items-center justify-center">−</button>
+            <button type="button" onclick="adjustTodayService(15)" title="Dodaj 15 min" class="btn-luxury w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 text-slate-800 hover:text-emerald-800 font-medium text-xl flex items-center justify-center">+</button>
           </div>
         </div>
-        <div id="pendingAdjustBar" class="mt-3 pt-3 border-t border-emerald-900/10 flex items-center justify-between gap-2 hidden">
-          <span id="pendingAdjustLabel" class="text-xs font-semibold text-slate-700 tabular-nums"></span>
+        <div id="pendingAdjustBar" class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3 hidden">
+          <span id="pendingAdjustLabel" class="text-xs font-medium text-slate-600 tabular-nums">Do dodania do łącznej sumy</span>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="cancelPendingServiceAdjust()" class="btn-3d px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">Anuluj</button>
-            <button type="button" onclick="commitPendingServiceAdjust()" class="btn-3d btn-3d-green px-3 py-1.5 rounded-lg bg-emerald-600 text-xs font-semibold text-white">Zatwierdź</button>
+            <button type="button" onclick="cancelPendingServiceAdjust()" class="btn-luxury px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-600">Anuluj</button>
+            <button type="button" onclick="commitPendingServiceAdjust()" class="btn-luxury px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-medium text-white">Zatwierdź</button>
           </div>
         </div>
       </div>
 
-      <!-- KAFELEK 2: Łącznie z całego miesiąca -->
-      <div class="tile-3d rounded-2xl bg-gradient-to-br from-emerald-200 via-emerald-300 to-green-300 p-5 border border-emerald-500/20">
+      <!-- KAFELEK 2: ŁĄCZNIE -->
+      <div class="card-total rounded-2xl p-5 text-white">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-bold tracking-wider uppercase text-emerald-950/80">Łącznie</div>
-          <span id="goalBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/75 text-emerald-950 hidden">Cel osiągnięty!</span>
+          <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-emerald-200/75">Łącznie</div>
+          <span id="goalBadge" class="text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/25 hidden">Cel osiągnięty</span>
         </div>
-        <div id="monthTotalTileValue" class="mt-3 text-3xl font-extrabold tracking-tight text-slate-950 tabular-nums">0 h 0 min</div>
-        <div id="monthTotalSubtext" class="mt-1 text-xs font-medium text-emerald-950/75 tabular-nums">Suma z całego miesiąca</div>
+        <div id="monthTotalTileValue" class="mt-2.5 text-[32px] font-semibold tracking-tight text-white tabular-nums leading-none">0 h 0 min</div>
+        <div id="monthTotalSubtext" class="mt-2 text-xs text-emerald-100/70 tabular-nums">Zatwierdzona suma z całego miesiąca</div>
       </div>
 
-      <!-- LICZNIKI MINUSA: MIESIĄC I ROK -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div id="monthDeficitCard" class="tile-3d rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 border border-rose-200/80 p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-rose-800/80">Minus w miesiącu</span>
-            <span id="monthDeficitStatus" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">Brak</span>
-          </div>
-          <div id="monthDeficitValue" class="mt-2 text-2xl font-extrabold text-rose-700 tabular-nums">0 h 0 min</div>
-          <div id="monthDeficitHint" class="mt-1 text-[11px] text-slate-600 tabular-nums">Do celu miesięcznego</div>
+      <!-- KAFELEK 3: ZAKRES MIESIĘCZNY -->
+      <div class="card-luxury rounded-2xl p-5">
+        <div class="flex items-center justify-between text-xs font-medium mb-3">
+          <span class="uppercase tracking-[0.16em] text-slate-400 font-semibold">Zakres miesięczny</span>
+          <span id="monthlyRangeText" class="text-slate-900 font-semibold tabular-nums">0 h 0 min / 15 h</span>
         </div>
-
-        <div id="yearDeficitCard" class="tile-3d rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-900/80">Minus w roku</span>
-            <span id="yearDeficitStatus" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Brak</span>
-          </div>
-          <div id="yearDeficitValue" class="mt-2 text-2xl font-extrabold text-amber-800 tabular-nums">0 h 0 min</div>
-          <div id="yearDeficitHint" class="mt-1 text-[11px] text-slate-600 tabular-nums">Narastająco do końca roku</div>
+        <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
+          <div id="monthlyProgressBar" class="h-full bg-teal-700 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <!-- ZAKRES MIESIĘCZNY -->
-      <div class="tile-3d rounded-2xl bg-white p-4 border border-slate-200/70">
-        <div class="flex items-center justify-between text-sm font-bold mb-2">
-          <span>Zakres miesięczny</span>
-          <span id="monthlyRangeText" class="text-emerald-700 tabular-nums">0 h 0 min / 15 h</span>
+      <!-- LICZNIKI MINUSA: TYLKO DLA PIONIERA STAŁEGO -->
+      <div id="deficitSection" class="grid grid-cols-1 sm:grid-cols-2 gap-3 hidden">
+        <div id="monthDeficitCard" class="card-luxury rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Minus w miesiącu</span>
+            <span id="monthDeficitStatus" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70">Brak</span>
+          </div>
+          <div id="monthDeficitValue" class="mt-2.5 text-2xl font-semibold text-rose-700 tabular-nums">0 h 0 min</div>
+          <div id="monthDeficitHint" class="mt-1 text-[11px] text-slate-500 tabular-nums">Cel miesięczny: 50 h</div>
         </div>
-        <div class="h-3 w-full rounded-full bg-slate-200 overflow-hidden">
-          <div id="monthlyProgressBar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+
+        <div id="yearDeficitCard" class="card-luxury rounded-2xl p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">Minus w roku</span>
+            <span id="yearDeficitStatus" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70">Brak</span>
+          </div>
+          <div id="yearDeficitValue" class="mt-2.5 text-2xl font-semibold text-amber-800 tabular-nums">0 h 0 min</div>
+          <div id="yearDeficitHint" class="mt-1 text-[11px] text-slate-500 tabular-nums">Narastająco do końca roku</div>
         </div>
       </div>
 
       <!-- OSTATNIE WPISY -->
-      <div class="tile-3d rounded-2xl bg-white p-4 border border-slate-200/70">
+      <div class="card-luxury rounded-2xl p-4">
         <div class="flex items-center justify-between mb-3">
-          <h2 class="font-bold">Ostatnie wpisy</h2>
-          <button type="button" onclick="switchTab('report')" class="text-sm font-semibold text-teal-700">Pełna historia →</button>
+          <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">Ostatnie wpisy</h2>
+          <button type="button" onclick="switchTab('calendar')" class="btn-luxury text-xs font-medium text-teal-700 hover:text-teal-900">Kalendarz →</button>
         </div>
-        <div id="recentEntriesList" class="text-sm text-slate-500 text-center py-4">Brak wpisów.</div>
+        <div id="recentEntriesList" class="text-sm text-slate-400 text-center py-4">Brak wpisów.</div>
       </div>
     </section>
 
-    <!-- POZOSTAŁE ZAKŁADKI -->
-    <section id="tab-calendar" class="tile-3d hidden rounded-2xl bg-white p-4">
-      <h2 class="font-bold text-lg mb-2">Kalendarz</h2>
-      <div id="calendarEntriesList" class="space-y-2 text-sm text-slate-600">Brak wpisów w tym miesiącu.</div>
+    <!-- WIDOK: KALENDARZ -->
+    <section id="tab-calendar" class="card-luxury hidden rounded-2xl p-4 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="changeMonth(-1)" class="btn-luxury w-9 h-9 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-700">&lt;</button>
+        <h2 id="calendarMonthTitle" class="font-semibold text-base capitalize text-slate-900">grudzień 2026</h2>
+        <button type="button" onclick="changeMonth(1)" class="btn-luxury w-9 h-9 rounded-xl bg-slate-50 border border-slate-200 font-medium text-slate-700">&gt;</button>
+      </div>
+
+      <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <div>Pn</div><div>Wt</div><div>Śr</div><div>Cz</div><div>Pt</div><div>Sb</div><div>Nd</div>
+      </div>
+      <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+
+      <div class="pt-3 border-t border-slate-100 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="selectedDayTitle" class="font-semibold text-xs uppercase tracking-wider text-slate-700">Wybrany dzień</h3>
+          <button type="button" onclick="addEntryForSelectedDay()" class="btn-luxury px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">+ Wpis zrealizowany</button>
+        </div>
+
+        <div id="calendarDayEntries" class="space-y-2 text-sm text-slate-600">Kliknij dzień w kalendarzu.</div>
+
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-semibold text-[10px] uppercase tracking-[0.16em] text-slate-500">Zaplanuj służbę i przypomnienie (.ics)</h4>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="text-[11px] font-medium text-slate-600">Godzina startu
+              <input id="planStartTime" type="time" value="09:00" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-teal-600" />
+            </label>
+            <label class="text-[11px] font-medium text-slate-600">Czas trwania (min)
+              <input id="planDurationMin" type="number" min="15" step="15" value="120" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-teal-600" />
+            </label>
+          </div>
+          <label class="block text-[11px] font-medium text-slate-600">Notatka (np. z kim / miejsce)
+            <input id="planNote" type="text" placeholder="Np. służba z Piotrem, rynek" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 outline-none focus:border-teal-600" />
+          </label>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label class="text-[11px] font-medium text-slate-600 flex items-center gap-1.5">
+              Przypomnij
+              <select id="planReminderMin" class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-800 outline-none">
+                <option value="15">15 min przed</option>
+                <option value="30" selected>30 min przed</option>
+                <option value="60">1 godz. przed</option>
+                <option value="120">2 godz. przed</option>
+              </select>
+            </label>
+            <button type="button" onclick="downloadIcsForSelectedDay()" class="btn-luxury px-3.5 py-2 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-medium tracking-wide">
+              Dodaj do telefonu (.ics)
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section id="tab-courses" class="tile-3d hidden rounded-2xl bg-white p-4">
-      <h2 class="font-bold text-lg mb-2">Kursy biblijne</h2>
-      <p class="text-sm text-slate-600">Liczba aktywnych kursów: <strong id="coursesCount">0</strong></p>
-      <button type="button" onclick="addCourse()" class="btn-3d btn-3d-green mt-3 px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">+ Dodaj kurs</button>
+    <!-- WIDOK: KURSY -->
+    <section id="tab-courses" class="card-luxury hidden rounded-2xl p-5 space-y-4">
+      <h2 class="font-semibold text-base text-slate-900">Kursy biblijne</h2>
+      <p class="text-sm text-slate-600">Liczba aktywnych kursów: <strong id="coursesCount" class="text-slate-900 tabular-nums">0</strong></p>
+      <div class="flex gap-2">
+        <button type="button" onclick="changeCourses(1)" class="btn-luxury px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">+ Dodaj kurs</button>
+        <button type="button" onclick="changeCourses(-1)" class="btn-luxury px-4 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-medium">− Odejmij</button>
+      </div>
     </section>
 
-    <section id="tab-report" class="tile-3d hidden rounded-2xl bg-white p-4 space-y-3">
-      <h2 class="font-bold text-lg">Raport miesięczny</h2>
-      <pre id="reportText" class="bg-slate-100 p-3 rounded-xl text-xs whitespace-pre-wrap"></pre>
-      <button type="button" onclick="copyReport()" class="btn-3d btn-3d-teal px-4 py-2 rounded-xl bg-teal-700 text-white text-sm font-bold">Kopiuj raport</button>
+    <!-- WIDOK: RAPORT -->
+    <section id="tab-report" class="card-luxury hidden rounded-2xl p-5 space-y-3">
+      <h2 class="font-semibold text-base text-slate-900">Raport miesięczny</h2>
+      <pre id="reportText" class="bg-slate-50 border border-slate-200/80 p-3.5 rounded-xl text-xs text-slate-700 whitespace-pre-wrap"></pre>
+      <button type="button" onclick="copyReport()" class="btn-luxury px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">Kopiuj raport</button>
     </section>
 
-    <section id="tab-settings" class="tile-3d hidden rounded-2xl bg-white p-4 space-y-3">
-      <h2 class="font-bold text-lg">Ustawienia</h2>
-      <label class="block text-sm font-semibold">Rola
-        <select id="roleSelect" onchange="updateProfileRole(this.value)" class="mt-1 w-full rounded-xl border border-slate-300 p-2">
+    <!-- WIDOK: SAMOUCZEK -->
+    <section id="tab-tutorial" class="card-luxury hidden rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-700">Przewodnik krok po kroku</div>
+          <h2 class="font-semibold text-lg text-slate-900">Samouczek: jak używać aplikacji</h2>
+        </div>
+        <button type="button" onclick="switchTab('dashboard')" class="btn-luxury px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-medium">Wróć do pulpitu</button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <div class="font-semibold text-slate-900 mb-1">1. Pierwsze uruchomienie i profil</div>
+          <p>Na górnym pasku możesz przełączać profile, dodać nowego użytkownika w Ustawieniach oraz kliknąć awatar, aby ustawić zdjęcie profilowe. W Ustawieniach wybierz rolę: <strong>15 h</strong>, <strong>30 h</strong> lub <strong>50 h</strong> (pionier stały odblokowuje liczniki minusa w miesiącu i roku).</p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <div class="font-semibold text-slate-900 mb-1">2. Chronometr (stoper) i szybkie korekty + / −</div>
+          <p>Użyj <strong>Start / Pauza</strong> podczas służby. Po zakończeniu kliknij <strong>Zapisz</strong>, aby przenieść czas do bufora „Dzisiejsza służba”, albo użyj przycisków <strong>+ / − (15 min)</strong>. Czas trafi do <strong>Łącznie</strong> dopiero po kliknięciu <strong>Zatwierdź</strong> (możesz też cofnąć zmianę przyciskiem <strong>Anuluj</strong>).</p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <div class="font-semibold text-slate-900 mb-1">3. Wpisy ręczne i kalendarz (.ics)</div>
+          <p>Przycisk <strong>+ Wpis</strong> dodaje czas ręcznie. W zakładce <strong>Kalendarz</strong> kliknij dowolny dzień, aby przejrzeć lub usunąć wpisy, a poniżej zaplanuj służbę i pobierz plik <strong>.ics</strong> z przypomnieniem do kalendarza iPhone/Android.</p>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5">
+          <div class="font-semibold text-slate-900 mb-1">4. Kursy biblijne i raport miesięczny</div>
+          <p>W zakładce <strong>Kursy</strong> aktualizujesz liczbę aktywnych kursów. W zakładce <strong>Raport</strong> masz gotowe podsumowanie miesiąca (w tym ewentualny minus dla pioniera stałego) z szybkim kopiowaniem do schowka.</p>
+        </div>
+
+        <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5">
+          <div class="font-semibold text-teal-950 mb-1">5. Kopia zapasowa i aktualizacja bez utraty danych</div>
+          <p>Aplikacja zapisuje dane w <code>localStorage</code>, <code>IndexedDB</code> oraz automatycznych migawkach (ostatnie 5 w Ustawieniach). Przed podmianą pliku pobierz <strong>Kopiuj JSON (Schowek)</strong> lub <strong>Udostępnij plik</strong> (iPhone: Notatki / iCloud Drive), a po aktualizacji w razie potrzeby przywróć migawkę lub wczytaj JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDOK: USTAWIENIA, BACKUP I MIGAWKI -->
+    <section id="tab-settings" class="card-luxury hidden rounded-2xl p-5 space-y-4">
+      <h2 class="font-semibold text-base text-slate-900">Ustawienia i pamięć urządzenia</h2>
+
+      <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Rola aktywnego profilu
+        <select id="roleSelect" onchange="updateProfileRole(this.value)" class="mt-1.5 w-full rounded-xl border border-slate-200 p-2.5 bg-white text-sm font-medium text-slate-900 outline-none">
           <option value="aux15">Pionier pomocniczy (15 h)</option>
           <option value="aux30">Pionier pomocniczy (30 h)</option>
           <option value="regular">Pionier stały (50 h)</option>
         </select>
       </label>
+
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="exportJson()" class="btn-3d btn-3d-slate px-3 py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold">Eksport JSON</button>
-        <button type="button" onclick="addProfile()" class="btn-3d btn-3d-green px-3 py-2 rounded-xl bg-emerald-600 text-white text-sm font-semibold">+ Nowy profil</button>
+        <button type="button" onclick="addProfile()" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">+ Nowy użytkownik</button>
+        <button type="button" onclick="renameActiveProfile()" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium">Zmień nazwę</button>
+        <button type="button" onclick="switchTab('tutorial')" class="btn-luxury px-3.5 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 text-xs font-medium">Otwórz samouczek</button>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 space-y-2.5">
+        <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-500">Kopia zapasowa i ochrona aktualizacji</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">Dane zapisują się automatycznie (<code>localStorage</code> + <code>IndexedDB</code> + automatyczne migawki przed aktualizacją). Przed podmianą pliku pobierz kopię JSON, a po aktualizacji wczytaj ją jednym kliknięciem.</p>
+        <div id="storageStatusBadge" class="text-[11px] font-medium text-teal-800 bg-teal-50/70 border border-teal-200/70 rounded-xl px-3 py-2">
+          Zapis automatyczny aktywny
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button type="button" onclick="exportJson()" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium">Pobierz kopię JSON</button>
+          <button type="button" onclick="document.getElementById('importJsonInput').click()" class="btn-luxury px-3.5 py-2 rounded-xl bg-teal-800 hover:bg-teal-900 text-white text-xs font-medium">Wczytaj kopię JSON</button>
+          <button type="button" onclick="createSnapshot('manual'); renderSnapshotList(); showBackupBanner('Utworzono ręczną migawkę bezpieczeństwa.', 'info');" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium">Zrób migawkę</button>
+          <button type="button" onclick="copyJsonToClipboard()" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 text-xs font-medium">Kopiuj JSON (Schowek)</button>
+          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" onchange="importJson(event)" />
+        </div>
+      </div>
+
+      <div id="iosSafariGuardCard" class="pt-4 border-t border-slate-100 space-y-2.5 hidden">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-500">Ochrona iPhone / Safari (ITP)</h3>
+          <span id="iosModeBadge" class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80">Safari</span>
+        </div>
+        <p id="iosRetentionInfo" class="text-xs text-slate-600 leading-relaxed"></p>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="importJsonFromClipboard()" class="btn-luxury px-3 py-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-medium">Wklej JSON ze schowka</button>
+          <button type="button" onclick="openShareBackupSheet()" class="btn-luxury px-3 py-1.5 rounded-lg bg-teal-800 text-white text-[11px] font-medium">Udostępnij plik (Arkusz iOS)</button>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 space-y-2">
+        <h3 class="font-semibold text-xs uppercase tracking-wider text-slate-500">Automatyczne migawki (ostatnie 5)</h3>
+        <div id="snapshotList" class="space-y-2 text-xs text-slate-500">Brak migawek.</div>
       </div>
     </section>
   </main>
 
   <!-- DOLNA NAWIGACJA -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 shadow-[0_-4px_16px_rgba(15,23,42,0.06)]">
-    <div class="max-w-xl mx-auto grid grid-cols-5 text-center text-[11px] font-semibold">
-      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="btn-3d py-2.5 text-teal-700">Pulpit</button>
-      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="btn-3d py-2.5 text-slate-500">Kalendarz</button>
-      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="btn-3d py-2.5 text-slate-500">Kursy</button>
-      <button type="button" data-nav="report" onclick="switchTab('report')" class="btn-3d py-2.5 text-slate-500">Raport</button>
-      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="btn-3d py-2.5 text-slate-500">Ustaw.</button>
+  <nav class="fixed bottom-0 inset-x-0 bg-white/90 backdrop-blur-xl border-t border-slate-200/80 z-30">
+    <div class="max-w-xl mx-auto grid grid-cols-5 text-center text-[10px] font-semibold tracking-wide">
+      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="btn-luxury py-3 text-slate-950">Pulpit</button>
+      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="btn-luxury py-3 text-slate-400">Kalendarz</button>
+      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="btn-luxury py-3 text-slate-400">Kursy</button>
+      <button type="button" data-nav="report" onclick="switchTab('report')" class="btn-luxury py-3 text-slate-400">Raport</button>
+      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="btn-luxury py-3 text-slate-400">Ustaw.</button>
     </div>
   </nav>
 
   <script>
+    const APP_VERSION = '5.1.0';
+    const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
+    const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
+    const SNAPSHOT_KEY = 'pioneer_snapshots_v1';
+    const IDB_NAME = 'pioneer_app_db_v1';
+    const IDB_STORE = 'state_store';
     const ROLE_GOALS = { aux15: 15, aux30: 30, regular: 50 };
     const ROLE_NAMES = {
       aux15: 'Pionier pomocniczy (15 h)',
@@ -291,11 +427,17 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
     }
 
+    function todayKey() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
     function createDefaultState() {
       const mk = currentMonthKey();
       return {
+        schemaVersion: SCHEMA_VERSION,
         activeProfileId: 'p1',
         selectedMonth: mk,
+        selectedDay: todayKey(),
         celebratedMonths: {},
         profiles: [
           {
@@ -312,21 +454,268 @@
       };
     }
 
-    let state = loadState();
+    function migrateState(rawState) {
+      const base = createDefaultState();
+      if (!rawState || typeof rawState !== 'object') return base;
+      const merged = { ...base, ...rawState, schemaVersion: SCHEMA_VERSION };
+      if (!Array.isArray(merged.profiles) || merged.profiles.length === 0) {
+        merged.profiles = base.profiles;
+      } else {
+        merged.profiles = merged.profiles.map((p, idx) => ({
+          id: p.id || `p${idx + 1}`,
+          name: p.name || `Profil ${idx + 1}`,
+          role: ROLE_GOALS[p.role] ? p.role : 'aux15',
+          avatar: p.avatar || '',
+          courses: Number(p.courses) || 0,
+          pendingServiceDeltaMs: Number(p.pendingServiceDeltaMs) || 0,
+          timer: {
+            running: Boolean(p.timer && p.timer.running),
+            type: (p.timer && p.timer.type) || 'service',
+            elapsedMs: Number(p.timer && p.timer.elapsedMs) || 0,
+            lastTick: (p.timer && p.timer.lastTick) || null
+          },
+          entries: Array.isArray(p.entries) ? p.entries : []
+        }));
+      }
+      return merged;
+    }
 
-    function loadState() {
+    function hasMeaningfulData(st) {
+      if (!st || !Array.isArray(st.profiles)) return false;
+      return st.profiles.some(p =>
+        (Array.isArray(p.entries) && p.entries.length > 0) ||
+        (Number(p.courses) || 0) > 0 ||
+        (Number(p.pendingServiceDeltaMs) || 0) > 0 ||
+        (p.timer && (Number(p.timer.elapsedMs) || 0) > 0)
+      );
+    }
+
+    function openIdb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('No IDB'));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          req.result.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSave(data) {
+      try {
+        const db = await openIdb();
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+      } catch {}
+    }
+
+    async function idbLoad() {
+      try {
+        const db = await openIdb();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    function getSnapshots() {
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function createSnapshot(reason = 'auto') {
+      const snap = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        createdAt: new Date().toISOString(),
+        reason,
+        appVersion: APP_VERSION,
+        schemaVersion: SCHEMA_VERSION,
+        state: migrateState(state)
+      };
+      try {
+        const next = [snap, ...getSnapshots()].slice(0, 5);
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(next));
+        try { window.name = JSON.stringify({ pioneerFallbackSnap: snap }); } catch {}
+      } catch {}
+      return snap;
+    }
+
+    function loadLatestSnapshot() {
+      const list = getSnapshots();
+      if (list.length > 0) return list[0];
+      try {
+        const parsed = JSON.parse(window.name || '{}');
+        if (parsed && parsed.pioneerFallbackSnap && parsed.pioneerFallbackSnap.state) {
+          return parsed.pioneerFallbackSnap;
+        }
+      } catch {}
+      return null;
+    }
+
+    function restoreSnapshotById(snapId) {
+      const snap = getSnapshots().find(s => s.id === snapId);
+      if (!snap || !snap.state) return;
+      if (!confirm(`Przywrócić migawkę z ${new Date(snap.createdAt).toLocaleString('pl-PL')}?`)) return;
+      state = migrateState(snap.state);
+      saveState();
+      renderDashboard();
+      showBackupBanner('Przywrócono dane z wybranej migawki.', 'info');
+    }
+
+    function renderSnapshotList() {
+      const el = document.getElementById('snapshotList');
+      if (!el) return;
+      const list = getSnapshots();
+      if (!list.length) {
+        el.innerHTML = '<div class="text-xs text-slate-400">Brak zapisanych migawek.</div>';
+        return;
+      }
+      el.innerHTML = list.map(s => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+          <div class="min-w-0">
+            <div class="font-medium text-slate-800 truncate">${new Date(s.createdAt).toLocaleString('pl-PL')}</div>
+            <div class="text-[10px] text-slate-500">v${s.appVersion || '?'} · ${s.reason || 'auto'}</div>
+          </div>
+          <button type="button" onclick="restoreSnapshotById('${s.id}')" class="btn-luxury px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-teal-300 text-slate-700 text-[11px] font-medium shrink-0">Przywróć</button>
+        </div>`).join('');
+    }
+
+    function showBackupBanner(text, tone = 'info', actionLabel = '', onAction = null) {
+      let el = document.getElementById('backupNoticeBanner');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'backupNoticeBanner';
+        el.className = 'fixed top-[128px] inset-x-0 z-50 px-4 pointer-events-none';
+        document.body.appendChild(el);
+      }
+      const palette = tone === 'warn'
+        ? 'bg-amber-950/95 text-amber-100 border-amber-400/30'
+        : 'bg-slate-900/95 text-slate-100 border-teal-400/30';
+
+      el.innerHTML = `
+        <div class="max-w-xl mx-auto pointer-events-auto rounded-xl border ${palette} backdrop-blur-md px-3.5 py-2.5 shadow-xl flex items-center justify-between gap-3 text-xs">
+          <span class="leading-snug">${text}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            ${actionLabel ? `<button id="backupBannerAction" class="px-2.5 py-1 rounded-lg bg-white text-slate-950 font-semibold">${actionLabel}</button>` : ''}
+            <button onclick="document.getElementById('backupNoticeBanner')?.remove()" class="text-slate-400 hover:text-white px-1">✕</button>
+          </div>
+        </div>`;
+
+      if (actionLabel && typeof onAction === 'function') {
+        document.getElementById('backupBannerAction')?.addEventListener('click', () => {
+          onAction();
+          el.remove();
+        });
+      }
+    }
+
+    function loadStateSync() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultState();
-        const parsed = JSON.parse(raw);
-        return { ...createDefaultState(), ...parsed };
+        return migrateState(JSON.parse(raw));
       } catch {
         return createDefaultState();
       }
     }
 
+    let state = loadStateSync();
+
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const normalized = migrateState(state);
+      state = normalized;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      } catch {}
+      idbSave(normalized);
+    }
+
+    function runUpdateGuardAndBackupNotice() {
+      let meta = {};
+      try { meta = JSON.parse(localStorage.getItem(BACKUP_META_KEY) || '{}'); } catch {}
+      const prevVersion = meta.lastAppVersion;
+      const currentHasData = hasMeaningfulData(state);
+
+      if (!currentHasData) {
+        const snap = loadLatestSnapshot();
+        if (snap && hasMeaningfulData(snap.state)) {
+          state = migrateState(snap.state);
+          saveState();
+          renderDashboard();
+          showBackupBanner(
+            `Przywrócono dane z automatycznej kopii (${new Date(snap.createdAt).toLocaleString('pl-PL')}).`,
+            'warn'
+          );
+        }
+      }
+
+      if (prevVersion && prevVersion !== APP_VERSION && currentHasData) {
+        createSnapshot(`pre-update-${prevVersion}-to-${APP_VERSION}`);
+        showBackupBanner(
+          `Zaktualizowano do v${APP_VERSION}. Zrobiono automatyczną kopię przed zmianą.`,
+          'info',
+          'Pobierz JSON',
+          exportJson
+        );
+      }
+
+      const now = Date.now();
+      const lastSnapAt = meta.lastSnapAt || 0;
+      if (currentHasData && now - lastSnapAt > 24 * 60 * 60 * 1000) {
+        createSnapshot('daily');
+        meta.lastSnapAt = now;
+      }
+
+      const lastExportAt = meta.lastExportAt || 0;
+      const daysSinceExport = (now - lastExportAt) / (24 * 60 * 60 * 1000);
+      if (currentHasData && (!lastExportAt || daysSinceExport > 21) && !(prevVersion && prevVersion !== APP_VERSION)) {
+        showBackupBanner(
+          'Dla pełnego spokoju warto zapisać kopię JSON na urządzeniu.',
+          'info',
+          'Zapisz JSON',
+          () => {
+            exportJson();
+          }
+        );
+      }
+
+      meta.lastAppVersion = APP_VERSION;
+      meta.schemaVersion = SCHEMA_VERSION;
+      try { localStorage.setItem(BACKUP_META_KEY, JSON.stringify(meta)); } catch {}
+      renderSnapshotList();
+    }
+
+    async function bootstrapFromIdb() {
+      const fromIdb = await idbLoad();
+      const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+      if (!hasLocal && fromIdb && Array.isArray(fromIdb.profiles) && fromIdb.profiles.length > 0) {
+        state = migrateState(fromIdb);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        renderDashboard();
+      }
+      if (navigator.storage && navigator.storage.persist) {
+        const persisted = await navigator.storage.persist();
+        const badge = document.getElementById('storageStatusBadge');
+        if (badge) {
+          badge.textContent = persisted
+            ? 'Pamięć trwała aktywna (IndexedDB + localStorage + migawki)'
+            : 'Zapis automatyczny aktywny (localStorage + IndexedDB + migawki) — warto okresowo pobrać kopię JSON';
+        }
+      }
+      runUpdateGuardAndBackupNotice();
+      attachIosLifecycleGuards();
+      renderIosSafariGuard();
     }
 
     function getProfile() {
@@ -334,6 +723,7 @@
     }
 
     function reloadApp() {
+      if (hasMeaningfulData(state)) createSnapshot('pre-reload');
       saveState();
       const url = new URL(window.location.href);
       url.searchParams.set('reload', String(Date.now()));
@@ -434,18 +824,12 @@
     function saveTimerEntry() {
       const p = getProfile();
       const ms = getCurrentTimerMs(p);
-      if (ms < 1000) return alert('Brak czasu na stoperze do zapisania.');
-      const today = new Date().toISOString().slice(0, 10);
-      p.entries.unshift({
-        id: String(Date.now()),
-        date: today,
-        type: p.role === 'regular' ? p.timer.type : 'service',
-        durationMs: ms,
-        note: 'Stoper'
-      });
-      p.timer = { running: false, type: 'service', elapsedMs: 0, lastTick: null };
+      if (ms < 1000) return alert('Brak czasu na stoperze do przeniesienia.');
+      p.pendingServiceDeltaMs = (p.pendingServiceDeltaMs || 0) + ms;
+      p.timer = { running: false, type: p.timer.type || 'service', elapsedMs: 0, lastTick: null };
       saveState();
-      renderDashboard();
+      renderTimerControls();
+      updateServiceAndTotalTiles();
     }
 
     function resetTimer() {
@@ -456,18 +840,16 @@
       updateServiceAndTotalTiles();
     }
 
-    function openManualEntryModal() {
-      const input = prompt('Podaj czas w minutach (np. 60):', '60');
+    function openManualEntryModal(dateOverride) {
+      const targetDate = dateOverride || (state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`);
+      const input = prompt(`Podaj czas w minutach dla ${targetDate} (np. 60):`, '60');
       if (!input) return;
       const mins = Number(input);
       if (!Number.isFinite(mins) || mins <= 0) return;
       const p = getProfile();
-      const dateStr = state.selectedMonth === currentMonthKey()
-        ? new Date().toISOString().slice(0, 10)
-        : `${state.selectedMonth}-01`;
       p.entries.unshift({
         id: String(Date.now()),
-        date: dateStr,
+        date: targetDate,
         type: 'service',
         durationMs: mins * 60000,
         note: 'Wpis ręczny'
@@ -476,13 +858,18 @@
       renderDashboard();
     }
 
-    function adjustMonthService(deltaMinutes) {
+    function deleteEntry(id) {
+      if (!confirm('Usunąć ten wpis?')) return;
       const p = getProfile();
-      const monthSavedMs = getMonthServiceMs(p, state.selectedMonth);
-      p.pendingServiceDeltaMs = Math.max(
-        -monthSavedMs,
-        (p.pendingServiceDeltaMs || 0) + deltaMinutes * 60000
-      );
+      p.entries = (p.entries || []).filter(e => e.id !== id);
+      saveState();
+      renderDashboard();
+    }
+
+    function adjustTodayService(deltaMinutes) {
+      const p = getProfile();
+      const next = (p.pendingServiceDeltaMs || 0) + deltaMinutes * 60000;
+      p.pendingServiceDeltaMs = Math.max(0, next);
       saveState();
       updateServiceAndTotalTiles();
     }
@@ -497,16 +884,14 @@
     function commitPendingServiceAdjust() {
       const p = getProfile();
       const deltaMs = p.pendingServiceDeltaMs || 0;
-      if (!deltaMs) return;
-      const dateStr = state.selectedMonth === currentMonthKey()
-        ? new Date().toISOString().slice(0, 10)
-        : `${state.selectedMonth}-01`;
+      if (deltaMs <= 0) return;
+      const dateStr = state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`;
       p.entries.unshift({
         id: String(Date.now()),
         date: dateStr,
-        type: 'service',
+        type: p.role === 'regular' ? (p.timer.type || 'service') : 'service',
         durationMs: deltaMs,
-        note: 'Korekta +/- 15 min'
+        note: 'Dzisiejsza służba'
       });
       p.pendingServiceDeltaMs = 0;
       saveState();
@@ -514,26 +899,31 @@
     }
 
     function triggerConfetti() {
-      const colors = ['#10b981', '#84cc16', '#0ea5e9', '#f59e0b', '#ec4899'];
-      for (let i = 0; i < 45; i++) {
+      const colors = ['#14b8a6', '#d4af37', '#e2e8f0', '#0f766e', '#34d399'];
+      for (let i = 0; i < 40; i++) {
         const el = document.createElement('div');
         el.className = 'confetti-piece';
         el.style.left = `${Math.random() * 100}vw`;
         el.style.background = colors[i % colors.length];
         el.style.animationDelay = `${Math.random() * 0.45}s`;
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 3000);
+        setTimeout(() => el.remove(), 2900);
       }
     }
 
-    function updateDeficitCounters(profile, monthTotalPreviewMs) {
-      const goalHours = ROLE_GOALS[profile.role] || 15;
+    function updateDeficitCounters(profile, monthSavedMs) {
+      const deficitSection = document.getElementById('deficitSection');
+      const isRegular = profile.role === 'regular';
+      deficitSection.classList.toggle('hidden', !isRegular);
+      if (!isRegular) return;
+
+      const goalHours = ROLE_GOALS.regular;
       const goalMs = goalHours * 3600000;
       const [yearStr, monthStr] = (state.selectedMonth || currentMonthKey()).split('-');
       const yearNum = Number(yearStr) || new Date().getFullYear();
       const monthNum = Number(monthStr) || 1;
 
-      const monthDeficitMs = Math.max(0, goalMs - monthTotalPreviewMs);
+      const monthDeficitMs = Math.max(0, goalMs - monthSavedMs);
       const monthDeficitEl = document.getElementById('monthDeficitValue');
       const monthStatusEl = document.getElementById('monthDeficitStatus');
       const monthHintEl = document.getElementById('monthDeficitHint');
@@ -541,19 +931,17 @@
       if (monthDeficitMs > 0) {
         monthDeficitEl.textContent = `-${formatHm(monthDeficitMs)}`;
         monthStatusEl.textContent = 'W plecy';
-        monthStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+        monthStatusEl.className = 'text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70';
       } else {
         monthDeficitEl.textContent = '0 h 0 min';
-        monthStatusEl.textContent = 'Na plusie / OK';
-        monthStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        monthStatusEl.textContent = 'OK';
+        monthStatusEl.className = 'text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70';
       }
       monthHintEl.textContent = `Cel miesięczny: ${goalHours} h`;
 
       const yearSavedMs = getYearServiceMs(profile, String(yearNum));
-      const pendingDeltaMs = profile.pendingServiceDeltaMs || 0;
-      const yearTotalPreviewMs = Math.max(0, yearSavedMs + pendingDeltaMs);
       const annualGoalMs = goalMs * 12;
-      const yearDeficitMs = Math.max(0, annualGoalMs - yearTotalPreviewMs);
+      const yearDeficitMs = Math.max(0, annualGoalMs - yearSavedMs);
 
       const yearDeficitEl = document.getElementById('yearDeficitValue');
       const yearStatusEl = document.getElementById('yearDeficitStatus');
@@ -562,11 +950,11 @@
       if (yearDeficitMs > 0) {
         yearDeficitEl.textContent = `-${formatHm(yearDeficitMs)}`;
         yearStatusEl.textContent = 'W plecy';
-        yearStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        yearStatusEl.className = 'text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/70';
       } else {
         yearDeficitEl.textContent = '0 h 0 min';
-        yearStatusEl.textContent = 'Cel roczny OK';
-        yearStatusEl.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        yearStatusEl.textContent = 'OK';
+        yearStatusEl.className = 'text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70';
       }
       yearHintEl.textContent = `Rok ${yearNum} (cel: ${goalHours * 12} h, ${monthNum}/12 mies.)`;
     }
@@ -577,37 +965,37 @@
       const goalMs = goalHours * 3600000;
 
       const currentTimerMs = getCurrentTimerMs(p);
-      const monthSavedMs = getMonthServiceMs(p, state.selectedMonth);
-      const pendingDeltaMs = p.pendingServiceDeltaMs || 0;
+      const pendingDeltaMs = Math.max(0, p.pendingServiceDeltaMs || 0);
+      const todayUncommittedMs = currentTimerMs + pendingDeltaMs;
 
-      document.getElementById('serviceTileValue').textContent =
-        formatHm(currentTimerMs + pendingDeltaMs);
-
-      const monthTotalPreviewMs = Math.max(0, monthSavedMs + pendingDeltaMs);
-      document.getElementById('monthTotalTileValue').textContent = formatHm(monthTotalPreviewMs);
+      document.getElementById('todayTileValue').textContent = formatHm(todayUncommittedMs);
 
       const bar = document.getElementById('pendingAdjustBar');
-      const hint = document.getElementById('servicePendingHint');
-      if (pendingDeltaMs !== 0) {
-        const sign = pendingDeltaMs > 0 ? '+' : '-';
-        document.getElementById('pendingAdjustLabel').textContent =
-          `Oczekująca korekta: ${sign}${formatHm(Math.abs(pendingDeltaMs))}`;
-        hint.textContent = `Zapisane w miesiącu: ${formatHm(monthSavedMs)}`;
-        hint.classList.remove('hidden');
+      const label = document.getElementById('pendingAdjustLabel');
+      const hint = document.getElementById('todayTileHint');
+      if (pendingDeltaMs > 0) {
+        label.textContent = `Gotowe do przeniesienia: ${formatHm(pendingDeltaMs)}`;
+        hint.textContent = 'Kliknij „Zatwierdź”, aby dodać do Łącznie';
         bar.classList.remove('hidden');
+      } else if (currentTimerMs > 0) {
+        hint.textContent = 'Kliknij „Zapisz” na stoperze, aby zatwierdzić';
+        bar.classList.add('hidden');
       } else {
-        hint.classList.add('hidden');
+        hint.textContent = 'Użyj + / − lub stopera, a potem zatwierdź';
         bar.classList.add('hidden');
       }
 
-      const reached = monthTotalPreviewMs >= goalMs;
+      const monthSavedMs = getMonthServiceMs(p, state.selectedMonth);
+      document.getElementById('monthTotalTileValue').textContent = formatHm(monthSavedMs);
+
+      const reached = monthSavedMs >= goalMs;
       document.getElementById('goalBadge').classList.toggle('hidden', !reached);
       document.getElementById('monthlyRangeText').textContent =
-        `${formatHm(monthTotalPreviewMs)} / ${goalHours} h`;
+        `${formatHm(monthSavedMs)} / ${goalHours} h`;
       document.getElementById('monthlyProgressBar').style.width =
-        `${Math.min(100, (monthTotalPreviewMs / goalMs) * 100)}%`;
+        `${Math.min(100, (monthSavedMs / goalMs) * 100)}%`;
 
-      updateDeficitCounters(p, monthTotalPreviewMs);
+      updateDeficitCounters(p, monthSavedMs);
 
       const celebKey = `${p.id}:${state.selectedMonth}`;
       if (reached && !state.celebratedMonths[celebKey]) {
@@ -615,6 +1003,141 @@
         saveState();
         triggerConfetti();
       }
+    }
+
+    function toIcsDate(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return (
+        dateObj.getFullYear() +
+        pad(dateObj.getMonth() + 1) +
+        pad(dateObj.getDate()) +
+        'T' +
+        pad(dateObj.getHours()) +
+        pad(dateObj.getMinutes()) +
+        '00'
+      );
+    }
+
+    function downloadIcsForSelectedDay() {
+      const dayStr = state.selectedDay || todayKey();
+      const timeStr = document.getElementById('planStartTime').value || '09:00';
+      const durationMin = Math.max(15, Number(document.getElementById('planDurationMin').value) || 120);
+      const reminderMin = Math.max(5, Number(document.getElementById('planReminderMin').value) || 30);
+      const note = (document.getElementById('planNote').value || '').trim();
+      const p = getProfile();
+
+      const [y, m, d] = dayStr.split('-').map(Number);
+      const [hh, mm] = timeStr.split(':').map(Number);
+      const start = new Date(y, m - 1, d, hh, mm, 0);
+      const end = new Date(start.getTime() + durationMin * 60000);
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const uid = `sluzba-${Date.now()}@pionier-app`;
+      const summary = note ? `Służba: ${note}` : `Służba (${p.name})`;
+      const desc = note ? `Zaplanowana służba (${p.name}). Notatka: ${note}` : `Zaplanowana służba (${p.name}).`;
+
+      const icsLines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Aplikacja dla Pioniera//PL',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        `UID:${uid}`,
+        `DTSTAMP:${nowStamp}`,
+        `DTSTART:${toIcsDate(start)}`,
+        `DTEND:${toIcsDate(end)}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${desc}`,
+        'BEGIN:VALARM',
+        `TRIGGER:-PT${reminderMin}M`,
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Przypomnienie: ${summary}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ];
+
+      const blob = new Blob([icsLines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sluzba-${dayStr}.ics`;
+      a.click();
+    }
+
+    function renderCalendar() {
+      const p = getProfile();
+      const [y, m] = state.selectedMonth.split('-').map(Number);
+      document.getElementById('calendarMonthTitle').textContent =
+        new Date(y, m - 1, 1).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' });
+
+      const firstDay = new Date(y, m - 1, 1);
+      const daysInMonth = new Date(y, m, 0).getDate();
+      const startWeekday = (firstDay.getDay() + 6) % 7;
+
+      const byDay = {};
+      (p.entries || []).forEach(e => {
+        if ((e.date || '').startsWith(state.selectedMonth)) {
+          byDay[e.date] = (byDay[e.date] || 0) + (Number(e.durationMs) || 0);
+        }
+      });
+
+      const grid = document.getElementById('calendarGrid');
+      let html = '';
+      for (let i = 0; i < startWeekday; i++) {
+        html += `<div class="h-14"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dayStr = `${state.selectedMonth}-${String(d).padStart(2, '0')}`;
+        const ms = byDay[dayStr] || 0;
+        const isSelected = state.selectedDay === dayStr;
+        const isToday = todayKey() === dayStr;
+        const hasEntries = ms > 0;
+        html += `
+          <button type="button" onclick="selectCalendarDay('${dayStr}')"
+            class="btn-luxury h-14 rounded-xl border text-center flex flex-col items-center justify-center px-1
+              ${isSelected ? 'bg-slate-900 text-white border-slate-900' : hasEntries ? 'bg-teal-50/70 text-slate-900 border-teal-200/80' : 'bg-white text-slate-800 border-slate-200/80'}
+              ${isToday && !isSelected ? 'ring-1 ring-teal-600' : ''}">
+            <span class="text-xs font-semibold leading-none">${d}</span>
+            <span class="mt-1 text-[9px] font-medium leading-none tabular-nums ${isSelected ? 'text-emerald-300' : 'text-teal-700'}">
+              ${hasEntries ? formatHm(ms).replace(' min', 'm').replace(' h ', 'h ') : ''}
+            </span>
+          </button>`;
+      }
+      grid.innerHTML = html;
+
+      if (!state.selectedDay || !state.selectedDay.startsWith(state.selectedMonth)) {
+        state.selectedDay = `${state.selectedMonth}-01`;
+      }
+      renderSelectedDayEntries();
+    }
+
+    function selectCalendarDay(dayStr) {
+      state.selectedDay = dayStr;
+      saveState();
+      renderCalendar();
+    }
+
+    function renderSelectedDayEntries() {
+      const p = getProfile();
+      const dayStr = state.selectedDay;
+      document.getElementById('selectedDayTitle').textContent = `Wpisy: ${dayStr}`;
+      const entries = (p.entries || []).filter(e => e.date === dayStr);
+      const container = document.getElementById('calendarDayEntries');
+      if (!entries.length) {
+        container.innerHTML = '<div class="text-xs text-slate-400 py-2">Brak wpisów w tym dniu.</div>';
+        return;
+      }
+      container.innerHTML = entries.map(e => `
+        <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
+          <div>
+            <div class="font-semibold text-slate-800 text-xs tabular-nums">${formatHm(e.durationMs)}</div>
+            <div class="text-[11px] text-slate-500">${e.note || 'Służba'}</div>
+          </div>
+          <button type="button" onclick="deleteEntry('${e.id}')" class="btn-luxury px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-rose-200 hover:text-rose-700 text-slate-600 text-[11px] font-medium">Usuń</button>
+        </div>`).join('');
+    }
+
+    function addEntryForSelectedDay() {
+      openManualEntryModal(state.selectedDay || todayKey());
     }
 
     function renderTimerControls() {
@@ -626,8 +1149,11 @@
       document.getElementById('tMinutes').textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
       document.getElementById('tSeconds').textContent = String(totalSec % 60).padStart(2, '0');
       document.getElementById('startStopLabel').textContent = t.running ? 'Pauza' : 'Start';
+      document.getElementById('timerStatusLabel').textContent = t.running ? 'W trakcie' : 'Gotowy';
       document.getElementById('timerDot').className =
-        `w-3.5 h-3.5 rounded-full ${t.running ? 'bg-red-500 animate-pulse' : 'bg-slate-500'}`;
+        `w-2 h-2 rounded-full ${t.running ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`;
+      document.getElementById('startStopIndicator').className =
+        `w-2 h-2 rounded-full inline-block ${t.running ? 'bg-amber-500' : 'bg-teal-600'}`;
       document.getElementById('timerTypeBar').classList.toggle('hidden', p.role !== 'regular');
     }
 
@@ -641,6 +1167,7 @@
 
     function goToCurrentMonth() {
       state.selectedMonth = currentMonthKey();
+      state.selectedDay = todayKey();
       saveState();
       renderDashboard();
     }
@@ -652,7 +1179,7 @@
     }
 
     function addProfile() {
-      const name = prompt('Nazwa nowego profilu:', `Profil ${state.profiles.length + 1}`);
+      const name = prompt('Nazwa nowego użytkownika:', `Profil ${state.profiles.length + 1}`);
       if (!name) return;
       const id = 'p' + Date.now();
       state.profiles.push({
@@ -670,6 +1197,15 @@
       renderDashboard();
     }
 
+    function renameActiveProfile() {
+      const p = getProfile();
+      const name = prompt('Nowa nazwa profilu:', p.name);
+      if (!name) return;
+      p.name = name.trim();
+      saveState();
+      renderDashboard();
+    }
+
     function updateProfileRole(role) {
       const p = getProfile();
       p.role = role;
@@ -677,19 +1213,187 @@
       renderDashboard();
     }
 
-    function addCourse() {
+    function changeCourses(delta) {
       const p = getProfile();
-      p.courses = (p.courses || 0) + 1;
+      p.courses = Math.max(0, (p.courses || 0) + delta);
       saveState();
       renderDashboard();
     }
 
+    function isIosSafari() {
+      const ua = navigator.userAgent || '';
+      return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    }
+
+    function isStandalonePwa() {
+      return window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+    }
+
+    function buildBackupPayload() {
+      return {
+        exportedAt: new Date().toISOString(),
+        appVersion: APP_VERSION,
+        schemaVersion: SCHEMA_VERSION,
+        state: migrateState(state)
+      };
+    }
+
+    function markExportedNow() {
+      markExportedNow();
+    }
+
+    async function copyJsonToClipboard() {
+      const jsonStr = JSON.stringify(buildBackupPayload(), null, 2);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(jsonStr);
+          markExportedNow();
+          showBackupBanner('Skopiowano kopię JSON do schowka iPhone (możesz ją wkleić np. w Notatkach).', 'info');
+          return;
+        }
+      } catch {}
+      prompt('Skopiuj kopię JSON (zaznacz wszystko i Kopiuj):', jsonStr.slice(0, 4000));
+    }
+
+    async function importJsonFromClipboard() {
+      let text = '';
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          text = await navigator.clipboard.readText();
+        }
+      } catch {}
+      if (!text) {
+        text = prompt('Wklej zawartość kopii JSON ze schowka:') || '';
+      }
+      if (!text.trim()) return;
+      try {
+        const parsed = JSON.parse(text);
+        const candidate = parsed && parsed.state ? parsed.state : parsed;
+        if (!candidate || !Array.isArray(candidate.profiles) || candidate.profiles.length === 0) {
+          return alert('Nieprawidłowy JSON w schowku.');
+        }
+        if (hasMeaningfulData(state)) createSnapshot('pre-clipboard-import');
+        state = migrateState(candidate);
+        saveState();
+        renderDashboard();
+        renderSnapshotList();
+        showBackupBanner('Przywrócono dane z kopii JSON w schowku.', 'info');
+      } catch {
+        alert('Nie udało się sparsować JSON ze schowka.');
+      }
+    }
+
+    async function openShareBackupSheet() {
+      const payload = buildBackupPayload();
+      const fileName = `pionier-backup-${currentMonthKey()}.json`;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      try {
+        const file = new File([blob], fileName, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: 'Kopia zapasowa — Asystent Pioniera',
+            text: 'Kopia zapasowa danych aplikacji.'
+          });
+          markExportedNow();
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+      exportJson();
+    }
+
+    function saveEmergencyCookies() {
+      if (!isIosSafari() || !hasMeaningfulData(state)) return;
+      try {
+        const p = getProfile();
+        const summary = {
+          v: APP_VERSION,
+          t: Date.now(),
+          pid: p.id,
+          courses: p.courses || 0,
+          entriesCount: (p.entries || []).length,
+          monthMs: getMonthServiceMs(p, currentMonthKey())
+        };
+        const encoded = encodeURIComponent(JSON.stringify(summary)).slice(0, 1800);
+        document.cookie = `pioneer_guard_meta=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+      } catch {}
+    }
+
+    function renderIosSafariGuard() {
+      const card = document.getElementById('iosSafariGuardCard');
+      if (!card) return;
+      if (!isIosSafari()) {
+        card.classList.add('hidden');
+        return;
+      }
+      card.classList.remove('hidden');
+      const pwa = isStandalonePwa();
+      const badge = document.getElementById('iosModeBadge');
+      const info = document.getElementById('iosRetentionInfo');
+      if (badge) {
+        badge.textContent = pwa ? 'Ekran główny (PWA)' : 'Karta Safari';
+      }
+      if (info) {
+        info.textContent = pwa
+          ? 'Aplikacja działa w trybie ekranu głównego iPhone. Safari ma osobną pamięć dla tej ikony — używaj „Udostępnij plik” lub „Kopiuj JSON”, aby zapisać kopię w Notatkach/iCloud.'
+          : 'W Safari na iPhone system może ograniczać czas życia danych (ITP). Aby uniknąć utraty po aktualizacji, regularnie zapisuj kopię przez „Udostępnij plik” lub „Kopiuj JSON” do Notatek/iCloud.';
+      }
+    }
+
+    function attachIosLifecycleGuards() {
+      if (!isIosSafari()) return;
+      const flush = () => {
+        if (hasMeaningfulData(state)) {
+          createSnapshot('ios-background');
+          saveEmergencyCookies();
+        }
+        saveState();
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flush();
+      });
+      window.addEventListener('pagehide', flush);
+    }
+
     function exportJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        appVersion: APP_VERSION,
+        schemaVersion: SCHEMA_VERSION,
+        state: migrateState(state)
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = `pionier-backup-${currentMonthKey()}.json`;
       a.click();
+      markExportedNow();
+    }
+
+    function importJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const candidate = parsed && parsed.state ? parsed.state : parsed;
+          if (!candidate || !Array.isArray(candidate.profiles) || candidate.profiles.length === 0) {
+            return alert('Nieprawidłowy plik kopii zapasowej JSON.');
+          }
+          if (hasMeaningfulData(state)) createSnapshot('pre-import');
+          state = migrateState(candidate);
+          saveState();
+          renderDashboard();
+          renderSnapshotList();
+          showBackupBanner('Kopia zapasowa JSON została pomyślnie wczytana.', 'info');
+        } catch {
+          alert('Nie udało się odczytać pliku JSON.');
+        }
+      };
+      reader.readAsText(file);
     }
 
     function copyReport() {
@@ -698,11 +1402,13 @@
     }
 
     function switchTab(tab) {
-      ['dashboard', 'calendar', 'courses', 'report', 'settings'].forEach(t => {
+      ['dashboard', 'calendar', 'courses', 'report', 'tutorial', 'settings'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.querySelector(`[data-nav="${t}"]`);
-        if (btn) btn.className = `btn-3d py-2.5 ${t === tab ? 'text-teal-700' : 'text-slate-500'}`;
+        if (btn) btn.className = `btn-luxury py-3 ${t === tab ? 'text-slate-950' : 'text-slate-400'}`;
       });
+      if (tab === 'calendar') renderCalendar();
+      if (tab === 'settings') renderSnapshotList();
     }
 
     function renderDashboard() {
@@ -724,43 +1430,43 @@
       const recentEl = document.getElementById('recentEntriesList');
       recentEl.innerHTML = monthEntries.length
         ? monthEntries.slice(0, 5).map(e =>
-            `<div class="flex justify-between py-1.5 border-b border-slate-100 last:border-0">
-              <span>${e.date} · ${e.note || 'Służba'}</span>
-              <span class="font-semibold">${formatHm(e.durationMs)}</span>
+            `<div class="flex justify-between py-2 border-b border-slate-100 last:border-0 text-xs">
+              <span class="text-slate-600">${e.date} · ${e.note || 'Służba'}</span>
+              <span class="font-semibold text-slate-900 tabular-nums">${formatHm(e.durationMs)}</span>
             </div>`
           ).join('')
         : 'Brak wpisów.';
 
-      document.getElementById('calendarEntriesList').innerHTML = monthEntries.length
-        ? monthEntries.map(e => `<div><strong>${e.date}</strong> — ${formatHm(e.durationMs)}</div>`).join('')
-        : 'Brak wpisów w tym miesiącu.';
-
       document.getElementById('coursesCount').textContent = p.courses || 0;
       const goalHours = ROLE_GOALS[p.role] || 15;
       const monthMs = getMonthServiceMs(p, state.selectedMonth);
-      const yearMs = getYearServiceMs(p, String(y));
-      const monthDeficit = Math.max(0, goalHours * 3600000 - monthMs);
-      const yearDeficit = Math.max(0, goalHours * 12 * 3600000 - yearMs);
-
-      document.getElementById('reportText').textContent =
-        `${p.name} (${ROLE_NAMES[p.role]})
-Miesiąc: ${state.selectedMonth}
-Służba: ${formatHm(monthMs)}
-Minus w miesiącu: -${formatHm(monthDeficit)}
-Minus w roku (${y}): -${formatHm(yearDeficit)}
-Kursy: ${p.courses || 0}`;
+      let report = `${p.name} (${ROLE_NAMES[p.role]})\nMiesiąc: ${state.selectedMonth}\nSłużba: ${formatHm(monthMs)}\nKursy: ${p.courses || 0}`;
+      if (p.role === 'regular') {
+        const yearMs = getYearServiceMs(p, String(y));
+        const monthDeficit = Math.max(0, goalHours * 3600000 - monthMs);
+        const yearDeficit = Math.max(0, goalHours * 12 * 3600000 - yearMs);
+        report += `\nMinus w miesiącu: -${formatHm(monthDeficit)}\nMinus w roku (${y}): -${formatHm(yearDeficit)}`;
+      }
+      document.getElementById('reportText').textContent = report;
 
       renderTimerControls();
       updateServiceAndTotalTiles();
+      if (!document.getElementById('tab-calendar').classList.contains('hidden')) {
+        renderCalendar();
+      }
+      if (!document.getElementById('tab-settings').classList.contains('hidden')) {
+        renderSnapshotList();
+        renderIosSafariGuard();
+      }
     }
 
     document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('.btn-3d');
+      const btn = e.target.closest('.btn-luxury');
       if (btn) btn.classList.add('is-pressed');
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
       document.addEventListener(ev, () => {
-        document.querySelectorAll('.btn-3d.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+        document.querySelectorAll('.btn-luxury.is-pressed').forEach(el => el.classList.remove('is-pressed'));
       });
     });
 
@@ -770,6 +1476,7 @@ Kursy: ${p.courses || 0}`;
     }, 1000);
 
     renderDashboard();
+    bootstrapFromIdb();
   </script>
 </body>
 </html>
