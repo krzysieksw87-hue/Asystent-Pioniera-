@@ -1,5 +1,4 @@
-aplikacja-dla-pioniera-v5-6-9-fast.html
-100%
+
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -114,6 +113,57 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
     .top-tab-btn:active, .top-tab-btn.is-pressed {
       transform: translateY(2px) scale(0.97);
       box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .wheel-picker-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 14px;
+      padding: 6px 8px;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .wheel-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .wheel-col label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+    }
+    .wheel-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0b0f17;
+      text-align: center;
+      min-width: 58px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.06);
+      cursor: pointer;
+    }
+    .wheel-select:focus {
+      outline: none;
+      border-color: #0f766e;
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18);
+    }
+    .wheel-sep {
+      font-size: 18px;
+      font-weight: 700;
+      color: #94a3b8;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -234,11 +284,18 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
           <div class="min-w-0">
             <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-400">Dzisiejsza służba</div>
             <div id="todayTileValue" class="mt-2.5 text-[32px] font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
-            <div id="todayTileHint" class="mt-2 text-xs text-slate-500">Użyj + / − lub stopera, a potem zatwierdź</div>
+            <div id="todayTileHint" class="mt-2 text-xs text-slate-500">Ustaw kołowrotki (godz. / min.) lub stoper, a potem zatwierdź</div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="adjustTodayService(-15)" title="Odejmij 15 min" class="btn-luxury w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 text-slate-700 hover:text-rose-700 font-medium text-xl flex items-center justify-center">−</button>
-            <button type="button" onclick="adjustTodayService(15)" title="Dodaj 15 min" class="btn-luxury w-11 h-11 rounded-xl border border-slate-200 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 text-slate-800 hover:text-emerald-800 font-medium text-xl flex items-center justify-center">+</button>
+          <div class="wheel-picker-group shrink-0" aria-label="Kołowrotki czasu służby">
+            <div class="wheel-col">
+              <label for="svcHoursWheel">Godz</label>
+              <select id="svcHoursWheel" class="wheel-select" onchange="onServiceWheelChange()"></select>
+            </div>
+            <span class="wheel-sep">:</span>
+            <div class="wheel-col">
+              <label for="svcMinutesWheel">Min</label>
+              <select id="svcMinutesWheel" class="wheel-select" onchange="onServiceWheelChange()"></select>
+            </div>
           </div>
         </div>
         <div id="pendingAdjustBar" class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-3 hidden">
@@ -292,9 +349,16 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
             </div>
             <div id="ldpbYearHint" class="mt-2 text-xs text-slate-500 tabular-nums">Skala miesiąca oraz całego roku (nie sumuje się ze służbą)</div>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="adjustLdpb(-15)" title="Odejmij 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 text-slate-700 hover:text-rose-700 font-medium text-lg flex items-center justify-center">−</button>
-            <button type="button" onclick="adjustLdpb(15)" title="Dodaj 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 font-medium text-lg flex items-center justify-center">+</button>
+          <div class="wheel-picker-group shrink-0" aria-label="Kołowrotki czasu LDPB">
+            <div class="wheel-col">
+              <label for="ldpbHoursWheel">Godz</label>
+              <select id="ldpbHoursWheel" class="wheel-select" onchange="onLdpbWheelChange()"></select>
+            </div>
+            <span class="wheel-sep">:</span>
+            <div class="wheel-col">
+              <label for="ldpbMinutesWheel">Min</label>
+              <select id="ldpbMinutesWheel" class="wheel-select" onchange="onLdpbWheelChange()"></select>
+            </div>
           </div>
         </div>
         <div id="pendingLdpbBar" class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 hidden">
@@ -577,8 +641,54 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
 
 
 
+
+  <!-- MODAL: RĘCZNY WPIS CZASU (KOŁOWROTKI) -->
+  <div id="manualEntryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm px-4">
+    <div class="card-luxury w-full max-w-sm rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-teal-700">Dodaj czas</div>
+          <h3 id="manualModalTitle" class="text-base font-semibold text-slate-900">Nowy wpis</h3>
+        </div>
+        <button type="button" onclick="closeManualEntryModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-bold flex items-center justify-center">✕</button>
+      </div>
+
+      <div id="manualTypeWrap" class="hidden">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Rodzaj wpisu</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="manualTypeSvcBtn" onclick="setManualEntryType('service')" class="btn-luxury py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white">Służba</button>
+          <button type="button" id="manualTypeLdpbBtn" onclick="setManualEntryType('ldpb')" class="btn-luxury py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200">LDPB</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Wybierz czas (kołowrotki)</div>
+        <div class="wheel-picker-group justify-center py-3">
+          <div class="wheel-col">
+            <label for="manualHoursWheel">Godziny</label>
+            <select id="manualHoursWheel" class="wheel-select min-w-[78px] text-xl py-2"></select>
+          </div>
+          <span class="wheel-sep text-2xl">:</span>
+          <div class="wheel-col">
+            <label for="manualMinutesWheel">Minuty</label>
+            <select id="manualMinutesWheel" class="wheel-select min-w-[78px] text-xl py-2"></select>
+          </div>
+        </div>
+      </div>
+
+      <label class="block text-[11px] font-medium text-slate-600">Notatka (opcjonalnie)
+        <input id="manualNoteInput" type="text" placeholder="Wpis ręczny" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-teal-600" />
+      </label>
+
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeManualEntryModal()" class="btn-luxury px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-600">Anuluj</button>
+        <button type="button" onclick="submitManualEntryModal()" class="btn-luxury px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white">Dodaj wpis</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const APP_VERSION = '5.6.9';
+    const APP_VERSION = '5.7.0';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -1036,21 +1146,120 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
       updateServiceAndTotalTiles();
     }
 
-    function openManualEntryModal(dateOverride) {
-      const targetDate = dateOverride || (state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`);
-      const input = prompt(`Podaj czas w minutach dla ${targetDate} (np. 60):`, '60');
-      if (!input) return;
-      const mins = Number(input);
-      if (!Number.isFinite(mins) || mins <= 0) return;
+    let manualModalTargetDate = null;
+    let manualModalType = 'service';
+
+    function populateWheelSelect(el, maxVal) {
+      if (!el || el.options.length > 0) return;
+      let opts = '';
+      for (let i = 0; i <= maxVal; i++) {
+        opts += `<option value="${i}">${String(i).padStart(2, '0')}</option>`;
+      }
+      el.innerHTML = opts;
+    }
+
+    function initTimeWheels() {
+      populateWheelSelect(document.getElementById('svcHoursWheel'), 23);
+      populateWheelSelect(document.getElementById('svcMinutesWheel'), 59);
+      populateWheelSelect(document.getElementById('ldpbHoursWheel'), 23);
+      populateWheelSelect(document.getElementById('ldpbMinutesWheel'), 59);
+      populateWheelSelect(document.getElementById('manualHoursWheel'), 23);
+      populateWheelSelect(document.getElementById('manualMinutesWheel'), 59);
+    }
+
+    function syncWheelsFromMs(hoursId, minsId, ms) {
+      const hEl = document.getElementById(hoursId);
+      const mEl = document.getElementById(minsId);
+      if (!hEl || !mEl) return;
+      populateWheelSelect(hEl, 23);
+      populateWheelSelect(mEl, 59);
+      const totalMin = Math.round(Math.max(0, Number(ms) || 0) / 60000);
+      const h = Math.min(23, Math.floor(totalMin / 60));
+      const m = totalMin % 60;
+      if (document.activeElement !== hEl) hEl.value = String(h);
+      if (document.activeElement !== mEl) mEl.value = String(m);
+    }
+
+    function onServiceWheelChange() {
+      const h = Number(document.getElementById('svcHoursWheel')?.value) || 0;
+      const m = Number(document.getElementById('svcMinutesWheel')?.value) || 0;
       const p = getProfile();
+      p.pendingServiceDeltaMs = (h * 60 + m) * 60000;
+      saveState();
+      updateServiceAndTotalTiles();
+    }
+
+    function onLdpbWheelChange() {
+      const h = Number(document.getElementById('ldpbHoursWheel')?.value) || 0;
+      const m = Number(document.getElementById('ldpbMinutesWheel')?.value) || 0;
+      const p = getProfile();
+      p.pendingLdpbDeltaMs = (h * 60 + m) * 60000;
+      saveState();
+      updateLdpbTile(p);
+    }
+
+    function setManualEntryType(type) {
+      manualModalType = type;
+      const svcBtn = document.getElementById('manualTypeSvcBtn');
+      const ldpbBtn = document.getElementById('manualTypeLdpbBtn');
+      if (svcBtn) svcBtn.className = type === 'service'
+        ? 'btn-luxury py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white'
+        : 'btn-luxury py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+      if (ldpbBtn) ldpbBtn.className = type === 'ldpb'
+        ? 'btn-luxury py-2 rounded-xl text-xs font-semibold bg-indigo-700 text-white'
+        : 'btn-luxury py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200';
+    }
+
+    function openManualEntryModal(dateOverride) {
+      initTimeWheels();
+      manualModalTargetDate = dateOverride || (state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`);
+      const p = getProfile();
+      const titleEl = document.getElementById('manualModalTitle');
+      if (titleEl) titleEl.textContent = `Wpis: ${manualModalTargetDate}`;
+      const typeWrap = document.getElementById('manualTypeWrap');
+      if (typeWrap) typeWrap.classList.toggle('hidden', p.role !== 'regular');
+      setManualEntryType('service');
+      const hEl = document.getElementById('manualHoursWheel');
+      const mEl = document.getElementById('manualMinutesWheel');
+      if (hEl) hEl.value = '1';
+      if (mEl) mEl.value = '0';
+      const noteEl = document.getElementById('manualNoteInput');
+      if (noteEl) noteEl.value = '';
+      const modal = document.getElementById('manualEntryModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeManualEntryModal() {
+      const modal = document.getElementById('manualEntryModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function submitManualEntryModal() {
+      const h = Number(document.getElementById('manualHoursWheel')?.value) || 0;
+      const m = Number(document.getElementById('manualMinutesWheel')?.value) || 0;
+      const totalMins = h * 60 + m;
+      if (totalMins <= 0) {
+        alert('Wybierz czas większy niż 0 min.');
+        return;
+      }
+      const p = getProfile();
+      const noteRaw = (document.getElementById('manualNoteInput')?.value || '').trim();
+      const isLdpb = p.role === 'regular' && manualModalType === 'ldpb';
       p.entries.unshift({
         id: String(Date.now()),
-        date: targetDate,
-        type: 'service',
-        durationMs: mins * 60000,
-        note: 'Wpis ręczny'
+        date: manualModalTargetDate || todayKey(),
+        type: isLdpb ? 'ldpb' : 'service',
+        durationMs: totalMins * 60000,
+        note: noteRaw || (isLdpb ? 'Wpis ręczny LDPB' : 'Wpis ręczny')
       });
       saveState();
+      closeManualEntryModal();
       renderDashboard();
     }
 
@@ -1201,6 +1410,7 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
 
       const todayEl = document.getElementById('ldpbTodayValue');
       if (todayEl) todayEl.textContent = `Dzisiejsze LDPB: ${formatHm(todayLdpbMs)}`;
+      syncWheelsFromMs('ldpbHoursWheel', 'ldpbMinutesWheel', pendingLdpbMs);
       document.getElementById('ldpbMonthValue').textContent = formatHm(monthMs);
       const yearEl = document.getElementById('ldpbYearValue');
       if (yearEl) yearEl.textContent = formatHm(yearMs);
@@ -1300,6 +1510,7 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
       const todayUncommittedMs = currentTimerMs + pendingDeltaMs;
 
       document.getElementById('todayTileValue').textContent = formatHm(todayUncommittedMs);
+      syncWheelsFromMs('svcHoursWheel', 'svcMinutesWheel', pendingDeltaMs);
 
       const bar = document.getElementById('pendingAdjustBar');
       const label = document.getElementById('pendingAdjustLabel');
@@ -1312,7 +1523,7 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
         hint.textContent = 'Kliknij „Zapisz” na stoperze, aby zatwierdzić';
         bar.classList.add('hidden');
       } else {
-        hint.textContent = 'Użyj + / − lub stopera, a potem zatwierdź';
+        hint.textContent = 'Ustaw kołowrotki (godz. / min.) lub stoper, a potem zatwierdź';
         bar.classList.add('hidden');
       }
 
@@ -1982,9 +2193,10 @@ aplikacja-dla-pioniera-v5-6-9-fast.html
       updateServiceAndTotalTiles();
     }, 1000);
 
+    initTimeWheels();
     renderDashboard();
     bootstrapFromIdb();
   </script>
 </body>
 </html>
-Wyświetlam aplikacja-dla-pioniera-v5-6-9-fast.html.
+Wyświetlam aplikacja-dla-pioniera-v5-7-0-fast.html.
