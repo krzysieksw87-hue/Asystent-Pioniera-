@@ -723,7 +723,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '5.7.1';
+    const APP_VERSION = '5.7.2';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -937,17 +937,40 @@
       }
     }
 
+    function resetToCurrentMonthOnLaunch() {
+      const mk = currentMonthKey();
+      const tk = todayKey();
+      state.selectedMonth = mk;
+      state.selectedDay = tk;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            parsed.selectedMonth = mk;
+            parsed.selectedDay = tk;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          }
+        }
+      } catch {}
+    }
+
     function loadStateSync() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = migrateState(JSON.parse(raw));
+          parsed.selectedMonth = currentMonthKey();
+          parsed.selectedDay = todayKey();
           if (hasMeaningfulData(parsed)) return parsed;
         }
       } catch {}
       const snap = loadLatestSnapshot();
       if (snap && snap.state && hasMeaningfulData(snap.state)) {
-        return migrateState(snap.state);
+        const st = migrateState(snap.state);
+        st.selectedMonth = currentMonthKey();
+        st.selectedDay = todayKey();
+        return st;
       }
       return createDefaultState();
     }
@@ -1030,6 +1053,8 @@
       const idbMigrated = fromIdb ? migrateState(fromIdb) : null;
       if (!hasMeaningfulData(state) && idbMigrated && hasMeaningfulData(idbMigrated)) {
         state = idbMigrated;
+        state.selectedMonth = currentMonthKey();
+        state.selectedDay = todayKey();
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
         renderDashboard();
       }
@@ -2235,6 +2260,7 @@
     }, 1000);
 
     initTimeWheels();
+    resetToCurrentMonthOnLaunch();
     renderDashboard();
     bootstrapFromIdb();
   </script>
