@@ -64,12 +64,20 @@
       z-index: 9999;
       animation: confettiFall 2.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
-    .btn-luxury {
-      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.14), 0 6px 14px -6px rgba(15, 23, 42, 0.22);
+    .btn-luxury, .top-tab-btn {
+      position: relative;
+      border-bottom-width: 3px;
+      box-shadow:
+        0 4px 0 rgba(15, 23, 42, 0.28),
+        0 7px 14px -5px rgba(15, 23, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
     }
-    .btn-luxury:active, .btn-luxury.is-pressed {
-      transform: translateY(2.5px) scale(0.965);
-      box-shadow: 0 0 0 rgba(15, 23, 42, 0.12), inset 0 3px 7px rgba(0, 0, 0, 0.24);
+    .btn-luxury:active, .btn-luxury.is-pressed,
+    .top-tab-btn:active, .top-tab-btn.is-pressed {
+      transform: translateY(3px) scale(0.98);
+      box-shadow:
+        0 1px 0 rgba(15, 23, 42, 0.2),
+        inset 0 3px 7px rgba(0, 0, 0, 0.35);
     }
     .card-luxury {
       transform: translateY(0);
@@ -108,8 +116,9 @@
 </head>
 <body class="antialiased">
 
-  <!-- GÓRNY PASEK APLIKACJI -->
-  <div class="glass-header text-white border-b border-white/[0.08] sticky top-0 z-40">
+  <!-- ZAMROŻONY NAGŁÓWEK + ZAKŁADKI -->
+  <div class="sticky top-0 z-40">
+  <div class="glass-header text-white border-b border-white/[0.08]">
     <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button type="button" onclick="document.getElementById('avatarInput').click()" title="Zmień zdjęcie profilowe" class="btn-luxury w-9 h-9 rounded-full overflow-hidden border border-white/20 bg-white/[0.06] flex items-center justify-center shrink-0 hover:border-white/40">
@@ -124,25 +133,22 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
-        <select id="profileSelect" onchange="switchProfile(this.value)" class="rounded-lg border border-white/15 bg-white/[0.06] text-slate-100 px-2.5 py-1.5 text-xs font-medium outline-none focus:border-teal-400/60"></select>
         <button type="button" onclick="reloadApp()" title="Odśwież aplikację" class="btn-luxury w-8 h-8 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-xs font-medium border border-white/15 flex items-center justify-center text-slate-200">↻</button>
       </div>
     </div>
   </div>
 
   <!-- GÓRNE ZAKŁADKI (POWIĘKSZONE + 3D) -->
-  <div class="top-tabs-3d z-20">
+  <div class="top-tabs-3d">
     <div class="max-w-xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
       <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="top-tab-btn is-active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">Pulpit</button>
       <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Kalendarz</button>
       <button type="button" data-nav="courses" onclick="switchTab('courses')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Kursy</button>
       <button type="button" data-nav="report" onclick="switchTab('report')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Raport</button>
       <button type="button" data-nav="settings" onclick="switchTab('settings')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Ustawienia</button>
-      <button type="button" data-nav="tutorial" onclick="switchTab('tutorial')" title="Samouczek" aria-label="Samouczek" class="top-tab-btn shrink-0 px-3 py-2 rounded-xl bg-teal-500/20 text-teal-200 border border-teal-400/30 text-xs font-bold tracking-wide transition-all inline-flex items-center gap-1.5">
-        <span class="w-4 h-4 rounded-full border border-teal-300/70 inline-flex items-center justify-center text-[10px] font-extrabold leading-none">i</span>
-        <span>Samouczek</span>
-      </button>
+      <button type="button" data-nav="tutorial" onclick="switchTab('tutorial')" title="Samouczek" aria-label="Samouczek" class="top-tab-btn shrink-0 w-9 h-9 rounded-xl bg-teal-500/20 text-teal-200 border border-teal-400/30 text-sm font-extrabold transition-all inline-flex items-center justify-center">i</button>
     </div>
+  </div>
   </div>
 
   <!-- STOPER (PRO / LUXURY CHRONOGRAPH) -->
@@ -212,7 +218,6 @@
         <div id="monthLabel" class="px-3.5 py-2 rounded-xl card-luxury font-medium text-[13px] text-slate-800 capitalize">grudzień 2026</div>
         <button type="button" onclick="changeMonth(1)" class="btn-luxury w-9 h-9 rounded-xl card-luxury font-medium text-slate-700 hover:border-slate-300 flex items-center justify-center text-sm">&gt;</button>
         <button type="button" onclick="goToCurrentMonth()" class="btn-luxury px-3 py-2 rounded-xl text-xs font-medium text-slate-600 card-luxury hover:text-slate-900">Ten miesiąc</button>
-        <button type="button" onclick="switchTab('tutorial')" class="btn-luxury ml-auto px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200/80 font-medium text-xs">Samouczek</button>
         <button type="button" onclick="openManualEntryModal()" class="btn-luxury px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-xs tracking-wide">+ Wpis</button>
       </div>
 
@@ -411,8 +416,8 @@
         </div>
 
         <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5">
-          <div class="font-semibold text-teal-950 mb-1">5. Kopia zapasowa i aktualizacja bez utraty danych</div>
-          <p>Aplikacja zapisuje dane w <code>localStorage</code>, <code>IndexedDB</code> oraz automatycznych migawkach (ostatnie 5 w Ustawieniach). Przed podmianą pliku pobierz <strong>Kopiuj JSON (Schowek)</strong> lub <strong>Udostępnij plik</strong> (iPhone: Notatki / iCloud Drive), a po aktualizacji w razie potrzeby przywróć migawkę lub wczytaj JSON.</p>
+          <div class="font-semibold text-teal-950 mb-1">5. Kopia zapasowa, LDPB i zamrożona nawigacja (v5.5)</div>
+          <p>Górny pasek i zakładki (w tym przycisk <strong>i</strong> z samouczkiem) są zamrożone u góry ekranu, a przyciski mają efekt klawiszy 3D. Dla pioniera stałego przełącznik <strong>LDPB</strong> pod stoperem zapisuje czas bezpośrednio do LDPB. Przypomnienie o kopii JSON pojawia się raz w tygodniu; dane chronią <code>localStorage</code>, <code>IndexedDB</code> oraz migawki.</p>
         </div>
       </div>
     </section>
@@ -472,7 +477,7 @@
 
 
   <script>
-    const APP_VERSION = '5.1.0';
+    const APP_VERSION = '5.5.0';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -743,7 +748,7 @@
 
       const lastExportAt = meta.lastExportAt || 0;
       const daysSinceExport = (now - lastExportAt) / (24 * 60 * 60 * 1000);
-      if (currentHasData && (!lastExportAt || daysSinceExport > 21) && !(prevVersion && prevVersion !== APP_VERSION)) {
+      if (currentHasData && (!lastExportAt || daysSinceExport >= 7) && !(prevVersion && prevVersion !== APP_VERSION)) {
         showBackupBanner(
           'Dla pełnego spokoju warto zapisać kopię JSON na urządzeniu.',
           'info',
@@ -864,6 +869,7 @@
     function setTimerType(type) {
       const p = getProfile();
       if (p.role !== 'regular') return;
+      p.timer = p.timer || { running: false, type: 'service', elapsedMs: 0, lastTick: null };
       p.timer.type = type;
       saveState();
       renderTimerControls();
@@ -889,7 +895,18 @@
       const p = getProfile();
       const ms = getCurrentTimerMs(p);
       if (ms < 1000) return alert('Brak czasu na stoperze do przeniesienia.');
-      p.pendingServiceDeltaMs = (p.pendingServiceDeltaMs || 0) + ms;
+      if (p.role === 'regular' && p.timer && p.timer.type === 'ldpb') {
+        const dateStr = state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`;
+        p.entries.unshift({
+          id: String(Date.now()),
+          date: dateStr,
+          type: 'ldpb',
+          durationMs: ms,
+          note: 'Stoper LDPB'
+        });
+      } else {
+        p.pendingServiceDeltaMs = (p.pendingServiceDeltaMs || 0) + ms;
+      }
       p.timer = { running: false, type: p.timer.type || 'service', elapsedMs: 0, lastTick: null };
       saveState();
       renderTimerControls();
@@ -1263,7 +1280,19 @@
         `w-2 h-2 rounded-full ${t.running ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`;
       document.getElementById('startStopIndicator').className =
         `w-2 h-2 rounded-full inline-block ${t.running ? 'bg-amber-500' : 'bg-teal-600'}`;
-      document.getElementById('timerTypeBar').classList.toggle('hidden', p.role !== 'regular');
+      const isReg = p.role === 'regular';
+      document.getElementById('timerTypeBar').classList.toggle('hidden', !isReg);
+      if (isReg) {
+        const activeType = (p.timer && p.timer.type) || 'service';
+        const svcBtn = document.getElementById('typeServiceBtn');
+        const ldpbBtn = document.getElementById('typeLdpbBtn');
+        if (svcBtn) svcBtn.className = activeType === 'service'
+          ? 'btn-luxury px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-white text-slate-950'
+          : 'btn-luxury px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide bg-white/[0.06] text-slate-300 border border-white/10';
+        if (ldpbBtn) ldpbBtn.className = activeType === 'ldpb'
+          ? 'btn-luxury px-3.5 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-indigo-400 text-slate-950'
+          : 'btn-luxury px-3.5 py-1 rounded-full text-[11px] font-medium tracking-wide bg-white/[0.06] text-slate-300 border border-white/10';
+      }
     }
 
     function changeMonth(delta) {
@@ -1517,7 +1546,7 @@
         if (btn) {
           const isTutorial = t === 'tutorial';
           const baseCls = isTutorial
-            ? 'top-tab-btn shrink-0 px-3 py-2 rounded-xl border text-xs font-bold tracking-wide transition-all inline-flex items-center gap-1.5'
+            ? 'top-tab-btn shrink-0 w-9 h-9 rounded-xl border text-sm font-extrabold transition-all inline-flex items-center justify-center'
             : 'top-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all';
           const stateCls = t === tab
             ? 'is-active'
@@ -1534,11 +1563,6 @@
       renderTopBar();
       document.getElementById('roleHeading').textContent = ROLE_NAMES[p.role] || ROLE_NAMES.aux15;
       document.getElementById('roleSelect').value = p.role;
-
-      const select = document.getElementById('profileSelect');
-      select.innerHTML = state.profiles.map(pr =>
-        `<option value="${pr.id}" ${pr.id === p.id ? 'selected' : ''}>${pr.name}</option>`
-      ).join('');
 
       const [y, m] = state.selectedMonth.split('-').map(Number);
       document.getElementById('monthLabel').textContent =
