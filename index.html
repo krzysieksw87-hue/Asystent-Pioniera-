@@ -144,7 +144,7 @@
     <div class="max-w-xl mx-auto px-1.5 py-1.5 grid grid-cols-7 gap-1">
       <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="top-tab-btn is-active px-1 py-1.5 rounded-lg text-[10px] font-semibold tracking-tight truncate">Pulpit</button>
       <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="top-tab-btn px-1 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[10px] font-semibold tracking-tight truncate">Kalend.</button>
-      <button type="button" data-nav="chart" onclick="switchTab('chart')" class="top-tab-btn px-1 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[10px] font-semibold tracking-tight truncate">Grafik</button>
+      <button type="button" data-nav="chart" onclick="switchTab('chart')" class="top-tab-btn px-1 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[10px] font-semibold tracking-tight truncate">Wykres</button>
       <button type="button" data-nav="courses" onclick="switchTab('courses')" class="top-tab-btn px-1 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[10px] font-semibold tracking-tight truncate">Kursy</button>
       <button type="button" data-nav="report" onclick="switchTab('report')" class="top-tab-btn px-1 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[10px] font-semibold tracking-tight truncate">Raport</button>
       <button type="button" data-nav="settings" onclick="switchTab('settings')" class="top-tab-btn px-1 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[10px] font-semibold tracking-tight truncate">Ustaw.</button>
@@ -551,7 +551,7 @@
 
 
   <script>
-    const APP_VERSION = '5.6.6';
+    const APP_VERSION = '5.6.7';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -768,11 +768,16 @@
     function loadStateSync() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        return migrateState(JSON.parse(raw));
-      } catch {
-        return createDefaultState();
+        if (raw) {
+          const parsed = migrateState(JSON.parse(raw));
+          if (hasMeaningfulData(parsed)) return parsed;
+        }
+      } catch {}
+      const snap = loadLatestSnapshot();
+      if (snap && snap.state && hasMeaningfulData(snap.state)) {
+        return migrateState(snap.state);
       }
+      return createDefaultState();
     }
 
     let state = loadStateSync();
@@ -850,10 +855,10 @@
 
     async function bootstrapFromIdb() {
       const fromIdb = await idbLoad();
-      const hasLocal = !!localStorage.getItem(STORAGE_KEY);
-      if (!hasLocal && fromIdb && Array.isArray(fromIdb.profiles) && fromIdb.profiles.length > 0) {
-        state = migrateState(fromIdb);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const idbMigrated = fromIdb ? migrateState(fromIdb) : null;
+      if (!hasMeaningfulData(state) && idbMigrated && hasMeaningfulData(idbMigrated)) {
+        state = idbMigrated;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
         renderDashboard();
       }
       if (navigator.storage && navigator.storage.persist) {
@@ -1124,9 +1129,9 @@
       if (!sec) return;
       const isRegular = profile.role === 'regular';
       sec.classList.toggle('hidden', !isRegular);
-      const combinedSec = document.getElementById('combinedMonthTileSection');
+      const combinedSecEarly = document.getElementById('combinedMonthTileSection');
       if (!isRegular) {
-        if (combinedSec) combinedSec.classList.add('hidden');
+        if (combinedSecEarly) combinedSecEarly.classList.add('hidden');
         return;
       }
       const [yearStr] = (state.selectedMonth || currentMonthKey()).split('-');
