@@ -478,7 +478,7 @@
 
 
   <script>
-    const APP_VERSION = '5.6.0';
+    const APP_VERSION = '5.6.1';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -750,8 +750,13 @@
       }
 
       const lastExportAt = meta.lastExportAt || 0;
+      const lastBannerAt = meta.lastBackupBannerAt || 0;
       const daysSinceExport = (now - lastExportAt) / (24 * 60 * 60 * 1000);
-      if (currentHasData && (!lastExportAt || daysSinceExport >= 7) && !(prevVersion && prevVersion !== APP_VERSION)) {
+      const daysSinceBanner = (now - lastBannerAt) / (24 * 60 * 60 * 1000);
+      const shouldRemindBackup = currentHasData && (!lastExportAt || daysSinceExport >= 7);
+      const canShowBanner = !lastBannerAt || daysSinceBanner >= 7;
+      if (shouldRemindBackup && canShowBanner && !(prevVersion && prevVersion !== APP_VERSION)) {
+        meta.lastBackupBannerAt = now;
         showBackupBanner(
           'Dla pełnego spokoju warto zapisać kopię JSON na urządzeniu.',
           'info',
@@ -1381,7 +1386,11 @@
     }
 
     function markExportedNow() {
-      markExportedNow();
+      try {
+        const meta = JSON.parse(localStorage.getItem(BACKUP_META_KEY) || '{}');
+        meta.lastExportAt = Date.now();
+        localStorage.setItem(BACKUP_META_KEY, JSON.stringify(meta));
+      } catch {}
     }
 
     async function copyJsonToClipboard() {
