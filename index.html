@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pl">
 <head>
@@ -165,6 +164,35 @@
       color: #94a3b8;
       margin-top: 12px;
     }
+
+    .tile-service-today {
+      background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%);
+      border-color: rgba(13, 148, 136, 0.28);
+    }
+    .tile-service-total {
+      background: linear-gradient(145deg, #0b1315 0%, #102a27 60%, #0f766e 100%);
+      border: 1px solid rgba(20, 184, 166, 0.35);
+    }
+    .tile-range {
+      background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+      border-color: rgba(5, 150, 105, 0.24);
+    }
+    .tile-ldpb {
+      background: linear-gradient(145deg, #ffffff 0%, #eef2ff 100%);
+      border-color: rgba(79, 70, 229, 0.28);
+    }
+    .tile-quantum {
+      background: linear-gradient(145deg, #ffffff 0%, #fffbeb 100%);
+      border-color: rgba(217, 119, 6, 0.28);
+    }
+    .tile-overtime-ldpb {
+      background: linear-gradient(145deg, #ffffff 0%, #fff1f2 100%);
+      border-color: rgba(225, 29, 72, 0.25);
+    }
+    .tile-courses {
+      background: linear-gradient(145deg, #ffffff 0%, #f5f3ff 100%);
+      border-color: rgba(124, 58, 237, 0.28);
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -279,7 +307,7 @@
       </div>
 
       <!-- KAFELEK 1: DZISIEJSZA SŁUŻBA -->
-      <div class="card-luxury rounded-2xl p-5">
+      <div class="card-luxury tile-service-today rounded-2xl p-5">
         <div class="flex items-start justify-between gap-4">
           <div class="min-w-0">
             <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-400">Dzisiejsza służba</div>
@@ -307,10 +335,10 @@
         </div>
       </div>
 
-      <!-- KAFELEK 2: ŁĄCZNIE -->
-      <div class="card-total rounded-2xl p-5 text-white">
+      <!-- KAFELEK 2: CZAS W SŁUŻBIE -->
+      <div class="card-total tile-service-total rounded-2xl p-5 text-white">
         <div class="flex items-center justify-between gap-2">
-          <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-emerald-200/75">Łącznie</div>
+          <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-emerald-200/90">Czas w służbie</div>
           <span id="goalBadge" class="text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 border border-emerald-300/25 hidden">Cel osiągnięty</span>
         </div>
         <div id="monthTotalTileValue" class="mt-2.5 text-[32px] font-semibold tracking-tight text-white tabular-nums leading-none">0 h 0 min</div>
@@ -318,7 +346,7 @@
       </div>
 
       <!-- KAFELEK 3: ZAKRES MIESIĘCZNY -->
-      <div class="card-luxury rounded-2xl p-5">
+      <div class="card-luxury tile-range rounded-2xl p-5">
         <div class="flex items-center justify-between text-xs font-medium mb-3">
           <span class="uppercase tracking-[0.16em] text-slate-400 font-semibold">Zakres miesięczny</span>
           <span id="monthlyRangeText" class="text-slate-900 font-semibold tabular-nums">0 h 0 min / 15 h</span>
@@ -329,12 +357,11 @@
       </div>
 
       <!-- KAFELEK LDPB (OSOBNY LICZNIK): TYLKO DLA PIONIERA STAŁEGO -->
-      <div id="ldpbTileSection" class="card-luxury rounded-2xl p-5 hidden space-y-3">
+      <div id="ldpbTileSection" class="card-luxury tile-ldpb rounded-2xl p-5 hidden space-y-3">
         <div class="flex items-start justify-between gap-4">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-indigo-700">LDPB (osobny licznik)</span>
-              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">Nie sumuje się ze służbą</span>
+              <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-indigo-800">Czas LDPB</span>
             </div>
             <div id="ldpbTodayValue" class="mt-2 text-xs font-medium text-indigo-800 tabular-nums">Dzisiejsze LDPB: 0 h 0 min</div>
             <div class="mt-2 grid grid-cols-2 gap-3">
@@ -371,38 +398,46 @@
       </div>
 
       <!-- DODATKOWA SUMA MIESIĘCZNA (SŁUŻBA + LDPB): TYLKO DLA PIONIERA STAŁEGO -->
-      <!-- WORKI KWANTUM I INNE (TYLKO PIONIER STAŁY) -->
-      <div id="combinedMonthTileSection" class="card-luxury rounded-2xl p-5 hidden space-y-3">
+      <!-- KAFELEK: KWANTUM (TYLKO PIONIER STAŁY) -->
+      <div id="combinedMonthTileSection" class="card-luxury tile-quantum rounded-2xl p-5 hidden space-y-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div>
-            <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-500">Rozliczenie kwantum (pionier stały)</div>
-            <div class="text-xs text-slate-500 mt-0.5">Limit LDPB w kwantum przy służbie &lt; 50 h: maks. 55 h łącznie</div>
+            <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-amber-800">Kwantum</div>
+            <div class="text-xs text-amber-900/75 mt-0.5">Limit LDPB w kwantum przy służbie &lt; 50 h: maks. 55 h łącznie</div>
           </div>
-          <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80">2 worki</span>
+          <span id="quantumCapBadge" class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-amber-800 border border-amber-200/80">Limit 55 h</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-2xl bg-teal-50/70 border border-teal-200/80 p-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-teal-900">Worek: Kwantum</span>
-              <span id="quantumCapBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-teal-800 border border-teal-200/80">Limit 55 h</span>
-            </div>
-            <div id="quantumBagValue" class="mt-2 text-2xl font-bold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
-            <div id="quantumBagBreakdown" class="mt-1.5 text-[11px] text-teal-900/80 tabular-nums">Służba: 0 h 0 min · LDPB w kwantum: 0 h 0 min</div>
-          </div>
-
-          <div class="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-900">Worek: Inne</span>
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white text-amber-800 border border-amber-200/80">Poza kwantum</span>
-            </div>
-            <div id="otherBagValue" class="mt-2 text-2xl font-bold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
-            <div id="otherBagHint" class="mt-1.5 text-[11px] text-amber-900/80 tabular-nums">Nadwyżka LDPB ponad limit 55 h</div>
-          </div>
+        <div class="rounded-2xl bg-white/80 border border-amber-200/70 p-3.5">
+          <div id="quantumBagValue" class="text-3xl font-bold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
+          <div id="quantumBagBreakdown" class="mt-1.5 text-[11px] text-amber-900/85 tabular-nums">Czas w służbie: 0 h 0 min · LDPB w kwantum: 0 h 0 min</div>
         </div>
 
         <div id="combinedMonthValue" class="hidden">0 h 0 min</div>
-        <div id="combinedMonthHint" class="text-[11px] text-slate-500 tabular-nums">Łącznie w miesiącu (Służba + LDPB): 0 h 0 min</div>
+        <div id="combinedMonthHint" class="text-[11px] text-amber-900/70 tabular-nums">Łącznie w miesiącu: 0 h 0 min</div>
+      </div>
+
+      <!-- KAFELEK: NADGODZINY Z TYTUŁU LDPB (TYLKO PIONIER STAŁY) -->
+      <div id="overtimeLdpbTileSection" class="card-luxury tile-overtime-ldpb rounded-2xl p-5 hidden space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-rose-800">Nadgodziny z tytułu LDPB</div>
+          <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white text-rose-700 border border-rose-200/80">Poza kwantum</span>
+        </div>
+        <div id="otherBagValue" class="text-3xl font-bold tracking-tight text-rose-950 tabular-nums leading-none">0 h 0 min</div>
+        <div id="otherBagHint" class="text-[11px] text-rose-800/80 tabular-nums">Nadwyżka LDPB ponad limit 55 h</div>
+      </div>
+
+      <!-- KAFELEK: KURSY (WIDOCZNY NA PULPICIE Z INDYWIDUALNYM KOLOREM) -->
+      <div id="coursesDashboardTile" class="card-luxury tile-courses rounded-2xl p-5 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-semibold tracking-[0.18em] uppercase text-violet-800">Kursy</div>
+          <div id="dashboardCoursesCount" class="mt-2 text-3xl font-bold tracking-tight text-violet-950 tabular-nums leading-none">0</div>
+          <div class="mt-1 text-[11px] text-violet-800/75">Aktywne kursy biblijne</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="changeCourses(-1)" class="btn-luxury w-10 h-10 rounded-xl border border-violet-200 bg-white hover:bg-rose-50 text-violet-800 hover:text-rose-700 font-bold text-lg flex items-center justify-center">−</button>
+          <button type="button" onclick="changeCourses(1)" class="btn-luxury w-10 h-10 rounded-xl bg-violet-700 hover:bg-violet-800 text-white font-bold text-lg flex items-center justify-center">+</button>
+        </div>
       </div>
 
       <!-- LICZNIKI MINUSA: TYLKO DLA PIONIERA STAŁEGO -->
@@ -688,7 +723,7 @@
   </div>
 
   <script>
-    const APP_VERSION = '5.7.0';
+    const APP_VERSION = '5.7.1';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -1397,8 +1432,10 @@
       const isRegular = profile.role === 'regular';
       sec.classList.toggle('hidden', !isRegular);
       const combinedSecEarly = document.getElementById('combinedMonthTileSection');
+      const overtimeEarly = document.getElementById('overtimeLdpbTileSection');
       if (!isRegular) {
         if (combinedSecEarly) combinedSecEarly.classList.add('hidden');
+        if (overtimeEarly) overtimeEarly.classList.add('hidden');
         return;
       }
       const [yearStr] = (state.selectedMonth || currentMonthKey()).split('-');
@@ -1430,6 +1467,8 @@
       const combinedSec = document.getElementById('combinedMonthTileSection');
       if (combinedSec) {
         combinedSec.classList.remove('hidden');
+        const overtimeSec = document.getElementById('overtimeLdpbTileSection');
+        if (overtimeSec) overtimeSec.classList.remove('hidden');
         const serviceMonthMs = getMonthServiceMs(profile, state.selectedMonth);
         const buckets = computeRegularQuantumBuckets(serviceMonthMs, monthMs);
         const qVal = document.getElementById('quantumBagValue');
@@ -2136,6 +2175,8 @@
         : 'Brak wpisów.';
 
       document.getElementById('coursesCount').textContent = p.courses || 0;
+      const dcEl = document.getElementById('dashboardCoursesCount');
+      if (dcEl) dcEl.textContent = p.courses || 0;
       const goalHours = ROLE_GOALS[p.role] || 15;
       const monthMs = getMonthServiceMs(p, state.selectedMonth);
       const svcMonthMs = getMonthServiceMs(p, state.selectedMonth);
@@ -2199,4 +2240,3 @@
   </script>
 </body>
 </html>
-Wyświetlam aplikacja-dla-pioniera-v5-7-0-fast.html.
