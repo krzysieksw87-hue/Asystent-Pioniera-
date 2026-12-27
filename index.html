@@ -64,6 +64,46 @@
       z-index: 9999;
       animation: confettiFall 2.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
+    .btn-luxury {
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.14), 0 6px 14px -6px rgba(15, 23, 42, 0.22);
+    }
+    .btn-luxury:active, .btn-luxury.is-pressed {
+      transform: translateY(2.5px) scale(0.965);
+      box-shadow: 0 0 0 rgba(15, 23, 42, 0.12), inset 0 3px 7px rgba(0, 0, 0, 0.24);
+    }
+    .card-luxury {
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 5px 0 rgba(15, 23, 42, 0.06),
+        0 16px 32px -14px rgba(15, 23, 42, 0.16);
+    }
+    .card-total {
+      transform: translateY(0);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.16) inset,
+        0 6px 0 #071314,
+        0 20px 36px -14px rgba(11, 19, 21, 0.55);
+    }
+    .top-tabs-3d {
+      background: linear-gradient(180deg, #121824 0%, #0b0f17 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.55);
+    }
+    .top-tab-btn {
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .top-tab-btn.is-active {
+      background: #ffffff;
+      color: #0b0f17;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .top-tab-btn:active, .top-tab-btn.is-pressed {
+      transform: translateY(2px) scale(0.97);
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -90,8 +130,23 @@
     </div>
   </div>
 
+  <!-- GÓRNE ZAKŁADKI (POWIĘKSZONE + 3D) -->
+  <div class="top-tabs-3d z-20">
+    <div class="max-w-xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
+      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="top-tab-btn is-active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">Pulpit</button>
+      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Kalendarz</button>
+      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Kursy</button>
+      <button type="button" data-nav="report" onclick="switchTab('report')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Raport</button>
+      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Ustawienia</button>
+      <button type="button" data-nav="tutorial" onclick="switchTab('tutorial')" title="Samouczek" aria-label="Samouczek" class="top-tab-btn shrink-0 px-3 py-2 rounded-xl bg-teal-500/20 text-teal-200 border border-teal-400/30 text-xs font-bold tracking-wide transition-all inline-flex items-center gap-1.5">
+        <span class="w-4 h-4 rounded-full border border-teal-300/70 inline-flex items-center justify-center text-[10px] font-extrabold leading-none">i</span>
+        <span>Samouczek</span>
+      </button>
+    </div>
+  </div>
+
   <!-- STOPER (PRO / LUXURY CHRONOGRAPH) -->
-  <header class="glass-header text-white px-4 pt-4 pb-5 sticky top-[57px] z-30 border-b border-white/[0.08] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)]">
+  <header class="glass-header text-white px-4 pt-4 pb-5 z-20 border-b border-white/[0.08] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.65)]">
     <div class="max-w-xl mx-auto">
       <div class="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 mb-3.5">
         <div class="flex items-center justify-between mb-2">
@@ -201,6 +256,24 @@
         </div>
         <div class="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
           <div id="monthlyProgressBar" class="h-full bg-teal-700 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- KAFELEK LDPB: TYLKO DLA PIONIERA STAŁEGO -->
+      <div id="ldpbTileSection" class="card-luxury rounded-2xl p-5 hidden">
+        <div class="flex items-start justify-between gap-4">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-indigo-700">LDPB</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">Pionier stały</span>
+            </div>
+            <div id="ldpbMonthValue" class="mt-2.5 text-[30px] font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
+            <div id="ldpbYearHint" class="mt-2 text-xs text-slate-500 tabular-nums">Łącznie w roku: 0 h 0 min</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="adjustLdpb(-15)" title="Odejmij 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 text-slate-700 hover:text-rose-700 font-medium text-lg flex items-center justify-center">−</button>
+            <button type="button" onclick="adjustLdpb(15)" title="Dodaj 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 font-medium text-lg flex items-center justify-center">+</button>
+          </div>
         </div>
       </div>
 
@@ -396,16 +469,7 @@
     </section>
   </main>
 
-  <!-- DOLNA NAWIGACJA -->
-  <nav class="fixed bottom-0 inset-x-0 bg-white/90 backdrop-blur-xl border-t border-slate-200/80 z-30">
-    <div class="max-w-xl mx-auto grid grid-cols-5 text-center text-[10px] font-semibold tracking-wide">
-      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="btn-luxury py-3 text-slate-950">Pulpit</button>
-      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="btn-luxury py-3 text-slate-400">Kalendarz</button>
-      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="btn-luxury py-3 text-slate-400">Kursy</button>
-      <button type="button" data-nav="report" onclick="switchTab('report')" class="btn-luxury py-3 text-slate-400">Raport</button>
-      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="btn-luxury py-3 text-slate-400">Ustaw.</button>
-    </div>
-  </nav>
+
 
   <script>
     const APP_VERSION = '5.1.0';
@@ -911,6 +975,50 @@
       }
     }
 
+    function getMonthLdpbMs(profile, monthKey) {
+      return (profile.entries || [])
+        .filter(e => (e.date || '').startsWith(monthKey) && e.type === 'ldpb')
+        .reduce((sum, e) => sum + (Number(e.durationMs) || 0), 0);
+    }
+
+    function getYearLdpbMs(profile, yearKey) {
+      return (profile.entries || [])
+        .filter(e => (e.date || '').startsWith(`${yearKey}-`) && e.type === 'ldpb')
+        .reduce((sum, e) => sum + (Number(e.durationMs) || 0), 0);
+    }
+
+    function adjustLdpb(deltaMinutes) {
+      const p = getProfile();
+      const dateStr = state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`;
+      const deltaMs = deltaMinutes * 60000;
+      if (deltaMs < 0) {
+        const monthLdpb = getMonthLdpbMs(p, state.selectedMonth);
+        if (monthLdpb + deltaMs < 0) return alert('Czas LDPB w tym miesiącu nie może być ujemny.');
+      }
+      p.entries.unshift({
+        id: String(Date.now()),
+        date: dateStr,
+        type: 'ldpb',
+        durationMs: deltaMs,
+        note: 'Czas LDPB'
+      });
+      saveState();
+      renderDashboard();
+    }
+
+    function updateLdpbTile(profile) {
+      const sec = document.getElementById('ldpbTileSection');
+      if (!sec) return;
+      const isRegular = profile.role === 'regular';
+      sec.classList.toggle('hidden', !isRegular);
+      if (!isRegular) return;
+      const [yearStr] = (state.selectedMonth || currentMonthKey()).split('-');
+      const monthMs = getMonthLdpbMs(profile, state.selectedMonth);
+      const yearMs = getYearLdpbMs(profile, yearStr);
+      document.getElementById('ldpbMonthValue').textContent = formatHm(monthMs);
+      document.getElementById('ldpbYearHint').textContent = `Łącznie w roku ${yearStr}: ${formatHm(yearMs)}`;
+    }
+
     function updateDeficitCounters(profile, monthSavedMs) {
       const deficitSection = document.getElementById('deficitSection');
       const isRegular = profile.role === 'regular';
@@ -995,6 +1103,7 @@
       document.getElementById('monthlyProgressBar').style.width =
         `${Math.min(100, (monthSavedMs / goalMs) * 100)}%`;
 
+      updateLdpbTile(p);
       updateDeficitCounters(p, monthSavedMs);
 
       const celebKey = `${p.id}:${state.selectedMonth}`;
@@ -1405,7 +1514,16 @@
       ['dashboard', 'calendar', 'courses', 'report', 'tutorial', 'settings'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.querySelector(`[data-nav="${t}"]`);
-        if (btn) btn.className = `btn-luxury py-3 ${t === tab ? 'text-slate-950' : 'text-slate-400'}`;
+        if (btn) {
+          const isTutorial = t === 'tutorial';
+          const baseCls = isTutorial
+            ? 'top-tab-btn shrink-0 px-3 py-2 rounded-xl border text-xs font-bold tracking-wide transition-all inline-flex items-center gap-1.5'
+            : 'top-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all';
+          const stateCls = t === tab
+            ? 'is-active'
+            : (isTutorial ? 'bg-teal-500/20 text-teal-200 border-teal-400/30' : 'bg-white/[0.07] text-slate-200');
+          btn.className = `${baseCls} ${stateCls}`;
+        }
       });
       if (tab === 'calendar') renderCalendar();
       if (tab === 'settings') renderSnapshotList();
@@ -1443,9 +1561,11 @@
       let report = `${p.name} (${ROLE_NAMES[p.role]})\nMiesiąc: ${state.selectedMonth}\nSłużba: ${formatHm(monthMs)}\nKursy: ${p.courses || 0}`;
       if (p.role === 'regular') {
         const yearMs = getYearServiceMs(p, String(y));
+        const monthLdpbMs = getMonthLdpbMs(p, state.selectedMonth);
+        const yearLdpbMs = getYearLdpbMs(p, String(y));
         const monthDeficit = Math.max(0, goalHours * 3600000 - monthMs);
         const yearDeficit = Math.max(0, goalHours * 12 * 3600000 - yearMs);
-        report += `\nMinus w miesiącu: -${formatHm(monthDeficit)}\nMinus w roku (${y}): -${formatHm(yearDeficit)}`;
+        report += `\nLDPB (miesiąc): ${formatHm(monthLdpbMs)}\nLDPB (rok ${y}): ${formatHm(yearLdpbMs)}\nMinus w miesiącu: -${formatHm(monthDeficit)}\nMinus w roku (${y}): -${formatHm(yearDeficit)}`;
       }
       document.getElementById('reportText').textContent = report;
 
@@ -1461,12 +1581,12 @@
     }
 
     document.addEventListener('pointerdown', (e) => {
-      const btn = e.target.closest('.btn-luxury');
+      const btn = e.target.closest('.btn-luxury, .top-tab-btn');
       if (btn) btn.classList.add('is-pressed');
     });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
       document.addEventListener(ev, () => {
-        document.querySelectorAll('.btn-luxury.is-pressed').forEach(el => el.classList.remove('is-pressed'));
+        document.querySelectorAll('.btn-luxury.is-pressed, .top-tab-btn.is-pressed').forEach(el => el.classList.remove('is-pressed'));
       });
     });
 
