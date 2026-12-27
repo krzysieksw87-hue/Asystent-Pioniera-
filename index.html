@@ -274,8 +274,17 @@
               <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">Nie sumuje się ze służbą</span>
             </div>
             <div id="ldpbTodayValue" class="mt-2 text-xs font-medium text-indigo-800 tabular-nums">Dzisiejsze LDPB: 0 h 0 min</div>
-            <div id="ldpbMonthValue" class="mt-1.5 text-[30px] font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
-            <div id="ldpbYearHint" class="mt-2 text-xs text-slate-500 tabular-nums">Łącznie w roku: 0 h 0 min</div>
+            <div class="mt-2 grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 px-3 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">W tym miesiącu</div>
+                <div id="ldpbMonthValue" class="mt-1 text-xl font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
+              </div>
+              <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2">
+                <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-600">W całym roku</div>
+                <div id="ldpbYearValue" class="mt-1 text-xl font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
+              </div>
+            </div>
+            <div id="ldpbYearHint" class="mt-2 text-xs text-slate-500 tabular-nums">Skala miesiąca oraz całego roku (nie sumuje się ze służbą)</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="adjustLdpb(-15)" title="Odejmij 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 text-slate-700 hover:text-rose-700 font-medium text-lg flex items-center justify-center">−</button>
@@ -486,7 +495,7 @@
 
 
   <script>
-    const APP_VERSION = '5.6.2';
+    const APP_VERSION = '5.6.3';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -1070,7 +1079,9 @@
       const todayEl = document.getElementById('ldpbTodayValue');
       if (todayEl) todayEl.textContent = `Dzisiejsze LDPB: ${formatHm(todayLdpbMs)}`;
       document.getElementById('ldpbMonthValue').textContent = formatHm(monthMs);
-      document.getElementById('ldpbYearHint').textContent = `Łącznie w roku ${yearStr}: ${formatHm(yearMs)}`;
+      const yearEl = document.getElementById('ldpbYearValue');
+      if (yearEl) yearEl.textContent = formatHm(yearMs);
+      document.getElementById('ldpbYearHint').textContent = `Miesiąc ${state.selectedMonth}: ${formatHm(monthMs)} · Rok ${yearStr}: ${formatHm(yearMs)}`;
 
       const bar = document.getElementById('pendingLdpbBar');
       const lbl = document.getElementById('pendingLdpbLabel');
