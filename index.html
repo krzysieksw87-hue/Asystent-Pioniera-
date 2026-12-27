@@ -265,20 +265,28 @@
         </div>
       </div>
 
-      <!-- KAFELEK LDPB: TYLKO DLA PIONIERA STAŁEGO -->
-      <div id="ldpbTileSection" class="card-luxury rounded-2xl p-5 hidden">
+      <!-- KAFELEK LDPB (OSOBNY LICZNIK): TYLKO DLA PIONIERA STAŁEGO -->
+      <div id="ldpbTileSection" class="card-luxury rounded-2xl p-5 hidden space-y-3">
         <div class="flex items-start justify-between gap-4">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-indigo-700">LDPB</span>
-              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">Pionier stały</span>
+              <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-indigo-700">LDPB (osobny licznik)</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/80">Nie sumuje się ze służbą</span>
             </div>
-            <div id="ldpbMonthValue" class="mt-2.5 text-[30px] font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
+            <div id="ldpbTodayValue" class="mt-2 text-xs font-medium text-indigo-800 tabular-nums">Dzisiejsze LDPB: 0 h 0 min</div>
+            <div id="ldpbMonthValue" class="mt-1.5 text-[30px] font-semibold tracking-tight text-slate-950 tabular-nums leading-none">0 h 0 min</div>
             <div id="ldpbYearHint" class="mt-2 text-xs text-slate-500 tabular-nums">Łącznie w roku: 0 h 0 min</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <button type="button" onclick="adjustLdpb(-15)" title="Odejmij 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-slate-200 bg-slate-50 hover:bg-rose-50 hover:border-rose-200 text-slate-700 hover:text-rose-700 font-medium text-lg flex items-center justify-center">−</button>
             <button type="button" onclick="adjustLdpb(15)" title="Dodaj 15 min LDPB" class="btn-luxury w-10 h-10 rounded-xl border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-900 font-medium text-lg flex items-center justify-center">+</button>
+          </div>
+        </div>
+        <div id="pendingLdpbBar" class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3 hidden">
+          <span id="pendingLdpbLabel" class="text-xs font-medium text-indigo-900 tabular-nums">Do zatwierdzenia w LDPB</span>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="cancelPendingLdpbAdjust()" class="btn-luxury px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-600">Anuluj</button>
+            <button type="button" onclick="commitPendingLdpbAdjust()" class="btn-luxury px-3.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-xs font-medium text-white">Zatwierdź LDPB</button>
           </div>
         </div>
       </div>
@@ -418,7 +426,7 @@
 
         <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5">
           <div class="font-semibold text-teal-950 mb-1">5. Kopia zapasowa, LDPB i zamrożona nawigacja (v5.5)</div>
-          <p>Wszystkie górne zakładki (w tym <strong>i</strong>) mieszczą się bez przewijania i są zamrożone u góry. W kalendarzu czas trwania podawany jest w <strong>godzinach</strong>, a stoper zachowuje czas po zamknięciu aplikacji. Dla pioniera stałego przełącznik <strong>LDPB</strong> pod stoperem zapisuje czas bezpośrednio do LDPB. Przypomnienie o kopii JSON pojawia się raz w tygodniu; dane chronią <code>localStorage</code>, <code>IndexedDB</code> oraz migawki.</p>
+          <p>Wszystkie górne zakładki (w tym <strong>i</strong>) mieszczą się bez przewijania i są zamrożone u góry. W kalendarzu czas trwania podawany jest w <strong>godzinach</strong>, a stoper zachowuje czas po zamknięciu aplikacji. Dla pioniera stałego <strong>Służba</strong> i <strong>LDPB</strong> to osobne liczniki — czas LDPB nie sumuje się ze służbą. Przypomnienie o kopii JSON pojawia się raz w tygodniu; dane chronią <code>localStorage</code>, <code>IndexedDB</code> oraz migawki.</p>
         </div>
       </div>
     </section>
@@ -478,7 +486,7 @@
 
 
   <script>
-    const APP_VERSION = '5.6.1';
+    const APP_VERSION = '5.6.2';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -538,6 +546,7 @@
           avatar: p.avatar || '',
           courses: Number(p.courses) || 0,
           pendingServiceDeltaMs: Number(p.pendingServiceDeltaMs) || 0,
+          pendingLdpbDeltaMs: Number(p.pendingLdpbDeltaMs) || 0,
           timer: {
             running: Boolean(p.timer && p.timer.running),
             type: (p.timer && p.timer.type) || 'service',
@@ -556,6 +565,7 @@
         (Array.isArray(p.entries) && p.entries.length > 0) ||
         (Number(p.courses) || 0) > 0 ||
         (Number(p.pendingServiceDeltaMs) || 0) > 0 ||
+        (Number(p.pendingLdpbDeltaMs) || 0) > 0 ||
         (p.timer && (Number(p.timer.elapsedMs) || 0) > 0)
       );
     }
@@ -1014,12 +1024,24 @@
 
     function adjustLdpb(deltaMinutes) {
       const p = getProfile();
+      const next = (p.pendingLdpbDeltaMs || 0) + deltaMinutes * 60000;
+      p.pendingLdpbDeltaMs = Math.max(0, next);
+      saveState();
+      updateLdpbTile(p);
+    }
+
+    function cancelPendingLdpbAdjust() {
+      const p = getProfile();
+      p.pendingLdpbDeltaMs = 0;
+      saveState();
+      updateLdpbTile(p);
+    }
+
+    function commitPendingLdpbAdjust() {
+      const p = getProfile();
+      const deltaMs = p.pendingLdpbDeltaMs || 0;
+      if (deltaMs <= 0) return;
       const dateStr = state.selectedMonth === currentMonthKey() ? todayKey() : `${state.selectedMonth}-01`;
-      const deltaMs = deltaMinutes * 60000;
-      if (deltaMs < 0) {
-        const monthLdpb = getMonthLdpbMs(p, state.selectedMonth);
-        if (monthLdpb + deltaMs < 0) return alert('Czas LDPB w tym miesiącu nie może być ujemny.');
-      }
       p.entries.unshift({
         id: String(Date.now()),
         date: dateStr,
@@ -1027,6 +1049,7 @@
         durationMs: deltaMs,
         note: 'Czas LDPB'
       });
+      p.pendingLdpbDeltaMs = 0;
       saveState();
       renderDashboard();
     }
@@ -1040,8 +1063,25 @@
       const [yearStr] = (state.selectedMonth || currentMonthKey()).split('-');
       const monthMs = getMonthLdpbMs(profile, state.selectedMonth);
       const yearMs = getYearLdpbMs(profile, yearStr);
+      const pendingLdpbMs = Math.max(0, profile.pendingLdpbDeltaMs || 0);
+      const timerLdpbMs = (profile.timer && profile.timer.type === 'ldpb') ? getCurrentTimerMs(profile) : 0;
+      const todayLdpbMs = pendingLdpbMs + timerLdpbMs;
+
+      const todayEl = document.getElementById('ldpbTodayValue');
+      if (todayEl) todayEl.textContent = `Dzisiejsze LDPB: ${formatHm(todayLdpbMs)}`;
       document.getElementById('ldpbMonthValue').textContent = formatHm(monthMs);
       document.getElementById('ldpbYearHint').textContent = `Łącznie w roku ${yearStr}: ${formatHm(yearMs)}`;
+
+      const bar = document.getElementById('pendingLdpbBar');
+      const lbl = document.getElementById('pendingLdpbLabel');
+      if (bar && lbl) {
+        if (pendingLdpbMs > 0) {
+          lbl.textContent = `Gotowe do zatwierdzenia: ${formatHm(pendingLdpbMs)}`;
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
     }
 
     function updateDeficitCounters(profile, monthSavedMs) {
@@ -1097,7 +1137,8 @@
       const goalHours = ROLE_GOALS[p.role] || 15;
       const goalMs = goalHours * 3600000;
 
-      const currentTimerMs = getCurrentTimerMs(p);
+      const isLdpbTimer = p.role === 'regular' && p.timer && p.timer.type === 'ldpb';
+      const currentTimerMs = isLdpbTimer ? 0 : getCurrentTimerMs(p);
       const pendingDeltaMs = Math.max(0, p.pendingServiceDeltaMs || 0);
       const todayUncommittedMs = currentTimerMs + pendingDeltaMs;
 
