@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Aplikacja dla Pioniera</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -27,6 +27,7 @@
       color: var(--ink);
       padding-bottom: calc(88px + env(safe-area-inset-bottom));
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       letter-spacing: -0.01em;
     }
     .glass-header {
@@ -138,15 +139,15 @@
     </div>
   </div>
 
-  <!-- GÓRNE ZAKŁADKI (POWIĘKSZONE + 3D) -->
+  <!-- GÓRNE ZAKŁADKI (MIESZCZĄ SIĘ BEZ PRZEWIJANIA + 3D) -->
   <div class="top-tabs-3d">
-    <div class="max-w-xl mx-auto px-3 py-2 flex items-center gap-1.5 overflow-x-auto">
-      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="top-tab-btn is-active shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all">Pulpit</button>
-      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Kalendarz</button>
-      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Kursy</button>
-      <button type="button" data-nav="report" onclick="switchTab('report')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Raport</button>
-      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="top-tab-btn shrink-0 px-3.5 py-2 rounded-xl bg-white/[0.07] text-slate-200 text-xs font-semibold tracking-wide transition-all">Ustawienia</button>
-      <button type="button" data-nav="tutorial" onclick="switchTab('tutorial')" title="Samouczek" aria-label="Samouczek" class="top-tab-btn shrink-0 w-9 h-9 rounded-xl bg-teal-500/20 text-teal-200 border border-teal-400/30 text-sm font-extrabold transition-all inline-flex items-center justify-center">i</button>
+    <div class="max-w-xl mx-auto px-2 py-1.5 grid grid-cols-6 gap-1">
+      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="top-tab-btn is-active px-1.5 py-1.5 rounded-lg text-[11px] font-semibold tracking-tight truncate">Pulpit</button>
+      <button type="button" data-nav="calendar" onclick="switchTab('calendar')" class="top-tab-btn px-1.5 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[11px] font-semibold tracking-tight truncate">Kalend.</button>
+      <button type="button" data-nav="courses" onclick="switchTab('courses')" class="top-tab-btn px-1.5 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[11px] font-semibold tracking-tight truncate">Kursy</button>
+      <button type="button" data-nav="report" onclick="switchTab('report')" class="top-tab-btn px-1.5 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[11px] font-semibold tracking-tight truncate">Raport</button>
+      <button type="button" data-nav="settings" onclick="switchTab('settings')" class="top-tab-btn px-1.5 py-1.5 rounded-lg bg-white/[0.07] text-slate-200 text-[11px] font-semibold tracking-tight truncate">Ustaw.</button>
+      <button type="button" data-nav="tutorial" onclick="switchTab('tutorial')" title="Samouczek" aria-label="Samouczek" class="top-tab-btn px-1.5 py-1.5 rounded-lg bg-teal-500/20 text-teal-200 border border-teal-400/30 text-xs font-extrabold inline-flex items-center justify-center">i</button>
     </div>
   </div>
   </div>
@@ -160,7 +161,7 @@
             <span id="timerDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
             <span id="timerStatusLabel" class="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-400">Gotowy</span>
           </div>
-          <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">Chronometr</span>
+          <span class="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">Stoper</span>
         </div>
 
         <div class="flex items-baseline justify-center gap-2 sm:gap-3 py-0.5">
@@ -342,8 +343,8 @@
             <label class="text-[11px] font-medium text-slate-600">Godzina startu
               <input id="planStartTime" type="time" value="09:00" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-teal-600" />
             </label>
-            <label class="text-[11px] font-medium text-slate-600">Czas trwania (min)
-              <input id="planDurationMin" type="number" min="15" step="15" value="120" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-teal-600" />
+            <label class="text-[11px] font-medium text-slate-600">Czas trwania (godz.)
+              <input id="planDurationHours" type="number" min="0.25" step="0.25" value="2" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-900 outline-none focus:border-teal-600" />
             </label>
           </div>
           <label class="block text-[11px] font-medium text-slate-600">Notatka (np. z kim / miejsce)
@@ -417,7 +418,7 @@
 
         <div class="rounded-xl bg-teal-50/70 border border-teal-200/80 p-3.5">
           <div class="font-semibold text-teal-950 mb-1">5. Kopia zapasowa, LDPB i zamrożona nawigacja (v5.5)</div>
-          <p>Górny pasek i zakładki (w tym przycisk <strong>i</strong> z samouczkiem) są zamrożone u góry ekranu, a przyciski mają efekt klawiszy 3D. Dla pioniera stałego przełącznik <strong>LDPB</strong> pod stoperem zapisuje czas bezpośrednio do LDPB. Przypomnienie o kopii JSON pojawia się raz w tygodniu; dane chronią <code>localStorage</code>, <code>IndexedDB</code> oraz migawki.</p>
+          <p>Wszystkie górne zakładki (w tym <strong>i</strong>) mieszczą się bez przewijania i są zamrożone u góry. W kalendarzu czas trwania podawany jest w <strong>godzinach</strong>, a stoper zachowuje czas po zamknięciu aplikacji. Dla pioniera stałego przełącznik <strong>LDPB</strong> pod stoperem zapisuje czas bezpośrednio do LDPB. Przypomnienie o kopii JSON pojawia się raz w tygodniu; dane chronią <code>localStorage</code>, <code>IndexedDB</code> oraz migawki.</p>
         </div>
       </div>
     </section>
@@ -477,7 +478,7 @@
 
 
   <script>
-    const APP_VERSION = '5.5.0';
+    const APP_VERSION = '5.6.0';
     const SCHEMA_VERSION = 2;
     const STORAGE_KEY = 'pioneer_app_state_v1';
     const BACKUP_META_KEY = 'pioneer_backup_meta_v1';
@@ -701,13 +702,15 @@
 
     let state = loadStateSync();
 
+    let idbSaveTimer = null;
     function saveState() {
       const normalized = migrateState(state);
       state = normalized;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
       } catch {}
-      idbSave(normalized);
+      if (idbSaveTimer) clearTimeout(idbSaveTimer);
+      idbSaveTimer = setTimeout(() => idbSave(normalized), 120);
     }
 
     function runUpdateGuardAndBackupNotice() {
@@ -1147,7 +1150,8 @@
     function downloadIcsForSelectedDay() {
       const dayStr = state.selectedDay || todayKey();
       const timeStr = document.getElementById('planStartTime').value || '09:00';
-      const durationMin = Math.max(15, Number(document.getElementById('planDurationMin').value) || 120);
+      const durationHours = Math.max(0.25, Number(document.getElementById('planDurationHours').value) || 2);
+      const durationMin = Math.round(durationHours * 60);
       const reminderMin = Math.max(5, Number(document.getElementById('planReminderMin').value) || 30);
       const note = (document.getElementById('planNote').value || '').trim();
       const p = getProfile();
@@ -1483,6 +1487,11 @@
     function attachIosLifecycleGuards() {
       if (!isIosSafari()) return;
       const flush = () => {
+        const p = getProfile();
+        if (p && p.timer && p.timer.running && p.timer.lastTick) {
+          p.timer.elapsedMs = getCurrentTimerMs(p);
+          p.timer.lastTick = Date.now();
+        }
         if (hasMeaningfulData(state)) {
           createSnapshot('ios-background');
           saveEmergencyCookies();
@@ -1546,8 +1555,8 @@
         if (btn) {
           const isTutorial = t === 'tutorial';
           const baseCls = isTutorial
-            ? 'top-tab-btn shrink-0 w-9 h-9 rounded-xl border text-sm font-extrabold transition-all inline-flex items-center justify-center'
-            : 'top-tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all';
+            ? 'top-tab-btn px-1.5 py-1.5 rounded-lg border text-xs font-extrabold inline-flex items-center justify-center'
+            : 'top-tab-btn px-1.5 py-1.5 rounded-lg text-[11px] font-semibold tracking-tight truncate';
           const stateCls = t === tab
             ? 'is-active'
             : (isTutorial ? 'bg-teal-500/20 text-teal-200 border-teal-400/30' : 'bg-white/[0.07] text-slate-200');
@@ -1603,6 +1612,17 @@
         renderIosSafariGuard();
       }
     }
+
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) {
+        if (e.target && e.target.closest('button, .top-tab-btn, .card-luxury, .card-total')) {
+          e.preventDefault();
+        }
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
 
     document.addEventListener('pointerdown', (e) => {
       const btn = e.target.closest('.btn-luxury, .top-tab-btn');
